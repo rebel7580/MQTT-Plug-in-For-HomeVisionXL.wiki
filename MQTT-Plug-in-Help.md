@@ -1,9 +1,10 @@
 # Overview
 
-The MQTT Client Plug-in provides an client interface to MQTT for HomeVision. The MQTT interface has two distinct areas:
+The MQTT Client Plug-in provides an client interface to MQTT for HomeVision. The MQTT interface has has three distinct functions:
 
 * "External" non-X10 MQTT devices can be controlled and status can be received from them. Actions such as setting Flags or Variables and running macros can be taken based on that status. The plug-in PUBLISHES command topics to these devices and SUBSCRIBES to status topics from these devices.
 * X-10 devices defined in HomeVision can be controlled by external entities via MQTT. The plug-in PUBLISHES status topics from these devices and SUBSCRIBES to command topics to these devices.
+* *Any* arbitrary generic MQTT message can be sent from your schedule via serial commands or from NetIO, independent of any configured devices.
 
 The client plug-in is designed to work easily with Tasmota based devices, using a similar basic topic and LWT structure. Other devices that follow different topic structures likely can be accommodated as well.
 
@@ -89,7 +90,7 @@ This tab contains a list of supported X-10 devices.
 ### New/Edit/Delete X-10 Devices
 
 * To enter a new device, Click the "New" button and start by selecting the X-10 device.
-* Clicking "Copy X-10 to Topic, Name" will populate the Topic and Name fields with an appropriate version of the X-10 name. You can modify these fields to whatever you want, keeping in mind the rules above for topics and device names.
+  * Clicking "Copy X-10 to Topic, Name" will populate the Topic and Name fields with an appropriate version of the X-10 name. You can modify these fields to whatever you want, keeping in mind the rules above for topics and device names.
 * Devices can be edited by clicking the "Edit" button. This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device. When a device is deleted, the Plug-in un-subscribes to any topics related to that device.
 * When "Done" is clicked, devices with standard topics are subscribed to their command full topics. Devices with custom topics are subscribed only to the topic as-is.
@@ -183,4 +184,34 @@ or
      reads:  get x10 state id#
 
 except that no NetIO Custom Returns processing is done. So the direct object gets are probably better to use then the MQTT versions.
+## Sending Generic MQTT Messages
+
+In addition to the External and X-10 device specific MQTT messages,
+the Plug-in allows generic MQTT messages that may or may not be related to any configured device.
+This gives freedom to send anything necessary without tying messages to specific configured devices.
+Generic messages can be sent by either NetIO or serial commands.
+
+Generic MQTT messages can be sent within a schedule via serial commands and take the form:
+
+    mqtt: pub {topic} {payload};
+    mqtt: sub|unsub {topic};
+
+Examples:
+
+    mqtt: sub tele/somedevice/state;
+    mqtt: unsub tele/somedevice/state;
+    mqtt: pub "cmnd/living room/POWER" some payload info
+
+Note: If a topic has spaces, the entire topic should be enclosed in double-quotes.
+Note: Double-quotes are NOT necessary for any subsequent spaces in the payload portion.
+
+Generic MQTT messages can be sent via NetIO using a "netioaction" command in the NetIO app in a similar way as serial commands.
+
+Examples:
+
+    sends:  netioaction mqtt sub tele/somedevice/state
+    sends:  netioaction mqtt unsub tele/somedevice/state
+    sends:  netioaction mqtt pub cmnd/livingroom/POWER some payload info
+
+Note: For NetIO, a topic CANNOT have spaces due to the way NetIO handles arguments of the netioaction command.
 
