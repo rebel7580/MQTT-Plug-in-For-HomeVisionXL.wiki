@@ -72,7 +72,7 @@ This tab contains a list of supported external devices.
   * There is some validation of the *Topic* and *Device Name* fields to enforce the above rules and to avoid duplication, but it may not be perfect.
   * For each device, an HV Flag or Variable can be assigned. Assigning a Flag or Variable is optional. There is no checking to make sure a Flag or Variable is not used more than once.
   * Macros can be assigned for "On" and "Off" states.
-  * Devices can be edited by clicking the "Edit" button. This brings up the same window used for adding a new device.
+* Devices can be edited by clicking the "Edit" button. This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device. When a device is deleted, the Plug-in un-subscribes to any topics related to that device.
 * When "Done" is clicked, devices with standard topics are subscribed to their state and LWT full topics. Devices with custom topics are subscribed only to the topic as-is.
 ## Int (X-10) Device Tab
