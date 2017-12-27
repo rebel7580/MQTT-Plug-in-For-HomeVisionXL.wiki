@@ -69,7 +69,7 @@ This tab contains a list of supported external devices.
     * "+/a"    - Matches all two level topics with "a" as the second level.
     * "a/+"    - Matches all two level topics with "a" as the first level.
     * "+/a/+"  - Matches all three level topics with "a" as the middle level.
-  * *Device Names*, not topics, are used by NetIO and serial commands to publish commands to MQTT devices. If the "topic" is simple and descriptive, it can be copied to the *Name* field. If the "topic" is multi-level, *Name* must be simpler.
+  * *Device Names*, not topics, are used by NetIO and serial commands to publish commands to MQTT devices. If the "topic" is simple and descriptive, it can be copied to the *Name* field. If the "topic" is multi-level, *Name* must be simpler. *Device Name* cannot be "pub", "sub" or "unsub"; all are reserved keywords for sending generic MQTT messages.
   * There is some validation of the *Topic* and *Device Name* fields to enforce the above rules and to avoid duplication, but it may not be perfect.
   * For each device, an HV Flag or Variable can be assigned. Assigning a Flag or Variable is optional. There is no checking to make sure a Flag or Variable is not used more than once.
   * Macros can be assigned for "On" and "Off" states.
@@ -82,6 +82,7 @@ This tab contains a list of supported X-10 devices.
 
 * *ID* is the X-10 device ID.
 * *Device Name* is the name of the device for use by serial and NetIO commands. It must be unique. It can be the same as the topic (but cannot contain "<", ">", "/" or spaces). Alphanumeric and the underscore are the only allowed characters.
+*Device Name* cannot be "pub", "sub" or "unsub"; all are reserved keywords for sending generic MQTT messages.
 * *Topic* is the topic used for publishing and subscribing. Topic rules are the same as External devices.
 * The *State* column will show "On" or "Off", depending on the reported state of the device. The auto reporting feature for X-10 devices must be turned on, or you schedule must explicitly send X-10 updates for this to work. When the state has not (yet) been reported, a "-" will show.
 * *Level* shows the reported X-10 device level.
