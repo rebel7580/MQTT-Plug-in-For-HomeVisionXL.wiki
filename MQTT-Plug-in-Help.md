@@ -145,17 +145,12 @@ When the state has not (yet) been reported, a "-" will show.
 However, note that if a single topic is assigned to multiple devices, when ANY of those devices changes state, the same status message is published, so that any external client that might be subscribed to the status message won't be able to tell which X-10 device changed state.
 Alternatively, if you want to control multiple X-10 devices with a single MQTT command,
 a better solution is to set up your topics so you can use the "+" wildcard functionality. Example:
-
     Kitchen sink     -> <kitchen/sink>
     Kitchen overhead -> <kitchen/overhead>
-
 then the incoming MQTT command
-
     cmnd/kitchen/+/POWER on
-
 would turn on both devices (and any other with the "kitchen/xxx" format.)
 Each device would be able to report its state unambiguously.
-
 * Devices can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device.
