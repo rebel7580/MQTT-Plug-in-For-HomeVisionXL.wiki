@@ -201,7 +201,7 @@ Examples:
 
     mqtt: sub tele/somedevice/state;
     mqtt: unsub tele/somedevice/state;
-    mqtt: pub "cmnd/living room/POWER" some payload info
+    mqtt: pub "cmnd/living room/POWER" some payload info;
 
 Note: If a topic has spaces, the entire topic should be enclosed in double-quotes.
 Note: Double-quotes are NOT necessary for any subsequent spaces in the payload portion.
