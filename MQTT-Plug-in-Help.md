@@ -136,13 +136,11 @@ Topic rules are the same as External devices.
 The auto reporting feature for X-10 devices must be turned on, or you schedule must explicitly send X-10 updates for this to work.
 When the state has not (yet) been reported, a "-" will show.
 * *Level* shows the reported X-10 device level.
-
 * Rows can be sorted in ascending or descending order by *ID*, *Device Name* or *Topic* by clicking on the column header. 
 
 ### New/Edit/Delete X-10 Devices
 
 * To enter a new device, Click the "New" button and start by selecting the X-10 device.
-
   * Clicking "Copy X-10 to Topic, Name" will populate the Topic and Name fields with an appropriate version of the X-10 name.
 You can modify these fields to whatever you want, keeping in mind the rules above for topics and device names.
 
