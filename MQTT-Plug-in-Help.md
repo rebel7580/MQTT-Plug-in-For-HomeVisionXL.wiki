@@ -148,7 +148,7 @@ However, note that if a single topic is assigned to multiple devices, when ANY o
   Kitchen overhead -> <kitchen/overhead></pre>
 then the incoming MQTT command 
   <pre>cmnd/kitchen/+/POWER on</pre>
-would turn on both devices (and any other with the "kitchen/xxx" format.)  Each device would be able to report its state unambiguously.</li>
+would turn on both devices (and any other with the "kitchen/xxx" format.)  Each device would be able to report its state unambiguously.</li></ul>
 * Devices can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device.
