@@ -143,7 +143,10 @@ When the state has not (yet) been reported, a "-" will show.
 * To enter a new device, Click the "New" button and start by selecting the X-10 device.
   * Clicking "Copy X-10 to Topic, Name" will populate the Topic and Name fields with an appropriate version of the X-10 name. You can modify these fields to whatever you want, keeping in mind the rules above for topics and device names.  More than one X-10 device can have the same topic. This allows a single incoming command to control several X-10 devices.
 However, note that if a single topic is assigned to multiple devices, when ANY of those devices changes state, the same status message is published, so that any external client that might be subscribed to the status message won't be able to tell which X-10 device changed state. Alternatively, if you want to control multiple X-10 devices with a single MQTT command, a better solution is to set up your topics so you can use the "+" wildcard functionality. Example:
-With two devices with topics of <kitchen/sink> and <kitchen/overhead> then the incoming MQTT command "cmnd/kitchen/+/POWER on" would turn on both devices (and any other with the "kitchen/xxx" format.)  Each device would be able to report its state unambiguously.
+With two devices with topics of <kitchen/sink> and <kitchen/overhead> then the incoming MQTT command 
+  *:<pre>
+  *:"cmnd/kitchen/+/POWER on"</pre>
+would turn on both devices (and any other with the "kitchen/xxx" format.)  Each device would be able to report its state unambiguously.
 * Devices can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new device.
 * Use the "Delete" button to delete a device.
