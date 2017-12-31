@@ -298,7 +298,7 @@ Here's a sequence chart example that might make it more clear:
     sends x-10 cmd
      to toggle Den    
     Auto reports
-     X-10 state     ---
+     X-10 state     ---&gt;
                        stat/den/POWER ON     ---
 </pre>
 <br>
