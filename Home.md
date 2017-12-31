@@ -295,15 +295,15 @@ Here's a sequence chart example that might make it more clear:
                      Select device "Den"
                       and click "Toggle"
                     
-                     cmnd/den/POWER TOGGLE ---&gt;
-                                           &lt;--- cmnd/den/POWER TOGGLE
-                 &lt;--- HV cmd to toggle Den
+                     cmnd/den/POWER TOGGLE --->
+                                           <--- cmnd/den/POWER TOGGLE
+                 <--- HV cmd to toggle Den
  sends x-10 cmd
   to toggle Den
      
  Auto reports
-  X-10 state     ---&gt;
-                     stat/den/POWER ON     ---&gt;
+  X-10 state     --->
+                     stat/den/POWER ON     --->
 </pre>
 <br>
 <br>
