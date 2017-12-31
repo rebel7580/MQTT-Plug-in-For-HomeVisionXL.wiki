@@ -293,17 +293,15 @@ Here's a sequence chart example that might make it more clear:
    HomeVision              Plug-in                   MQTT Broker
  
                      Select device "Den"
-                      and click "Toggle"
-                    
+                      and click "Toggle"                   
                      cmnd/den/POWER TOGGLE --->
                                            <--- cmnd/den/POWER TOGGLE
                  <--- HV cmd to toggle Den
  sends x-10 cmd
-  to toggle Den
-     
+  to toggle Den    
  Auto reports
   X-10 state     --->
-                     stat/den/POWER ON     --->
+                    stat/den/POWER ON     --->
 </pre>
 <br>
 <br>
