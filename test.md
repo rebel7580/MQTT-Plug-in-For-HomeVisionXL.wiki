@@ -1,4 +1,4 @@
-<h1>MQTT Client Plug-in - Introduction</h1>
+<h1>MQTT Client Plug-in</h1>
 
 
 <h2>Overview</h2>
