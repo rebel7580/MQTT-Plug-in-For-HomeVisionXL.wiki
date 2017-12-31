@@ -1,6 +1,4 @@
 <h1>MQTT Client Plug-in</h1>
-
-
 <h2>Overview</h2>
 The MQTT Client Plug-in provides an client interface to MQTT for HomeVision.
 The MQTT interface has three distinct functions:
