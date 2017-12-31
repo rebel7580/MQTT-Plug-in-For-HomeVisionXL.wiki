@@ -290,16 +290,16 @@ which will then set the X-10 device to the requested state.
 If the command topic causes a X-10 state change, then the Plug-in completes the sequence by publishing a state topic showing the new state.
 Here's a sequence chart example that might make it more clear:
 <pre>HomeVision              Plug-in                   MQTT Broker
-                     Select device "Den"
-                      and click "Toggle"                   
-                     cmnd/den/POWER TOGGLE --->
-                                           <--- cmnd/den/POWER TOGGLE
-                 <--- HV cmd to toggle Den
-sends x-10 cmd
-    to toggle Den    
-   Auto reports
-    X-10 state     --->
-                    stat/den/POWER ON     --->
+                       Select device "Den"
+                        and click "Toggle"                   
+                       cmnd/den/POWER TOGGLE --->
+                                             <--- cmnd/den/POWER TOGGLE
+                   <--- HV cmd to toggle Den
+    sends x-10 cmd
+     to toggle Den    
+    Auto reports
+     X-10 state     --->
+                       stat/den/POWER ON     --->
 </pre>
 <br>
 <br>
