@@ -1,0 +1,63 @@
+
+----------------------------
+Revision : 1.22
+Date : 2018/1/1 20:5:53
+Description :
+Allow a cmnd//power payload of ? to mean return status only (same as empty)
+Catch error return from publish if bad topic (mqtt-1.0.tm)
+Add in version 3 changes in loadconfig
+Make config window resizable and save size
+Fix bug in cfg_copy_x10 when no ID present
+Change foreground color of combobox to gray when disabled
+Remove some old debug statements
+
+----------------------------
+Revision : 1.23
+Date : 2018/1/1 20:24:47
+Description :
+Add two new potential topic slots to config database
+Add in version 4 changes in loadconfig
+
+----------------------------
+Revision : 1.21
+Date : 2017/12/31 2:12:51
+Description :
+Use action plug-in instead of direct commands to get cmd queuing
+Add model types
+Add level setting and reporting
+Add custom lights
+Change switches in subrevc to use pre/postfixes
+Remove old validation and refine it some more.
+
+----------------------------
+Revision : 1.20
+Date : 2017/12/29 6:14:26
+Description :
+Fix bug in delete for x10 not working
+
+
+----------------------------
+Revision : 1.19
+Description :
+add mqtt disconnect (from mqtt-1.0.tm)
+allow multiple X-10 devices with same topic
+Validate: separate for names and topics
+Allow hash in full topics
+Trim brackets from topic when topic has spaces
+
+----------------------------
+Revision : 1.18
+Description :
+Fix netioaction bug for: add ability to send any MQTT msg via netio and serial
+
+----------------------------
+Revision : 1.17
+Date : 2017/12/22 18:55:42
+Description :
+Add ability to send any MQTT msg via netio and serial
+
+----------------------------
+Revision : 1.16
+Date : 2017/12/21 3:3:32
+Description :
+Baseline version
