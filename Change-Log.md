@@ -1,5 +1,21 @@
 <pre>
 ----------------------------
+Revision : 1.24
+Date : 2018/1/2 16:30:58
+Description :
+Fix subrecv for custom lights
+Simplify right-click code
+Change validation to prohibit wildcards
+Fix device delete
+
+----------------------------
+Revision : 1.23
+Date : 2018/1/1 20:24:47
+Description :
+Add two new potential topic slots to config database
+Add in version 4 changes in loadconfig
+
+----------------------------
 Revision : 1.22
 Date : 2018/1/1 20:5:53
 Description :
@@ -10,13 +26,6 @@ Make config window resizable and save size
 Fix bug in cfg_copy_x10 when no ID present
 Change foreground color of combobox to gray when disabled
 Remove some old debug statements
-
-----------------------------
-Revision : 1.23
-Date : 2018/1/1 20:24:47
-Description :
-Add two new potential topic slots to config database
-Add in version 4 changes in loadconfig
 
 ----------------------------
 Revision : 1.21
@@ -34,7 +43,6 @@ Revision : 1.20
 Date : 2017/12/29 6:14:26
 Description :
 Fix bug in delete for x10 not working
-
 
 ----------------------------
 Revision : 1.19
