@@ -6,14 +6,20 @@ to control HomeVision's X-10 and Custom Light modules.
 The MQTT interface has three distinct functions:
 <ul>
 <li>
-"External" MQTT devices can be controlled and status can be received from them.
-Actions such as setting Flags or Variables and running macros can be taken based on that status.
+For "External" MQTT-enabled devices (e.g., Sonoff switches with Tasmota SW),
+the MQTT Plug-in acts as an MQTT controller.
 The plug-in PUBLISHES <i>command</i> topics to these devices
-and SUBSCRIBES to <i>status</i> topics from these devices.
+to control them
+and SUBSCRIBES to <i>status</i> topics from these devices to track state changes.
+Actions such as setting Flags or Variables and running macros can be taken based on that status.
 <li>
-"Internal" X-10 and Custom Light devices defined in HomeVision can be controlled by external entities via MQTT.
-The plug-in PUBLISHES <i>status</i> topics from these devices 
-and SUBSCRIBES to <i>command</i> topics to these devices.
+For "Internal" X-10 and Custom Light devices defined in HomeVision,
+the MQTT Plug-in acts as a "proxy" for them, essentially making them appear to be MQTT-enabled.
+For each selected device, the plug-in 
+SUBSCRIBES to a <i>command</i> topic to it
+so it can be controlled
+and
+PUBLISHES a <i>status</i> topic from it when it changes state.
 <li>
 Generic MQTT topics can be sent from your schedule via serial commands or from NetIO, independent of any configured devices.
 </ul>
