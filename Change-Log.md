@@ -1,5 +1,14 @@
 <pre>
 ----------------------------
+Revision : 1.25
+Date : 2018/1/3 3:0:39
+Description :
+Redo X10/Light  update proc
+Force x10 and Light updates from controller when first starting
+For Netio gets, return on/off state
+Improve reliability of some code
+
+----------------------------
 Revision : 1.24
 Date : 2018/1/2 16:30:58
 Description :
