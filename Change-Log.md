@@ -1,5 +1,11 @@
 <pre>
 ----------------------------
+Revision : 1.27
+Date : 2018/1/7 19:41:30
+Description :
+Add QOS settings
+
+----------------------------
 Revision : 1.25
 Date : 2018/1/3 3:0:39
 Description :
