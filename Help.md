@@ -241,6 +241,8 @@ change it to the MQTT broker's domain or explicit IP address.
 <li>
 "MQTT Broker Port" defaults to "1883" and probably won't need to change.
 <li>
+QOS values for Publish and Subscribe messages can be set for brokers that do not support the defaults of QOS 1 for Publish and QOS 2 for Subscribe.
+<li>
 If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
 <li>
 "Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed.
