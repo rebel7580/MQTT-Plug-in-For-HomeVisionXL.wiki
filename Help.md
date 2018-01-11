@@ -177,9 +177,7 @@ When a device is deleted, the plug-in un-subscribes to any topics related to tha
 When "Done" is clicked, devices with standard topics are subscribed to their state and LWT full topics.
 Devices with custom topics are subscribed only to the topic as-is.
 </ul>
-<b>Int Device Tab</b>
-<br>
-<br>
+<h3>Int Device Tab</h3>
 This tab contains a list of supported Internal devices (X-10 and/or Custom Lights).
 <ul>
 <li>
