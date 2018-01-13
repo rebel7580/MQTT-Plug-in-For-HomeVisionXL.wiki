@@ -1,4 +1,39 @@
 <pre>
+
+----------------------------
+Revision : 1.32
+Date : 2018/1/13 5:16:33
+Author : 'ron'
+Description :
+Fix delete issue that unsubscribed from wrong topic
+Refined Layout of Settings tab.
+Added images to all buttons
+Save column widths
+
+----------------------------
+Revision : 1.31
+Date : 2018/1/12 4:5:14
+Description :
+Change some instances of "Device" to "Object" for internal.
+
+----------------------------
+Revision : 1.30
+Date : 2018/1/12 3:42:44
+Description :
+remove id +256 shift for custom lights
+
+----------------------------
+Revision : 1.29
+Date : 2018/1/12 1:58:9
+Description :
+Add flag, var, hvac to internal objects
+
+----------------------------
+Revision : 1.28
+Date : 2018/1/10 21:48:7
+Description :
+Clear selection when entering Settings tab
+
 ----------------------------
 Revision : 1.27
 Date : 2018/1/7 19:41:30
