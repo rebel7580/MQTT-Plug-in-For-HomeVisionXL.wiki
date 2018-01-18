@@ -110,7 +110,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=37 style='mso-height-source:userset;height:27.75pt'>
   <td height=37 class=xl6413514 style='height:27.75pt'>Flag</td>
   <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>integer</td>
   <td class=xl6613514 width=396 style='width:297pt'>Mask integer with 0x01, if
   one Set Flag, then Run Macro A, if any.<br>
@@ -184,7 +184,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6313514>cycle</td>
   <td class=xl6513514>No Action</td>
  </tr>
@@ -198,7 +198,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>No</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>off</td>
   <td class=xl6513514>No Action</td>
  </tr>
