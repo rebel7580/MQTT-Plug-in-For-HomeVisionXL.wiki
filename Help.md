@@ -86,12 +86,9 @@ For each External device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-See
+For a full list of Actions based on the received topic and payload, see
 
 [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
-
-[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
-for a full list of Actions based on the received topic and payload.
 <br>
 <br>
 When an Internal device changes state, the plug-in will <i>publish</i> a state command to indicate the device's new state.
