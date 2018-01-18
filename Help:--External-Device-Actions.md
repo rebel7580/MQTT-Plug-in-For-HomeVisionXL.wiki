@@ -15,16 +15,6 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 <table border=0 cellpadding=0 cellspacing=0 width=793 style='border-collapse:
  collapse;table-layout:fixed;width:595pt'>
- <col class=xl6313514 width=103 style='mso-width-source:userset;mso-width-alt:
- 3766;width:77pt'>
- <col class=xl6313514 width=83 style='mso-width-source:userset;mso-width-alt:
- 3035;width:62pt'>
- <col class=xl6313514 width=113 style='mso-width-source:userset;mso-width-alt:
- 4132;width:85pt'>
- <col class=xl6313514 width=98 style='mso-width-source:userset;mso-width-alt:
- 3584;width:74pt'>
- <col class=xl6513514 width=396 style='mso-width-source:userset;mso-width-alt:
- 14482;width:297pt'>
 
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6913514 style='height:12.75pt'></td>
