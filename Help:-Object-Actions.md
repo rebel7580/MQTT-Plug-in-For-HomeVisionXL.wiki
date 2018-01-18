@@ -57,7 +57,7 @@ The following Table describes the Action and MQTT response for Objects when they
  </tr>
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl724066>none of &quot;?&quot;</td>
+  <td class=xl724066>none or &quot;?&quot;</td>
   <td class=xl734066>&nbsp;</td>
   <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
   {level in %}|Off</td>
@@ -91,7 +91,7 @@ The following Table describes the Action and MQTT response for Objects when they
   {level in %}|Off</td>
  </tr>
  <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-11</td>
+  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
   <td class=xl744066>value</td>
   <td class=xl734066>Set to On at level {value}%</td>
   <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
@@ -99,7 +99,7 @@ The following Table describes the Action and MQTT response for Objects when they
  </tr>
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl634066>none of &quot;?&quot;</td>
+  <td class=xl634066>none or &quot;?&quot;</td>
   <td class=xl654066></td>
   <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
   {level in %}|Off</td>
@@ -141,7 +141,7 @@ The following Table describes the Action and MQTT response for Objects when they
  </tr>
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl724066>none of &quot;?&quot;</td>
+  <td class=xl724066>none or &quot;?&quot;</td>
   <td class=xl734066>&nbsp;</td>
   <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'> 
   </span>Set|Clear</td>
@@ -181,7 +181,7 @@ The following Table describes the Action and MQTT response for Objects when they
  </tr>
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl634066>none of &quot;?&quot;</td>
+  <td class=xl634066>none or &quot;?&quot;</td>
   <td class=xl654066></td>
   <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'> 
   </span>{value}</td>
@@ -224,7 +224,7 @@ The following Table describes the Action and MQTT response for Objects when they
  </tr>
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl724066>none of &quot;?&quot;</td>
+  <td class=xl724066>none or &quot;?&quot;</td>
   <td class=xl734066>&nbsp;</td>
   <td class=xl734066>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
   {temperature} {setpoint}</td>
@@ -271,10 +271,6 @@ The following Table describes the Action and MQTT response for Objects when they
 
 </div>
 
-
-<!----------------------------->
-<!--END OF OUTPUT FROM EXCEL PUBLISH AS WEB PAGE WIZARD-->
-<!----------------------------->
 </body>
 
 </html>
