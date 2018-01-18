@@ -12,7 +12,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 <body>
 
-The following Tabledescribes the Actions and MQTT response for Objects when they receive the listed command topic.
+The following Table describes the Action and MQTT response for Objects when they receive the listed command topic and payload.
 <br>
 <br>
 <div id="MQTT Actions_int_4066" align=center x:publishsource="Excel">
