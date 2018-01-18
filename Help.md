@@ -1,4 +1,13 @@
-<h1>MQTT Client Plug-in</h1>
+<!-- $Revision: 1.9 $ -->
+<!-- $Date: 2018/01/07 19:50:22 $ -->
+<html>
+<head>
+<title>
+MQTT Client Plug-in
+</title>
+</head>
+<body>
+<font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
@@ -66,9 +75,10 @@ The plug-in receives this report by <i>subscribing</i> to the state topic. (See 
 An empty payload requests the device to publish its state without changing the state of the device.
 <br>
 <br>
-HomeVision (X-10 and Custom Light) devices <i>subscribe</i> to commands so that external entities can control them.
+HomeVision Objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-
+See 
+[Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions) for a full list of Actions based on the received topic and payload.
 <h3>Standard State Topic</h3>
 For each External device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -76,6 +86,8 @@ For each External device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
+See 
+[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions) for a full list of Actions based on the received topic and payload.
 <br>
 <br>
 When an Internal device changes state, the plug-in will <i>publish</i> a state command to indicate the device's new state.
@@ -103,7 +115,7 @@ See below for Name rules.<li>
 <i>Topic</i> is the topic used for publishing and subscribing.
 See below for Topic rules.
 <li>
-The <i>Flag/Var</i> column shows the Flag (f#) or Variable (v#) assigned to the device.
+The <i>Flag/Var</i> column shows the Flag (FL-#) or Variable (VA-#) assigned to the device.
 If none is assigned, a "-" will show.
 <li>
 The <i>Macro</i> column shows the Macro(s) assigned to the device in the form {on macro#}/{off macro#}.
@@ -393,3 +405,6 @@ Examples:
 </pre>
 Note: For NetIO, a topic with spaces must be enclosed by braces {}.
 Double-quotes are not allowed due to the way NetIO handles arguments of the netioaction command.
+</body>
+</html>
+
