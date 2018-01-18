@@ -16,6 +16,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
 The following Tabledescribes the Actions and MQTT response for Objects when they receive the listed command topic.
 <br>
 <br>
+<div id="MQTT Actions_int_4066" align=center x:publishsource="Excel">
 <table border=0 cellpadding=0 cellspacing=0 width=1095 style='border-collapse:
  collapse;table-layout:fixed;width:822pt'>
  <col class=xl634066 width=115 style='mso-width-source:userset;mso-width-alt:
