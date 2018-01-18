@@ -77,9 +77,7 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision Objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-See 
-
-[Help:Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions) for a full list of Actions based on the received topic and payload.
+See [Help:Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions) for a full list of Actions based on the received topic and payload.
 <h3>Standard State Topic</h3>
 For each External device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -87,8 +85,7 @@ For each External device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-See 
-[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions) for a full list of Actions based on the received topic and payload.
+See [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions) for a full list of Actions based on the received topic and payload.
 <br>
 <br>
 When an Internal device changes state, the plug-in will <i>publish</i> a state command to indicate the device's new state.
