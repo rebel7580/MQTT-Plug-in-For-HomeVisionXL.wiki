@@ -18,13 +18,7 @@ The following Table describes the Action and MQTT response for Objects when they
 <div id="MQTT Actions_int_4066" align=center x:publishsource="Excel">
 <table border=0 cellpadding=0 cellspacing=0 width=1095 style='border-collapse:
  collapse;table-layout:fixed;width:822pt'>
- <col class=xl634066 width=115 style='mso-width-source:userset;mso-width-alt:
- 4205;width:86pt'>
- <col class=xl634066 width=98 style='mso-width-source:userset;mso-width-alt:
- 3584;width:74pt'>
- <col class=xl654066 width=396 style='mso-width-source:userset;mso-width-alt:
- 14482;width:297pt'>
- <col width=486 style='mso-width-source:userset;mso-width-alt:17773;width:365pt'>
+
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl634066 style='height:12.75pt'></td>
   <td class=xl634066></td>
