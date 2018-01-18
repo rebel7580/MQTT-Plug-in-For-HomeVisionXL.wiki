@@ -25,13 +25,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  3584;width:74pt'>
  <col class=xl6513514 width=396 style='mso-width-source:userset;mso-width-alt:
  14482;width:297pt'>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6913514 width=103 style='height:12.75pt;width:77pt'></td>
-  <td class=xl6913514 width=83 style='width:62pt'></td>
-  <td class=xl6913514 width=113 style='width:85pt'>External devices</td>
-  <td class=xl6713514 width=98 style='width:74pt'></td>
-  <td class=xl6813514 width=396 style='width:297pt'></td>
- </tr>
+
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6913514 style='height:12.75pt'></td>
   <td class=xl6913514></td>
