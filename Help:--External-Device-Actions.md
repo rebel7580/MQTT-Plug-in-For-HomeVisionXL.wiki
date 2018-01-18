@@ -96,7 +96,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
   <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>on</td>
   <td class=xl6513514>Set Flag, then Run Macro A</td>
  </tr>
