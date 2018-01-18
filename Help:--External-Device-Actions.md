@@ -10,7 +10,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
 </head>
 
 <body>
-The following Table describes the Action for External Device when they receive the listed status topic and payload. 
+The following Table describes the Action for External Devices when they receive the listed status topic and payload. 
 <br>
 <br>
 <div id="MQTT Actions_int_13514" align=center x:publishsource="Excel">
