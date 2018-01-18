@@ -103,7 +103,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
   <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>off</td>
   <td class=xl6513514>Clear Flag, then Run Macro B</td>
  </tr>
@@ -120,7 +120,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>integer</td>
   <td class=xl6613514 width=396 style='width:297pt'>Mask integer with 0xFF, Set
   Var with result. No Macro is Run</td>
@@ -170,14 +170,14 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>on</td>
   <td class=xl6513514>Set Var to 1, then Run Macro A</td>
  </tr>
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>off</td>
   <td class=xl6513514>Set Var to 0, then Run Macro B</td>
  </tr>
@@ -191,7 +191,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>No</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6413514>on</td>
   <td class=xl6513514>No Action</td>
  </tr>
@@ -205,7 +205,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
  <tr height=17 style='height:12.75pt'>
   <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
   <td class=xl6413514>No</td>
-  <td class=xl6413514>Macro A/Macro B</td>
+  <td class=xl6413514>Macro A/ Macro B</td>
   <td class=xl6313514>cycle</td>
   <td class=xl6513514>Increment Var. No Macro is Run</td>
  </tr>
