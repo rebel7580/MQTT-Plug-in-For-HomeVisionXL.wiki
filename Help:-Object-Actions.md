@@ -27,7 +27,7 @@ The following Table describes the Action and MQTT response for Objects when they
   <td>Object Type</td>
   <td>Payload</td>
   <td>Action</td>
-  <td>Response</td>
+  <td>Response*</td>
  </tr>
  <tr>
   <td></td>
@@ -219,7 +219,8 @@ The following Table describes the Action and MQTT response for Objects when they
   <td>hvac</td>
   <td>on value</td>
   <td>Set Setpoint to value</td>
-  <td>-</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
+  {temperature} {setpoint}</td>
  </tr>
  <tr>
   <td>hvac</td>
@@ -237,13 +238,14 @@ The following Table describes the Action and MQTT response for Objects when they
   <td>hvac</td>
   <td>value</td>
   <td>Set Setpoint to value</td>
-  <td>-</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
+  {temperature} {setpoint}</td>
  </tr>
  <tr>
   <td>temp</td>
   <td>none or &quot;?&quot;</td>
   <td>&nbsp;</td>
-  <td>stat/topic/POWER{temperature}</td>
+  <td>stat/topic/POWER {temperature}</td>
  </tr>
  <tr>
   <td>temp</td>
@@ -278,7 +280,9 @@ The following Table describes the Action and MQTT response for Objects when they
 </table>
 
 </div>
-
+<br>
+<br>
+* Except for status queries (payload empty or "?"), status responses are sent only if the Action actually changes the object's state.
 </body>
 
 </html>
