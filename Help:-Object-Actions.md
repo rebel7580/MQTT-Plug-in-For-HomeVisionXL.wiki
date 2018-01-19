@@ -1,266 +1,280 @@
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:x="urn:schemas-microsoft-com:office:excel"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 12">
-<link rel=File-List href="MQTT%20Actions_int_files/filelist.xml">
-
-</head>
-
+<html>
 <body>
-
 The following Table describes the Action and MQTT response for Objects when they receive the listed command topic and payload.
 <br>
 <br>
-<div id="MQTT Actions_int_4066" align=center x:publishsource="Excel">
-<table border=0 cellpadding=0 cellspacing=0 width=1095 style='border-collapse:
- collapse;table-layout:fixed;width:822pt'>
+<div align=center>
+<table>
 
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'></td>
-  <td class=xl634066></td>
-  <td class=xl654066></td>
-  <td class=xl154066></td>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl674066 style='height:12.75pt'>topic:</td>
-  <td class=xl684066 colspan=2>cmnd/topic/POWER<span
-  style='mso-spacerun:yes'> </span></td>
-  <td class=xl694066></td>
+ <tr>
+  <td>topic:</td>
+  <td colspan=2>cmnd/topic/POWER<span> </span></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl674066 style='height:12.75pt'></td>
-  <td class=xl674066></td>
-  <td class=xl684066></td>
-  <td class=xl694066></td>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl674066 style='height:12.75pt'>Object Type</td>
-  <td class=xl674066>Payload</td>
-  <td class=xl714066>Action</td>
-  <td class=xl704066>Response</td>
+ <tr>
+  <td>Object Type</td>
+  <td>Payload</td>
+  <td>Action</td>
+  <td>Response</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'></td>
-  <td class=xl634066></td>
-  <td class=xl654066></td>
-  <td class=xl154066></td>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl724066>none or &quot;?&quot;</td>
-  <td class=xl734066>&nbsp;</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>X-10</td>
+  <td>none or &quot;?&quot;</td>
+  <td>&nbsp;</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}|Off</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl724066>on<span style='mso-spacerun:yes'> </span></td>
-  <td class=xl734066>Set to On</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>X-10</td>
+  <td>on<span > </span></td>
+  <td>Set to On</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl724066>on value</td>
-  <td class=xl734066>Set to On at level {value}%</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>X-10</td>
+  <td>on value</td>
+  <td>Set to On at level {value}%</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl724066>off</td>
-  <td class=xl734066>Set to Off</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>X-10</td>
+  <td>off</td>
+  <td>Set to Off</td>
+  <td>stat/topic/POWER<span > 
   </span>Off</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl724066>toggle</td>
-  <td class=xl734066>Toggle<span style='mso-spacerun:yes'> </span></td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>X-10</td>
+  <td>toggle</td>
+  <td>Toggle<span > </span></td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}|Off</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>X-10</td>
-  <td class=xl744066>value</td>
-  <td class=xl734066>Set to On at level {value}%</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>X-10</td>
+  <td>value</td>
+  <td>Set to On at level {value}%</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl634066>none or &quot;?&quot;</td>
-  <td class=xl654066></td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>Custom Light</td>
+  <td>none or &quot;?&quot;</td>
+  <td></td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}|Off</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl634066>on<span style='mso-spacerun:yes'> </span></td>
-  <td class=xl654066>Set to On</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>Custom Light</td>
+  <td>on<span > </span></td>
+  <td>Set to On</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl634066>on value</td>
-  <td class=xl654066>Set to On at level {value}%</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>Custom Light</td>
+  <td>on value</td>
+  <td>Set to On at level {value}%</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl634066>off</td>
-  <td class=xl654066>Set to Off</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>Custom Light</td>
+  <td>off</td>
+  <td>Set to Off</td>
+  <td>stat/topic/POWER<span > 
   </span>Off</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl634066>toggle</td>
-  <td class=xl654066>Toggle<span style='mso-spacerun:yes'> </span></td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>Custom Light</td>
+  <td>toggle</td>
+  <td>Toggle<span > </span></td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}|Off</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Custom Light</td>
-  <td class=xl644066>value</td>
-  <td class=xl654066>Set to On at level {value}%</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>On
+ <tr>
+  <td>Custom Light</td>
+  <td>value</td>
+  <td>Set to On at level {value}%</td>
+  <td>stat/topic/POWER<span >  </span>On
   {level in %}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl724066>none or &quot;?&quot;</td>
-  <td class=xl734066>&nbsp;</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>Flag</td>
+  <td>none or &quot;?&quot;</td>
+  <td>&nbsp;</td>
+  <td>stat/topic/POWER<span > 
   </span>Set|Clear</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl724066>on | set</td>
-  <td class=xl734066>Set Flag</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>Flag</td>
+  <td>on | set</td>
+  <td>Set Flag</td>
+  <td>stat/topic/POWER<span > 
   </span>Set</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl724066>on value</td>
-  <td class=xl734066>Mask value with 0x01, if one then Set, if zero then Clear</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>Flag</td>
+  <td>on value</td>
+  <td>Mask value with 0x01, if one then Set, if zero then Clear</td>
+  <td>-</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl724066>off | clear</td>
-  <td class=xl734066>Clear Flag</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>Flag</td>
+  <td>off | clear</td>
+  <td>Clear Flag</td>
+  <td>stat/topic/POWER<span > 
   </span>Clear</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl724066>toggle</td>
-  <td class=xl734066>Toggle Flag</td>
-  <td class=xl734066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>Flag</td>
+  <td>toggle</td>
+  <td>Toggle Flag</td>
+  <td>stat/topic/POWER<span > 
   </span>Set|Clear</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>Flag</td>
-  <td class=xl744066>value</td>
-  <td class=xl734066>Mask value with 0x01, if one then Set, if zero then Clear</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>Flag</td>
+  <td>value</td>
+  <td>Mask value with 0x01, if one then Set, if zero then Clear</td>
+  <td>-</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl634066>none or &quot;?&quot;</td>
-  <td class=xl654066></td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+ <tr>
+  <td>Var</td>
+  <td>none or &quot;?&quot;</td>
+  <td></td>
+  <td>stat/topic/POWER<span > 
   </span>{value}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl634066>on<span style='mso-spacerun:yes'> </span></td>
-  <td class=xl654066>Set Var to 1</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>1</td>
+ <tr>
+  <td>Var</td>
+  <td>on<span > </span></td>
+  <td>Set Var to 1</td>
+  <td>stat/topic/POWER<span >  </span>1</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl634066>on value</td>
-  <td class=xl664066 width=396 style='width:297pt'>Mask integer with 0xFF, Set
+ <tr>
+  <td>Var</td>
+  <td>on value</td>
+  <td>Mask integer with 0xFF, Set
   Var with result</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+  <td>stat/topic/POWER<span > 
   </span>{value}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl634066>off</td>
-  <td class=xl654066>Set Var to 0</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'>  </span>0</td>
+ <tr>
+  <td>Var</td>
+  <td>off</td>
+  <td>Set Var to 0</td>
+  <td>stat/topic/POWER<span >  </span>0</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl634066>toggle</td>
-  <td class=xl654066>Mask Var value with 0x01, if one then Set to 0, if 0 then
+ <tr>
+  <td>Var</td>
+  <td>toggle</td>
+  <td>Mask Var value with 0x01, if one then Set to 0, if 0 then
   Set to 1</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+  <td>stat/topic/POWER<span > 
   </span>0|1</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl634066 style='height:12.75pt'>Var</td>
-  <td class=xl644066>value</td>
-  <td class=xl664066 width=396 style='width:297pt'>Mask value with 0xFF, Set
+ <tr>
+  <td>Var</td>
+  <td>value</td>
+  <td>Mask value with 0xFF, Set
   Var with result</td>
-  <td class=xl654066>stat/topic/POWER<span style='mso-spacerun:yes'> 
+  <td>stat/topic/POWER<span > 
   </span>{value}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl724066>none or &quot;?&quot;</td>
-  <td class=xl734066>&nbsp;</td>
-  <td class=xl734066>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
+ <tr>
+  <td>hvac</td>
+  <td>none or &quot;?&quot;</td>
+  <td>&nbsp;</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
   {temperature} {setpoint}</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl724066>on<span style='mso-spacerun:yes'> </span></td>
-  <td class=xl734066>Not Supported</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>hvac</td>
+  <td>on<span > </span></td>
+  <td>Not Supported</td>
+  <td>-</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl724066>on value</td>
-  <td class=xl734066>Not Supported</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>hvac</td>
+  <td>on value</td>
+  <td>Set Setpoint to value</td>
+  <td>-</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl724066>off</td>
-  <td class=xl734066>Not Supported</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>hvac</td>
+  <td>off</td>
+  <td>Not Supported</td>
+  <td>-</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl724066>toggle</td>
-  <td class=xl734066>Not Supported</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>hvac</td>
+  <td>toggle</td>
+  <td>Not Supported</td>
+  <td>-</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl724066 style='height:12.75pt'>hvac</td>
-  <td class=xl744066>value</td>
-  <td class=xl734066>Not Supported</td>
-  <td class=xl734066>-</td>
+ <tr>
+  <td>hvac</td>
+  <td>value</td>
+  <td>Set Setpoint to value</td>
+  <td>-</td>
  </tr>
- <![if supportMisalignedColumns]>
- <tr height=0 style='display:none'>
-  <td width=115 style='width:86pt'></td>
-  <td width=98 style='width:74pt'></td>
-  <td width=396 style='width:297pt'></td>
-  <td width=486 style='width:365pt'></td>
+ <tr>
+  <td>temp</td>
+  <td>none or &quot;?&quot;</td>
+  <td>&nbsp;</td>
+  <td>stat/topic/POWER{temperature}</td>
  </tr>
- <![endif]>
+ <tr>
+  <td>temp</td>
+  <td>on<span > </span></td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
+ <tr>
+  <td>temp</td>
+  <td>on value</td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
+ <tr>
+  <td>temp</td>
+  <td>off</td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
+ <tr>
+  <td>temp</td>
+  <td>toggle</td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
+ <tr>
+  <td>temp</td>
+  <td>value</td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
 </table>
 
 </div>
