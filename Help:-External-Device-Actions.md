@@ -1,214 +1,181 @@
+<!-- $Revision: 1.9 $ -->
+<!-- $Date: 2018/01/07 19:50:22 $ -->
 <html>
-
+<head>
+<title>
+MQTT External Device Actions
+</title>
+</head>
 <body>
-
+topic: stat/topic/POWER
 <div align=center>
-
-<table>
-
+<table border="1" cellspacing="0">
  <tr>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
+  <th>Flag/Var</th>
+  <th>Var as Flag</th>
+  <th>Macro</th>
+  <th>Payload</th>
+  <th>Action</th>
  </tr>
  <tr>
-  <td>topic:</td>
-  <td colspan=2>stat/topic/POWER<span > </span></td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>Flag/Var</td>
-  <td>Var as Flag</td>
-  <td>Macro</td>
-  <td>Payload</td>
-  <td>Action</td>
- </tr>
- <tr>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>-/-</td>
-  <td>on</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">-/-</td>
+  <td align="center">on</td>
   <td>Set Flag</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>-/-</td>
-  <td>off</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">-/-</td>
+  <td align="center">off</td>
   <td>Clear Flag</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>Macro A/-</td>
-  <td>on</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">Macro A/-</td>
+  <td align="center">on</td>
   <td>Set Flag, then Run Macro A</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>Macro A/-</td>
-  <td>off</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">Macro A/-</td>
+  <td align="center">off</td>
   <td>Clear Flag</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>-/Macro B</td>
-  <td>on</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">-/Macro B</td>
+  <td align="center">on</td>
   <td>Set Flag</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>-/Macro B</td>
-  <td>off</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">-/Macro B</td>
+  <td align="center">off</td>
   <td>Clear Flag, then Run Macro B</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>Macro A/Macro B</td>
-  <td>on</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">on</td>
   <td>Set Flag, then Run Macro A</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>Macro A/Macro B</td>
-  <td>off</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">off</td>
   <td>Clear Flag, then Run Macro B</td>
  </tr>
  <tr>
-  <td>Flag</td>
-  <td>x</td>
-  <td>Macro A/Macro B</td>
-  <td>integer</td>
+  <td align="center">Flag</td>
+  <td align="center">x</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">integer</td>
   <td>Mask integer with 0x01, if
   one Set Flag, then Run Macro A, if any.<br>
     If zero, Clear Flag<span></span>then Run Macro
   B, if any</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>x</td>
-  <td>Macro A/Macro B</td>
-  <td>integer</td>
+  <td align="center">Var</td>
+  <td align="center">x</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">integer</td>
   <td >Mask integer with 0xFF, Set
   Var with result. No Macro is Run</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>-/-</td>
-  <td>on</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">-/-</td>
+  <td align="center">on</td>
   <td>Set Var to 1</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>-/-</td>
-  <td>off</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">-/-</td>
+  <td align="center">off</td>
   <td>Set Var to 0</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>Macro A/-</td>
-  <td>on</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">Macro A/-</td>
+  <td align="center">on</td>
   <td>Set Var to 1, then Run Macro A</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>Macro A/-</td>
-  <td>off</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">Macro A/-</td>
+  <td align="center">off</td>
   <td>Set Var to 0</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>-/Macro B</td>
-  <td>on</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">-/Macro B</td>
+  <td align="center">on</td>
   <td>Set Var to 1</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>-/Macro B</td>
-  <td>off</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">-/Macro B</td>
+  <td align="center">off</td>
   <td>Set Var to 0, then Run Macro B</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>Macro A/Macro B</td>
-  <td>on</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">on</td>
   <td>Set Var to 1, then Run Macro A</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>Macro A/Macro B</td>
-  <td>off</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">off</td>
   <td>Set Var to 0, then Run Macro B</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>Yes</td>
-  <td>Macro A/Macro B</td>
-  <td>cycle</td>
+  <td align="center">Var</td>
+  <td align="center">Yes</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">cycle</td>
   <td>No Action</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>No</td>
-  <td>Macro A/Macro B</td>
-  <td>on</td>
+  <td align="center">Var</td>
+  <td align="center">No</td>
+  <td align="center">Macro A/Macro B</td>
+  <td align="center">on</td>
   <td>No Action</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>No</td>
-  <td>Macro A/Macro B</td>
-  <td>off</td>
+  <td align="center">Var</td>
+  <td align="center">No</td>
+  <td align="center">Macro A/Macro B</td>
+  <td align="center">off</td>
   <td>No Action</td>
  </tr>
  <tr>
-  <td>Var</td>
-  <td>No</td>
-  <td>Macro A/Macro B</td>
-  <td>cycle</td>
+  <td align="center">Var</td>
+  <td align="center">No</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">cycle</td>
   <td>Increment Var. No Macro is Run</td>
  </tr>
- <tr>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
- </tr>
 </table>
-
 </div>
-
 </body>
-
 </html>
