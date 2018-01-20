@@ -1,11 +1,7 @@
 <!-- $Revision: 1.9 $ -->
 <!-- $Date: 2018/01/07 19:50:22 $ -->
 <html>
-<head>
-<title>
-MQTT External Device Actions
-</title>
-</head>
+
 <body>
 topic: stat/topic/POWER
 <div align=center>
@@ -157,14 +153,14 @@ topic: stat/topic/POWER
  <tr>
   <td align="center">Var</td>
   <td align="center">No</td>
-  <td align="center">Macro A/Macro B</td>
+  <td align="center">Macro A / Macro B</td>
   <td align="center">on</td>
   <td>No Action</td>
  </tr>
  <tr>
   <td align="center">Var</td>
   <td align="center">No</td>
-  <td align="center">Macro A/Macro B</td>
+  <td align="center">Macro A / Macro B</td>
   <td align="center">off</td>
   <td>No Action</td>
  </tr>
@@ -178,4 +174,4 @@ topic: stat/topic/POWER
 </table>
 </div>
 </body>
-</html>
+</html>>
