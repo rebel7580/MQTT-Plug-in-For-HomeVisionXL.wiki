@@ -1,232 +1,210 @@
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:x="urn:schemas-microsoft-com:office:excel"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 12">
-<link rel=File-List href="MQTT%20Actions_ext_files/filelist.xml">
-</head>
+<html>
 
 <body>
-The following Table describes the Action for External Devices when they receive the listed status topic and payload. 
-<br>
-<br>
-<div id="MQTT Actions_int_13514" align=center x:publishsource="Excel">
 
-<table border=0 cellpadding=0 cellspacing=0 width=793 style='border-collapse:
- collapse;table-layout:fixed;width:595pt'>
+<div align=center>
 
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6913514 style='height:12.75pt'></td>
-  <td class=xl6913514></td>
-  <td class=xl6713514></td>
-  <td class=xl6713514></td>
-  <td class=xl6813514></td>
+<table>
+
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6713514 style='height:12.75pt'>topic:</td>
-  <td class=xl6813514 colspan=2>stat/topic/POWER<span
-  style='mso-spacerun:yes'> </span></td>
-  <td class=xl6713514></td>
-  <td class=xl6813514></td>
+ <tr>
+  <td>topic:</td>
+  <td colspan=2>stat/topic/POWER<span > </span></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6713514 style='height:12.75pt'></td>
-  <td class=xl6713514></td>
-  <td class=xl6713514></td>
-  <td class=xl6813514></td>
-  <td class=xl6813514></td>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6713514 style='height:12.75pt'>Flag/Var</td>
-  <td class=xl6713514>Var as Flag</td>
-  <td class=xl6713514>Macro</td>
-  <td class=xl6713514>Payload</td>
-  <td class=xl6813514>Action</td>
+ <tr>
+  <td>Flag/Var</td>
+  <td>Var as Flag</td>
+  <td>Macro</td>
+  <td>Payload</td>
+  <td>Action</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6313514 style='height:12.75pt'></td>
-  <td class=xl6313514></td>
-  <td class=xl6313514></td>
-  <td class=xl6313514></td>
-  <td class=xl6513514></td>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>-/-</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Flag</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>-/-</td>
+  <td>on</td>
+  <td>Set Flag</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>-/-</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Clear Flag</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>-/-</td>
+  <td>off</td>
+  <td>Clear Flag</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/-</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Flag, then Run Macro A</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>Macro A/-</td>
+  <td>on</td>
+  <td>Set Flag, then Run Macro A</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/-</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Clear Flag</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>Macro A/-</td>
+  <td>off</td>
+  <td>Clear Flag</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>-/Macro B</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Flag</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>-/Macro B</td>
+  <td>on</td>
+  <td>Set Flag</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>-/Macro B</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Clear Flag, then Run Macro B</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>-/Macro B</td>
+  <td>off</td>
+  <td>Clear Flag, then Run Macro B</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Flag, then Run Macro A</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>Macro A/Macro B</td>
+  <td>on</td>
+  <td>Set Flag, then Run Macro A</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Clear Flag, then Run Macro B</td>
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>Macro A/Macro B</td>
+  <td>off</td>
+  <td>Clear Flag, then Run Macro B</td>
  </tr>
- <tr height=37 style='mso-height-source:userset;height:27.75pt'>
-  <td height=37 class=xl6413514 style='height:27.75pt'>Flag</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>integer</td>
-  <td class=xl6613514 width=396 style='width:297pt'>Mask integer with 0x01, if
+ <tr>
+  <td>Flag</td>
+  <td>x</td>
+  <td>Macro A/Macro B</td>
+  <td>integer</td>
+  <td>Mask integer with 0x01, if
   one Set Flag, then Run Macro A, if any.<br>
-    If zero, Clear Flag<span style='mso-spacerun:yes'>  </span>then Run Macro
+    If zero, Clear Flag<span></span>then Run Macro
   B, if any</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>x</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>integer</td>
-  <td class=xl6613514 width=396 style='width:297pt'>Mask integer with 0xFF, Set
+ <tr>
+  <td>Var</td>
+  <td>x</td>
+  <td>Macro A/Macro B</td>
+  <td>integer</td>
+  <td >Mask integer with 0xFF, Set
   Var with result. No Macro is Run</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>-/-</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Var to 1</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>-/-</td>
+  <td>on</td>
+  <td>Set Var to 1</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>-/-</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Set Var to 0</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>-/-</td>
+  <td>off</td>
+  <td>Set Var to 0</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/-</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Var to 1, then Run Macro A</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>Macro A/-</td>
+  <td>on</td>
+  <td>Set Var to 1, then Run Macro A</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/-</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Set Var to 0</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>Macro A/-</td>
+  <td>off</td>
+  <td>Set Var to 0</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>-/Macro B</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Var to 1</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>-/Macro B</td>
+  <td>on</td>
+  <td>Set Var to 1</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>-/Macro B</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Set Var to 0, then Run Macro B</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>-/Macro B</td>
+  <td>off</td>
+  <td>Set Var to 0, then Run Macro B</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>Set Var to 1, then Run Macro A</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>Macro A/Macro B</td>
+  <td>on</td>
+  <td>Set Var to 1, then Run Macro A</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>Set Var to 0, then Run Macro B</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>Macro A/Macro B</td>
+  <td>off</td>
+  <td>Set Var to 0, then Run Macro B</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>Yes</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6313514>cycle</td>
-  <td class=xl6513514>No Action</td>
+ <tr>
+  <td>Var</td>
+  <td>Yes</td>
+  <td>Macro A/Macro B</td>
+  <td>cycle</td>
+  <td>No Action</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>No</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>on</td>
-  <td class=xl6513514>No Action</td>
+ <tr>
+  <td>Var</td>
+  <td>No</td>
+  <td>Macro A/Macro B</td>
+  <td>on</td>
+  <td>No Action</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>No</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6413514>off</td>
-  <td class=xl6513514>No Action</td>
+ <tr>
+  <td>Var</td>
+  <td>No</td>
+  <td>Macro A/Macro B</td>
+  <td>off</td>
+  <td>No Action</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6413514 style='height:12.75pt'>Var</td>
-  <td class=xl6413514>No</td>
-  <td class=xl6413514>Macro A/ Macro B</td>
-  <td class=xl6313514>cycle</td>
-  <td class=xl6513514>Increment Var. No Macro is Run</td>
+ <tr>
+  <td>Var</td>
+  <td>No</td>
+  <td>Macro A/Macro B</td>
+  <td>cycle</td>
+  <td>Increment Var. No Macro is Run</td>
  </tr>
- <tr height=17 style='height:12.75pt'>
-  <td height=17 class=xl6313514 style='height:12.75pt'></td>
-  <td class=xl6313514></td>
-  <td class=xl6313514></td>
-  <td class=xl6313514></td>
-  <td class=xl6513514></td>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
  </tr>
- <![if supportMisalignedColumns]>
- <tr height=0 style='display:none'>
-  <td width=103 style='width:77pt'></td>
-  <td width=83 style='width:62pt'></td>
-  <td width=113 style='width:85pt'></td>
-  <td width=98 style='width:74pt'></td>
-  <td width=396 style='width:297pt'></td>
- </tr>
- <![endif]>
 </table>
 
 </div>
