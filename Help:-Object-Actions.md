@@ -2,7 +2,10 @@
 <!-- $Date: 2018/01/07 19:50:22 $ -->
 <html>
 <head>
-
+<title>
+MQTT Object Actions
+</title>
+</head>
 <body>
 The following Table describes the Action and MQTT response for Objects when they receive the listed command topic and payload.
 <br>
@@ -184,76 +187,74 @@ topic: cmnd/topic/POWER
   </span>{value}</td>
  </tr>
  <tr>
-  <td align="center">hvac</td>
+  <td align="center">HVAC</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
-  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
-  {temperature} {setpoint}</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
  </tr>
  <tr>
-  <td align="center">hvac</td>
+  <td align="center">HVAC</td>
   <td align="center">on<span > </span></td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">hvac</td>
+  <td align="center">HVAC</td>
   <td align="center">on value</td>
   <td>Set Setpoint to value</td>
-  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
-  {temperature} {setpoint}</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
  </tr>
  <tr>
-  <td align="center">hvac</td>
+  <td align="center">HVAC</td>
   <td align="center">off</td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">hvac</td>
+  <td align="center">HVAC</td>
   <td align="center">toggle</td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">hvac</td>
+  <td align="center">HVAC</td>
   <td align="center">value</td>
   <td>Set Setpoint to value</td>
   <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
   {temperature} {setpoint}</td>
  </tr>
  <tr>
-  <td align="center">temp</td>
+  <td align="center">Temp</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
   <td>stat/topic/POWER {temperature}</td>
  </tr>
  <tr>
-  <td align="center">temp</td>
+  <td align="center">Temp</td>
   <td align="center">on<span > </span></td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">temp</td>
+  <td align="center">Temp</td>
   <td align="center">on value</td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">temp</td>
+  <td align="center">Temp</td>
   <td align="center">off</td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">temp</td>
+  <td align="center">Temp</td>
   <td align="center">toggle</td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
  <tr>
-  <td align="center">temp</td>
+  <td align="center">Temp</td>
   <td align="center">value</td>
   <td>Not Supported</td>
   <td>-</td>
