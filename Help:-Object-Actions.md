@@ -2,10 +2,6 @@
 <!-- $Date: 2018/01/07 19:50:22 $ -->
 <html>
 <head>
-<title>
-MQTT Object Actions
-</title>
-</head>
 <body>
 The following Table describes the Action and MQTT response for Objects when they receive the listed command topic and payload.
 <br>
@@ -64,7 +60,7 @@ topic: cmnd/topic/POWER
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">none or &quot;?&quot;</td>
-  <td></td>
+  <td>None</td>
   <td>stat/topic/POWER<span >  </span>On
   {level in %}|Off</td>
  </tr>
@@ -146,7 +142,7 @@ topic: cmnd/topic/POWER
  <tr>
   <td align="center">Var</td>
   <td align="center">none or &quot;?&quot;</td>
-  <td></td>
+  <td>None</td>
   <td>stat/topic/POWER<span > 
   </span>{value}</td>
  </tr>
