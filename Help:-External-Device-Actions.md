@@ -3,7 +3,9 @@
 <html>
 
 <body>
-topic: stat/topic/POWER
+The following Table describes the Action when External Devices send the listed command topic and payload.
+<br>
+<br>topic: stat/topic/POWER
 <div align=center>
 <table border="1" cellspacing="0">
  <tr>
@@ -174,4 +176,4 @@ topic: stat/topic/POWER
 </table>
 </div>
 </body>
-</html>>
+</html>
