@@ -186,7 +186,7 @@ topic: cmnd/topic/POWER
  <tr>
   <td align="center">hvac</td>
   <td align="center">none or &quot;?&quot;</td>
-  <td>None<td>
+  <td>None</td>
   <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
   {temperature} {setpoint}</td>
  </tr>
