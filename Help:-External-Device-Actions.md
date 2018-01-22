@@ -1,11 +1,16 @@
-<!-- $Revision: 1.9 $ -->
-<!-- $Date: 2018/01/07 19:50:22 $ -->
+<!-- $Revision: 1.1 $ -->
+<!-- $Date: 2018/01/22 18:46:10 $ -->
 <html>
-
+<head>
+<title>
+MQTT External Device Actions
+</title>
+</head>
 <body>
-The following Table describes the Action when External Devices send the listed command topic and payload.
-<br>
-<br>topic: stat/topic/POWER
+The following Table describes the Action when External Devices send the following state topic and payload.
+<pre>
+     topic: stat/topic/POWER
+</pre>
 <div align=center>
 <table border="1" cellspacing="0">
  <tr>
@@ -171,7 +176,7 @@ The following Table describes the Action when External Devices send the listed c
   <td align="center">No</td>
   <td align="center">Macro A / Macro B</td>
   <td align="center">cycle</td>
-  <td>Increment Var. No Macro is Run</td>
+  <td>Increment Var, then Run Macro A</td>
  </tr>
 </table>
 </div>
