@@ -1,13 +1,9 @@
-<!-- $Revision: 1.9 $ -->
-<!-- $Date: 2018/01/07 19:50:22 $ -->
+<!-- $Revision: 1.10 $ -->
+<!-- $Date: 2018/01/22 18:46:37 $ -->
 <html>
-<head>
-<h1>
-MQTT Client Plug-in
-</h1>
 </head>
 <body>
-
+<font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
@@ -77,10 +73,8 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision Objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see
-
-[Help:Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
-
+For a full list of Actions based on the received topic and payload, see 
+[Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
 <h3>Standard State Topic</h3>
 For each External device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -89,11 +83,11 @@ For each External device, the plug-in <i>subscribes</i> to a state topic as foll
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
 For a full list of Actions based on the received topic and payload, see
-
 [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+
 <br>
 <br>
-When an Internal device changes state, the plug-in will <i>publish</i> a state command to indicate the device's new state.
+When an Internal device changes state, the plug-in will <i>publish</i> a state message to indicate the device's new state.
 
 <h3>Last Will and Testament Topic</h3>
 For each External device <i>with a standard topic</i>, the plug-in <i>subscribes</i> to
@@ -106,7 +100,20 @@ If received, the plug-in looks for a message of "online" or "offline".
 <br>
 <br>
 LWT is not supported for Internal devices.
-
+<h3>Special "homevision" Topic</h3>
+The MQTT plug-in automatically subscribes to:
+<pre>
+        Full Topic
+    cmnd/homevision/#
+</pre>
+When a message is received in the form:
+<pre>
+        Full Topic                        Payload
+    cmnd/homevision/{object type}/POWER  empty or "?"
+    cmnd/homevision/POWER                empty or "?"
+</pre>
+for each defined object matching "object type", or for all object types if not specified, the plug-in will <i>publish</i> a state message to indicate the objects' new state.
+This feature can be used by an MQTT entity to quickly sync up with HomeVision object states.
 <h2>Configuring Devices</h2>
 <h3>Ext Devices Tab</h3>
 This tab contains a list of supported External devices.
@@ -183,13 +190,14 @@ Devices with custom topics are subscribed only to the topic as-is.
 
 <h3>Int Objects Tab</h3>
 This tab contains a list of supported Internal objects.
-These can be any of: X-10, Custom Lights, Flags, Variables, or HVAC.
+These can be any of: X-10, Custom Lights, Flags, Variables, Inputs, Outputs, Digital Temperature Sensors, Analog Inputs, or HVAC.
 <ul>
 <li>
 <i>ID</i>
 is the Internal object ID.
-X-10 object IDs show with their A-P house codes.
-Other objects show using a "Fake" house code of first two letters of their standard type name. For example, Custom Lights show as "LI".
+X-10 object IDs show with their A-P house/unit codes format.
+Input and Output object IDs have an "I" or "O" prepended to their usual A-P codes to distinguish them from X-10 ids.
+Other objects show using a "Fake" code of first two letters of their standard type name. For example, Custom Lights show as "LI".
 <li>
 <i>Object Name</i> is the name of the object for use by serial and NetIO commands.
 It must be unique among both External and Internal names. It can be the same as the topic, but cannot contain "&lt;", "&gt;", "/" or spaces.
@@ -203,9 +211,10 @@ Topic rules are the same as External devices.
 The <i>State</i> column will show the reported state of the object.
 The auto reporting feature for objects must be turned on, or you schedule must explicitly send updates for this to work.
 When the state has not (yet) been reported, a "-" may show.
+Variables always show a "-" for the state.
 <li>
 <i>Level</i> shows the reported object level if appropriate.
-X-10 and Light objects show their level in percent.
+X-10 and Light objects show their level in percent, while Variables show their value.
 <li>
 Rows can be sorted in ascending or descending order by <i>ID</i>, <i>Object Name</i> or <i>Topic</i> by clicking on the column header.
 When sorting by ID, object types are always grouped together and sorted within those groups by ID.
