@@ -1,6 +1,48 @@
 <pre>
 
 ----------------------------
+Revision : 1.36
+Date : 2018/1/22 4:38:39
+Description :
+Refine "cycle" behavior
+Fix object list when x-10 is not enabled
+
+----------------------------
+Revision : 1.35
+Description :
+Add analog, input, output objects
+When no switch model type, show blank
+Add in special "homevision/#" topic for status
+Save last tab viewed in Config
+Misc code improvements
+
+----------------------------
+Revision : 1.34
+Date : 2018/1/19 21:18:38
+Description :
+Add DTS (temp) object
+Limit HVAC setpoint values to 0-99
+At startup, send status requests for external devices
+When getting HVAC update, check all parameters for change, not just setpoint.
+Add "Set to" in right-click menu for objects
+Gray out items in right-click menu that don't appy to that particular object.
+
+----------------------------
+Revision : 1.33
+Date : 2018/1/18 18:24:33
+Description :
+Add "Var as Flag" option when configuring external device
+Add setting var and hvac with payload "on xx"
+Move var and hvac values to "Level" column.
+Add "special case" payload of "cycle"
+Fix var toggle to use correct current state
+Make flag/var ids in external device list look the same as in object list
+Improve the look of the "change" windows
+Set object not-used id from 512 to 256
+Simplify code when adding menus
+Misc other internal improvements
+
+----------------------------
 Revision : 1.32
 Date : 2018/1/13 5:16:33
 Author : 'ron'
