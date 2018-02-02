@@ -1,6 +1,19 @@
 <pre>
 
 ----------------------------
+Revision : 1.37
+Date : 2018/2/2 1:21:25
+Description :
+Changes to fully implement "var as flag" and "Use two Vars" options.
+Prevent underlying list to be changed while editing device/object.
+Make sure lists get refreshed at correct times.
+Fix failure to trigger after changing serial prefix.
+At startup, only try to get updates for configured object types.
+Only send "Off" instead if "Off 0" for off state.
+Remove constraint on duplicate topics.
+Make error messages consistent for duplicate names.
+
+----------------------------
 Revision : 1.36
 Date : 2018/1/22 4:38:39
 Description :
