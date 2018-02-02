@@ -1,13 +1,12 @@
-<!-- $Revision: 1.10 $ -->
-<!-- $Date: 2018/01/22 18:46:37 $ -->
+<!-- $Revision: 1.11 $ -->
+<!-- $Date: 2018/02/02 04:08:03 $ -->
 <html>
-</head>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
-to control HomeVision's X-10 and Custom Light modules.
+to control HomeVision objects by MQTT sources.
 The MQTT interface has three distinct functions:
 <ul>
 <li>
@@ -15,8 +14,8 @@ For "External" MQTT-enabled devices (e.g., Sonoff switches with Tasmota SW),
 the MQTT Plug-in acts as an MQTT controller.
 The plug-in PUBLISHES <i>command</i> topics to these devices
 to control them
-and SUBSCRIBES to <i>status</i> topics from these devices to track state changes.
-Actions such as setting Flags or Variables and running macros can be taken based on that status.
+and SUBSCRIBES to <i>status</i> topics from these devices to track their state changes.
+Changes are tracked by Actions such as setting Flags or Variables and running Macros based on that status.
 <li>
 For "Internal" objects defined in HomeVision,
 the MQTT Plug-in acts as a "proxy" for them, essentially making them appear to be MQTT-enabled.
@@ -32,7 +31,7 @@ The client plug-in is designed to work easily with Tasmota based devices, using 
 Other devices that follow different topic structures likely can be accommodated as well.
 <br>
 <br>
-<b>Note: To perform actions on Internal devices, this plug-in uses the Actions Plug-in. The Actions Plug-in must be enabled to control Internal devices.</b>
+<b>Note: To perform actions on internal devices, this plug-in uses the Actions Plug-in. The Actions Plug-in must be enabled to control internal devices.</b>
 <h2> Supported MQTT Topics</h2>
 <h3>Standard and Custom Topics</h3>
 Topics can be assigned to devices either as abbreviated ("Standard") topics or full topics.
@@ -60,24 +59,25 @@ The following command topics are supported (using default pre- and post-fixes):
 </pre>
 {topic} is defined during device configuration.
 <br>
-* Level is expressed as a percentage. Valid only for Internal devices.
+* Level is expressed as a percentage. Valid only for internal devices.
 <br>
 ** A payload of "?" will also work, for those external entities that don't allow an empty payload.
 <br>
 <br>
-The plug-in <i>publishes</i> commands to External devices.
-Usually, after receiving one of these commands, an External device will publish its state.
+The plug-in <i>publishes</i> commands to external devices.
+Usually, after receiving one of these commands, an external device will publish its state.
 The plug-in receives this report by <i>subscribing</i> to the state topic. (See next.)
 An empty payload requests the device to publish its state without changing the state of the device.
 <br>
 <br>
-HomeVision Objects <i>subscribe</i> to commands so that external entities can control them.
+HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
 For a full list of Actions based on the received topic and payload, see 
 
 [Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
+
 <h3>Standard State Topic</h3>
-For each External device, the plug-in <i>subscribes</i> to a state topic as follows:
+For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
         Full Topic     
     stat/{topic}/POWER
@@ -89,10 +89,10 @@ For a full list of Actions based on the received topic and payload, see
 
 <br>
 <br>
-When an Internal device changes state, the plug-in will <i>publish</i> a state message to indicate the device's new state.
+When an internal device changes state, the plug-in will <i>publish</i> a state message to indicate the device's new state.
 
 <h3>Last Will and Testament Topic</h3>
-For each External device <i>with a standard topic</i>, the plug-in <i>subscribes</i> to
+For each external device <i>with a standard topic</i>, the plug-in <i>subscribes</i> to
 a <i>Last Will and Testament</i> topic as follows:
 <pre>
         Full Topic     
@@ -101,7 +101,7 @@ a <i>Last Will and Testament</i> topic as follows:
 If received, the plug-in looks for a message of "online" or "offline".
 <br>
 <br>
-LWT is not supported for Internal devices.
+LWT is not supported for internal devices.
 <h3>Special "homevision" Topic</h3>
 The MQTT plug-in automatically subscribes to:
 <pre>
@@ -116,13 +116,17 @@ When a message is received in the form:
 </pre>
 for each defined object matching "object type", or for all object types if not specified, the plug-in will <i>publish</i> a state message to indicate the objects' new state.
 This feature can be used by an MQTT entity to quickly sync up with HomeVision object states.
+<br>
+<br>
+The only valid Payloads are empty or "?".
+You cannot use this topic to control multiple objects.
 <h2>Configuring Devices</h2>
 <h3>Ext Devices Tab</h3>
-This tab contains a list of supported External devices.
+This tab contains a list of supported external devices.
 <ul>
 <li>
 <i>Device Name</i> is the name of the device for use by serial and NetIO commands.
-It must be unique among both External and Internal device names.
+It must be unique among both external and internal device names.
 See below for Name rules.<li>
 <i>Topic</i> is the topic used for publishing and subscribing.
 See below for Topic rules.
@@ -155,6 +159,7 @@ Topics are case-sensitive!
 A "Standard" topic, for which prefix and postfix substitution is performed (see Settings Tab),
 is indicated by enclosing it in "&lt;" and "&gt;".
 E.g., "<{topic}>".
+<i>This should be your default method for specifying topics.</i>
 When such a device is commanded to turn on, it will be "published" by:
 <pre>
     cmnd/{topic}/POWER  ON
@@ -177,8 +182,23 @@ For each device, an HV Flag or Variable can be assigned.
 Assigning a Flag or Variable is optional.
 There is no checking to make sure a Flag or Variable is not used more than once.
 <li>
-Macros can be assigned for "On" and "Off" states.
+If a variable is selected, two additional options are available.
+<ul>
+<li>
+"Use Variable as Flag" treats the variable as a flag with its value being either a "0" (off) or "1" (on). If a value is received instead of "on" or "off", if it is "odd" it represents "on" and if "even" it represents "off". The variable will be set  to "0" or "1" accordingly.
+<li>
+If "Use Variable as Flag" is NOT selected, then "Use Two Variables"
+can be selected.
+If it is, any value received in a stat message will be written to two variables as a 2-byte number. I.e., The LSB will be written to the Variable specified, and the MSB written to the specified Variable + 1.
+If the option is not selected, the received value is written as a 1-byte number to the specified Variable.
+<br>
+<br>
+Note: When "Use Variable as Flag" is not selected, Payloads with "on" or "off" do not cause any Actions, except for updating the "State" display.
 </ul>
+<li>
+Macros can be assigned for "On" and "Off" states.
+The same macro can be assigned to both states, or different macros can be assigned.
+You can also assign a macro to just one of the states, leaving the other set to "None".</ul>
 <li>
 Devices can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new device.
@@ -191,24 +211,24 @@ Devices with custom topics are subscribed only to the topic as-is.
 </ul>
 
 <h3>Int Objects Tab</h3>
-This tab contains a list of supported Internal objects.
+This tab contains a list of supported internal objects.
 These can be any of: X-10, Custom Lights, Flags, Variables, Inputs, Outputs, Digital Temperature Sensors, Analog Inputs, or HVAC.
 <ul>
 <li>
 <i>ID</i>
-is the Internal object ID.
+is the internal object ID.
 X-10 object IDs show with their A-P house/unit codes format.
 Input and Output object IDs have an "I" or "O" prepended to their usual A-P codes to distinguish them from X-10 ids.
-Other objects show using a "Fake" code of first two letters of their standard type name. For example, Custom Lights show as "LI".
+Other objects show using a "Fake" code of the first two letters of their standard HV object type name. For example, Custom Lights show as "LI".
 <li>
 <i>Object Name</i> is the name of the object for use by serial and NetIO commands.
-It must be unique among both External and Internal names. It can be the same as the topic, but cannot contain "&lt;", "&gt;", "/" or spaces.
+It must be unique among both external and internal names. It can be the same as the topic, but cannot contain "&lt;", "&gt;", "/" or spaces.
 Alphanumeric and the underscore are the only allowed characters.
 <i>Object Name</i> cannot be "pub", "sub" or "unsub"; these are reserved keywords for sending generic MQTT messages.
-<b>N.B.:</b> HomeVision allows duplicate names among objects, so some modification to the suggested default names will be necessary to achieve uniqueness in the Object lists.
+<b>N.B.:</b> HomeVision allows duplicate names among objects, so some modification to the suggested default names will be necessary to achieve uniqueness in the object lists.
 <li>
 <i>Topic</i> is the topic used for publishing and subscribing.
-Topic rules are the same as External devices.
+Topic rules are the same as external devices.
 <li>
 The <i>State</i> column will show the reported state of the object.
 The auto reporting feature for objects must be turned on, or you schedule must explicitly send updates for this to work.
@@ -227,15 +247,30 @@ When sorting by ID, object types are always grouped together and sorted within t
 To enter a new object, Click the "New" button and start by selecting an object from the dropdown list.
 Objects included in the list are those that have been checked in the
 "Object Type List Enable" section of the "Int Object" tab.
-
+<li>
+If a variable is selected, two additional options are available.
 <ul>
+<li>
+"Use Variable as Flag" treats the variable as a flag with its value being either a "0" (off) or "1" (on). If a value is received instead of "on" or "off", if it is "odd" it represents "on" and if "even" it represents "off". The variable will be set  to "0" or "1" accordingly.
+<li>
+If "Use Variable as Flag" is NOT selected, then "Use Two Variables"
+can be selected.
+If it is, any value received in a stat message will be written to two variables as a 2-byte number. I.e., The LSB will be written to the Variable specified, and the MSB written to the specified Variable + 1.
+If the option is not selected, the received value is written as a 1-byte number to the specified Variable.
+<br>
+<br>
+Note: When "Use Variable as Flag" is not selected, Payloads with "on" or "off" do not cause any Actions, except for updating the "State" display.
+</ul>
+<li>
+If an X-10 object is selected, then choose a Model.
+Model is used to determine how level changes are done.
 <li>
 Clicking "Copy Object to Topic, Name" will populate the Topic and Name fields with an appropriate version of the object name.
 You can modify these fields to whatever you want, keeping in mind the rules above for topics and object/device names.
 <br>
 <br>
 More than one object can have the same topic. This allows a single incoming command to control several objects.
-However, note that if a single topic is assigned to multiple object, when ANY of those objects changes state, the multiple instances of the same status message are published, so that any external client that might be subscribed to the status message won't be able to tell which object changed state.
+However, note that if a single topic is assigned to multiple objects, when ANY of those objects changes state, the same status message is published so that any external client that might be subscribed to the status message won't be able to tell which object changed state.
 </ul>
 <li>
 Objects can be edited by clicking the "Edit" button.
@@ -267,37 +302,29 @@ If a username and password is used to log into the broker, check the "Use Userna
 "Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed.
 </ul>
 <h2>Responding to External Device State Changes</h2>
-<h3>Flags and Variables</h3>
-If a Flag is assigned to a device, it will be SET when the device reports an "On" state and CLEARed when the device reports an "Off" state.
-<br>
-<br>
-If a Variable is assigned to a device, it will be set to "1" when the device reports an "On" state and set to "0" when the device reports an "Off" state.
-<br>
-<br>
-If the payload contains an integer or floating-point number (instead of "On" or "Off"), the  value is truncated to an integer and is masked with 0x01 for Flags (so even numbers result in "0" or CLEAR and odd numbers result in "1" or SET)
-or 0xFF for Variables, making sure the result is within the Variable range of 0-255. Note this Variable masking is a modulo-256 operation; it does not truncate numbers greater than 255 to 255. E.g., a received value of 256 will be converted to 0.
-<h3>Macros</h3>
-Macros can be assigned to the "On" and "Off" states.
-The same macro can be assigned to both states, or different macros can be assigned.
-You can also assign a macro to just one of the states, leaving the other set to "None".
+Refer to 
+
+[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+
+for responses to received messages.
 <br>
 <br>
 Note that an assigned Flag or Variable is always updated before the macro is run.
 <h2>Controlling Devices</h2>
 <h3>Device Display Area</h3>
 Right-clicking on a Device line in the Device Display Area
-will bring up a menu from which you can select "On", "Off", "Toggle" or "State". 
-Setting to a level is not supported via the right-click menu.
-When selected, the corresponding command topic is published. (See <i>Command Topics</i> above).
-This presumably will make its way through the MQTT broker to the External device which would then act on the command.
+will bring up a menu from which you can select "On", "Off", "Toggle", "State" with the addition of "Set to" for internal objects.
+One or more of these items may be grayed out if not appropriate for the object type.
+When selected, the corresponding <b>command</b> topic is published. (See <i>Command Topics</i> above).
+For external devices, this presumably will make its way through the MQTT broker to the external device which would then act on the command.
 <br>
 <br>
 When selecting a right-click command on an internal object, 
-the corresponding command topic is published in the same manner as External devices.
+the corresponding command topic is published in the same manner as external devices.
 (Some object types "interpret" the selection depending on its capability. For example, clicking "On" for a flag will SET the flag, while "Off" CLEARs the flag.)
 <i>No action is taken directly on the internal object.</i>
 However, since the internal object has <i>subscribed</i> to the command topic,
-the MQTT broker will send it back to the plug-in,
+the MQTT broker will send it right back to the plug-in,
 which will then set the object to the requested state.
 If the command topic causes an object state change, the plug-in completes the sequence by publishing a state topic showing the new state.
 Here's a sequence chart example that might make it more clear:
@@ -326,7 +353,7 @@ a serial command would be set to:
 </pre>
 "mqtt:" is whatever the "Serial string prefix" is defined as.
 ":' is whatever the "Serial string terminator character(s)" is defined as.
-Besides "toggle" or "2", "on" or "1", "off" or "0", and "state" are allowed.
+"toggle" or "2", "on" or "1", "off" or "0", and "state" are allowed.
 X-10 and Custom Lights can be set to a level by using "on {level}". E.g.,
 <pre>
     mqtt: den on 50;
@@ -335,7 +362,7 @@ The device <i>name</i> is case-insensitive when matching a device <i>name</i> in
 The <i>command</i> portion is converted to lower case before being sent.<br>
 <br>
 Note: Device <i>names</i> are limited to alphas, numbers and the underscore.
-<br><br>Note: While serial commands from the schedule work for Internal objects as well as External devices, it may make more sense to just set the Internal object directly in the schedule.
+<br><br>Note: While serial commands from the schedule work for internal objects as well as external devices, it may make more sense to just set the internal object directly in the schedule.
 In either case, the plug-in will publish a state change topic if the state actually changed.
 <h3>NetIO</h3>
 MQTT devices can be controlled via NetIO using a "netioaction" command in the NetIO application.
@@ -345,7 +372,7 @@ the button's <i>sends</i> attribute would be set to:
     sends:  netioaction mqtt sonoff1 toggle
 </pre>
 "mqtt" is whatever the "Netio string" is defined as.
-Besides "toggle" or "2", "on" or "1", "off" or "0", and "state" are allowed.
+"toggle" or "2", "on" or "1", "off" or "0", and "state" are allowed.
 <br>
 <br>
 The device <i>name</i> is case-insensitive when matching a device <i>name</i> in the Device list.
@@ -356,12 +383,12 @@ The state of the device can get retrieved by:
 <pre>
     reads:  get mqtt sonoff1
 </pre>
-The <i>get</i> command will return either "On" or "Off", depending on the state of the device.
+The <i>get</i> command will return the object's state string, depending on the state of the device.
 <br>
 <br>
-Note: This is a "convenience" command, since it actually just reads the state of the Flag or Variable associated with an External device,
+Note: This is a "convenience" command, since it actually just reads the state of the Flag or Variable associated with an external device,
 or the state of an internal object.
-For External devices, if no flag or variable are associated, an empty string is returned.
+For external devices, if no flag or variable are associated, an empty string is returned.
 If the device's state has not yet been reported, the last value of the Flag or Variable will be returned.
 <br>
 <br>
@@ -382,7 +409,7 @@ So the direct object gets are probably better to use then the MQTT versions.
 
 <h3>Sending Generic MQTT Messages</h3>
 
-In addition to the External and Internal device/object specific MQTT messages,
+In addition to the external and internal device/object specific MQTT messages,
 the plug-in allows generic MQTT messages that may or may not be related to any configured device.
 This gives freedom to send anything necessary without tying messages to specific configured devices.
 Generic messages can be sent by either NetIO or serial commands.
