@@ -1,15 +1,19 @@
 <pre>
 ----------------------------
+Revision : 1.41
+Date : 2018/2/8 22:43:43
+Description :
+Fix confusion with Inputs/Ouputs when Adding/Editing X10 I or O group objects.
+
+----------------------------
 Revision : 1.40
 Date : 2018/2/8 2:34:24
-
 Description :
 Fix bug when toggling an x10 object.
 
 ----------------------------
 Revision : 1.39
 Date : 2018/2/7 5:42:46
-
 Description :
 Add immediate stat responses to object commands, even if no change.
 Additional changes for: Return ON/OFF instead of On/Off to be compatible with Tasmota devices.
@@ -24,7 +28,6 @@ Redo status processing to remove repetitious code.
 ----------------------------
 Revision : 1.38
 Date : 2018/2/3 19:28:2
-
 Description :
 Fix issue where stat for vars not always reporting 2-byte values when option is set.
 Report on and off in uppercase.
