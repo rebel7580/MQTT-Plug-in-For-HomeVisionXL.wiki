@@ -73,9 +73,8 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation)
-
-
+For a full list of Actions based on the received topic and payload, see 
+<a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions">Help: Object Actions</a>
 
 [Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
 
