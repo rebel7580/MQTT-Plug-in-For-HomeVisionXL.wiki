@@ -1,7 +1,11 @@
-<!-- $Revision: 1.2 $ -->
-<!-- $Date: 2018/02/02 04:08:02 $ -->
+<!-- $Revision: 1.3 $ -->
+<!-- $Date: 2018/02/07 22:23:32 $ -->
 <html>
-
+<head>
+<title>
+MQTT Object Actions
+</title>
+</head>
 <body>
 The following Tables describe the Action and MQTT response for Objects when they receive the following command topic and payload.
 <pre>
@@ -13,86 +17,86 @@ The following Tables describe the Action and MQTT response for Objects when they
   <th>Object Type</th>
   <th>Payload</th>
   <th>Action</th>
-  <th>Response*</th>
+  <th>Response</th>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
-  <td>stat/topic/POWER On
-  {level in %}|Off</td>
+  <td>stat/topic/POWER ON
+  {level in %}|OFF</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">on</td>
   <td>Set to On</td>
-  <td>stat/topic/POWER On
+  <td>stat/topic/POWER ON
   {level in %}</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">off</td>
   <td>Set to Off</td>
-  <td>stat/topic/POWER Off</td>
+  <td>stat/topic/POWER OFF</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">toggle</td>
   <td>Toggle</td>
-  <td>stat/topic/POWER On
-  {level in %}|Off</td>
+  <td>stat/topic/POWER ON
+  {level in %}|OFF</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">on value</td>
   <td>Set to On at level {value}%</td>
-  <td>stat/topic/POWER On
+  <td>stat/topic/POWER ON
   {level in %}</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">value</td>
   <td>Set to On at level {value}%</td>
-  <td>stat/topic/POWER On
+  <td>stat/topic/POWER ON
   {level in %}</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
-  <td>stat/topic/POWER On
-  {level in %}|Off</td>
+  <td>stat/topic/POWER ON
+  {level in %}|OFF</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">on</td>
   <td>Set to On</td>
-  <td>stat/topic/POWER On
+  <td>stat/topic/POWER ON
   {level in %}</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">off</td>
   <td>Set to Off</td>
-  <td>stat/topic/POWER Off</td>
+  <td>stat/topic/POWER OFF</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">toggle</td>
   <td>Toggle</td>
-  <td>stat/topic/POWER On {level in %}|Off</td>
+  <td>stat/topic/POWER ON {level in %}|OFF</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">value</td>
   <td>Set to On at level {value}%</td>
-  <td>stat/topic/POWER On {level in %}</td>
+  <td>stat/topic/POWER ON {level in %}</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">on value</td>
   <td>Set to On at level {value}%</td>
-  <td>stat/topic/POWER On
+  <td>stat/topic/POWER ON
   {level in %}</td>
  </tr>
  <tr>
@@ -363,7 +367,7 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">-</td>
   <td align="center">on value</td>
   <td>Mask value with 0x01. If 1, Set Var to 1. If 0, Set Var to 0</td>
-  <td>stat/topic/POWER {value}</td>
+  <td>stat/topic/POWER 0|1</td>
  </tr>
  <tr>
   <td align="center">Variable</td>
@@ -371,7 +375,7 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">-</td>
   <td align="center">value</td>
   <td>Mask value with 0x01. If 1, Set Var to 1. If 0, Set Var to 0</td>
-  <td>stat/topic/POWER {value}</td>
+  <td>stat/topic/POWER 0|1</td>
  </tr>
  <tr>
   <td align="center">Variable</td>
@@ -437,13 +441,12 @@ The following Tables describe the Action and MQTT response for Objects when they
 </div>
 <br>
 <br>
-* Except for status queries (payload empty or "?"), status responses are sent only if the Action actually changes the object's state.
-For example, if an X-10 switch is initially OFF and the plug-in receives a command to turn it ON followed by another identical one to turn it ON again, the status response will be sent only for the first command.
+
 <br>
 <br>
 Payload Note:
 <ul>
-<li>If Payload is a floating point number, it is converted to an integer first.
+<li>cmnd payloads are case-insensitive.<li>If Payload is a floating point number, it is converted to an integer first.
 <li>A Payload starting with "cycle" can contain additional trailing words (which are ignored).
 </ul>
 
