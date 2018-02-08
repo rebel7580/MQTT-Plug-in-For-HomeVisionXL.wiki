@@ -1,5 +1,5 @@
-<!-- $Revision: 1.11 $ -->
-<!-- $Date: 2018/02/02 04:08:03 $ -->
+<!-- $Revision: 1.12 $ -->
+<!-- $Date: 2018/02/08 01:59:52 $ -->
 <html>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
@@ -20,10 +20,10 @@ Changes are tracked by Actions such as setting Flags or Variables and running Ma
 For "Internal" objects defined in HomeVision,
 the MQTT Plug-in acts as a "proxy" for them, essentially making them appear to be MQTT-enabled.
 For each selected object, the plug-in 
-SUBSCRIBES to a <i>command</i> topic to it
+SUBSCRIBES to a <i>command</i> topic
 so it can be controlled
 and
-PUBLISHES a <i>status</i> topic from it when it changes state.
+PUBLISHES a <i>status</i> topic when it changes state.
 <li>
 Generic MQTT topics can be sent from your schedule via serial commands or from NetIO, independent of any configured devices.
 </ul>
@@ -31,7 +31,7 @@ The client plug-in is designed to work easily with Tasmota based devices, using 
 Other devices that follow different topic structures likely can be accommodated as well.
 <br>
 <br>
-<b>Note: To perform actions on internal devices, this plug-in uses the Actions Plug-in. The Actions Plug-in must be enabled to control internal devices.</b>
+<b>Note: To perform actions on internal objects, this plug-in uses the Actions Plug-in. The Actions Plug-in must be enabled to control internal objects.</b>
 <h2> Supported MQTT Topics</h2>
 <h3>Standard and Custom Topics</h3>
 Topics can be assigned to devices either as abbreviated ("Standard") topics or full topics.
@@ -46,9 +46,10 @@ prefix OR postfix is automatically added.
 Otherwise, the topic is used as-is without any additional portions prepended/appended to it.
 Thus by not putting "&lt;" and "&gt;" around your topic,
 you can use any topic structure you want.
+However, the plug-in will not respond when receiving MQTT topics that don't follow the standard prefixes and postfixes.
 
 <h3>Standard Command Topics</h3>
-The following command topics are supported (using default pre- and post-fixes):
+The following command topics are supported (using default prefixes and postfixes):
 <pre>
         Full Topic     Payload
     cmnd/{topic}/POWER  ON
@@ -59,7 +60,7 @@ The following command topics are supported (using default pre- and post-fixes):
 </pre>
 {topic} is defined during device configuration.
 <br>
-* Level is expressed as a percentage. Valid only for internal devices.
+* Level is expressed as a percentage. Valid only for internal objects.
 <br>
 ** A payload of "?" will also work, for those external entities that don't allow an empty payload.
 <br>
@@ -72,11 +73,9 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see 
-
+For a full list of Actions based on the received topic and payload, see
 [Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
-
-<h3>Standard State Topic</h3>
+<h3>Standard State Topics</h3>
 For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
         Full Topic     
@@ -84,12 +83,10 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
 For a full list of Actions based on the received topic and payload, see
-
 [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
-
 <br>
 <br>
-When an internal device changes state, the plug-in will <i>publish</i> a state message to indicate the device's new state.
+When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the objects's new state.
 
 <h3>Last Will and Testament Topic</h3>
 For each external device <i>with a standard topic</i>, the plug-in <i>subscribes</i> to
@@ -101,7 +98,7 @@ a <i>Last Will and Testament</i> topic as follows:
 If received, the plug-in looks for a message of "online" or "offline".
 <br>
 <br>
-LWT is not supported for internal devices.
+LWT is not supported for internal objects.
 <h3>Special "homevision" Topic</h3>
 The MQTT plug-in automatically subscribes to:
 <pre>
@@ -137,13 +134,12 @@ If none is assigned, a "-" will show.
 The <i>Macro</i> column shows the Macro(s) assigned to the device in the form {on macro#}/{off macro#}.
 If no macro is assigned, a "-" will show. 
 <li>
-The <i>State</i> column will show "On" or "Off", depending on the reported state of the device.
-If the payload was an number, its value, truncated to an integer and masked by 0xFF, will be displayed.
-If a variable is assigned, then this is the value that will be written to the variable.
+The <i>State</i> column will usually show "On" or "Off", depending on the reported state of the device.
+If the payload was an number, its value, potentially masked and/or truncated, will be displayed.
 When the state has not (yet) been reported, a "-" will show.
 <li>
 For each device, its row will be displayed in RED text if the device is reported as "off line" by an LWT message.
-However, if an "on Line" LWT or a POWER state messages is received,
+However, if an "on Line" LWT or a POWER state message is received,
 the row will display in BLACK text.
 <li>
 Rows can be sorted in ascending or descending order by <i>Device Name</i> or <i>Topic</i> by clicking on the column header. 
@@ -189,7 +185,7 @@ If a variable is selected, two additional options are available.
 <li>
 If "Use Variable as Flag" is NOT selected, then "Use Two Variables"
 can be selected.
-If it is, any value received in a stat message will be written to two variables as a 2-byte number. I.e., The LSB will be written to the Variable specified, and the MSB written to the specified Variable + 1.
+If it is, any value received in a stat message will be written to two variables as a 2-byte number. I.e., the LSB will be written to the specified Variable, and the MSB written to the specified Variable + 1.
 If the option is not selected, the received value is written as a 1-byte number to the specified Variable.
 <br>
 <br>
@@ -217,8 +213,8 @@ These can be any of: X-10, Custom Lights, Flags, Variables, Inputs, Outputs, Dig
 <li>
 <i>ID</i>
 is the internal object ID.
-X-10 object IDs show with their A-P house/unit codes format.
-Input and Output object IDs have an "I" or "O" prepended to their usual A-P codes to distinguish them from X-10 ids.
+X-10 object IDs show with their A-P house/unit code format.
+Input and Output object IDs have an "I" or "O" prepended to their usual A-Q codes to distinguish them from X-10 ids.
 Other objects show using a "Fake" code of the first two letters of their standard HV object type name. For example, Custom Lights show as "LI".
 <li>
 <i>Object Name</i> is the name of the object for use by serial and NetIO commands.
@@ -231,17 +227,17 @@ Alphanumeric and the underscore are the only allowed characters.
 Topic rules are the same as external devices.
 <li>
 The <i>State</i> column will show the reported state of the object.
-The auto reporting feature for objects must be turned on, or you schedule must explicitly send updates for this to work.
+The auto reporting feature for objects must be turned on, or your schedule must explicitly send updates for this to work.
 When the state has not (yet) been reported, a "-" may show.
 Variables always show a "-" for the state.
 <li>
-<i>Level</i> shows the reported object level if appropriate.
+<i>Level</i> shows the reported object level or value as appropriate.
 X-10 and Light objects show their level in percent, while Variables show their value.
 <li>
 Rows can be sorted in ascending or descending order by <i>ID</i>, <i>Object Name</i> or <i>Topic</i> by clicking on the column header.
 When sorting by ID, object types are always grouped together and sorted within those groups by ID.
 </ul>
-<i>New/Edit/Delete Internal Devices</i>
+<i>New/Edit/Delete Internal Objects</i>
 <ul>
 <li>
 To enter a new object, Click the "New" button and start by selecting an object from the dropdown list.
@@ -255,11 +251,8 @@ If a variable is selected, two additional options are available.
 <li>
 If "Use Variable as Flag" is NOT selected, then "Use Two Variables"
 can be selected.
-If it is, any value received in a stat message will be written to two variables as a 2-byte number. I.e., The LSB will be written to the Variable specified, and the MSB written to the specified Variable + 1.
+If it is, any value received in a stat message will be written to two variables as a 2-byte number. I.e., the LSB will be written to the specified Variable, and the MSB written to the specified Variable + 1.
 If the option is not selected, the received value is written as a 1-byte number to the specified Variable.
-<br>
-<br>
-Note: When "Use Variable as Flag" is not selected, Payloads with "on" or "off" do not cause any Actions, except for updating the "State" display.
 </ul>
 <li>
 If an X-10 object is selected, then choose a Model.
@@ -299,13 +292,13 @@ QOS values for Publish and Subscribe messages can be set for brokers that do not
 <li>
 If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
 <li>
-"Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed.
+"Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed, except in the rare case that they conflict with other plug-ins.
 </ul>
 <h2>Responding to External Device State Changes</h2>
 Refer to 
-
-[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
-
+<a href="MQTT_Actions_ext.html">External Device Actions</a>
+<!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+-->
 for responses to received messages.
 <br>
 <br>
@@ -313,16 +306,19 @@ Note that an assigned Flag or Variable is always updated before the macro is run
 <h2>Controlling Devices</h2>
 <h3>Device Display Area</h3>
 Right-clicking on a Device line in the Device Display Area
-will bring up a menu from which you can select "On", "Off", "Toggle", "State" with the addition of "Set to" for internal objects.
+will bring up a menu from which you can select "On", "Off", "Toggle", and "State", with the addition of "Set to" for internal objects.
 One or more of these items may be grayed out if not appropriate for the object type.
 When selected, the corresponding <b>command</b> topic is published. (See <i>Command Topics</i> above).
+<br>
+<br>
 For external devices, this presumably will make its way through the MQTT broker to the external device which would then act on the command.
 <br>
 <br>
-When selecting a right-click command on an internal object, 
+For internal objects, 
 the corresponding command topic is published in the same manner as external devices.
-(Some object types "interpret" the selection depending on its capability. For example, clicking "On" for a flag will SET the flag, while "Off" CLEARs the flag.)
+(Some object types "interpret" the selection depending on its capability. For example, clicking "On" for a flag translates to SET, while "Off" translates to CLEAR.)
 <i>No action is taken directly on the internal object.</i>
+Only a cmnd messages is sent out.
 However, since the internal object has <i>subscribed</i> to the command topic,
 the MQTT broker will send it right back to the plug-in,
 which will then set the object to the requested state.
@@ -336,18 +332,16 @@ Here's a sequence chart example that might make it more clear:
                    &lt;--- HV cmd to toggle Den
     sends X-10 cmd
      to toggle Den    
-    Auto reports
-     X-10 state     ---&gt;
-                       stat/den/POWER ON     ---&gt;
+                   ---&gt; stat/den/POWER       ---&gt;
 </pre>
 
 <h3>Serial Control</h3>
-MQTT devices can be controlled within a schedule via serial commands and take the form:
+MQTT devices can be controlled within a schedule via serial commands which take the form:
 <pre>
     mqtt: {device/object name} {command};
 </pre>
 For example, to toggle a device <i>named</i> "sonoff1",
-a serial command would be set to:
+the serial command would be:
 <pre>
     mqtt: sonoff1 toggle;
 </pre>
@@ -359,7 +353,8 @@ X-10 and Custom Lights can be set to a level by using "on {level}". E.g.,
     mqtt: den on 50;
 </pre>
 The device <i>name</i> is case-insensitive when matching a device <i>name</i> in the Device list.
-The <i>command</i> portion is converted to lower case before being sent.<br>
+The <i>command</i> portion is converted to lower case before being sent.
+<br>
 <br>
 Note: Device <i>names</i> are limited to alphas, numbers and the underscore.
 <br><br>Note: While serial commands from the schedule work for internal objects as well as external devices, it may make more sense to just set the internal object directly in the schedule.
