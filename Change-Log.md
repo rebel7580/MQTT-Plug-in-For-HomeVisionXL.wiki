@@ -1,5 +1,29 @@
 <pre>
 
+Revision : 1.39
+Date : 2018/2/7 5:42:46
+
+Description :
+Add immediate stat responses to object commands, even if no change.
+Additional changes for: Return ON/OFF instead of On/Off to be compatible with Tasmota devices.
+Fixed not always returning "OFF" instead of "Off 0" when reporting off status.
+Don't report levels when x10 device is defined as an appliance module.
+Constrain level percentages to allowed discrete values to avoid mismatches.
+Use EventHook to trigger initialization only after HVXL is ready to avoid startup issues.
+Put focus in "Set To" dialog to entry field.
+Improve topic match with received messages to avoid matching similar topics.
+Redo status processing to remove repetitious code.
+
+----------------------------
+Revision : 1.38
+Date : 2018/2/3 19:28:2
+
+Description :
+Fix issue where stat for vars not always reporting 2-byte values when option is set.
+Report on and off in uppercase.
+Don't report level for Appliance models.
+Report "Unknown" when light state not known (insead of "")
+
 ----------------------------
 Revision : 1.37
 Date : 2018/2/2 1:21:25
