@@ -1,5 +1,12 @@
 <pre>
+----------------------------
+Revision : 1.40
+Date : 2018/2/8 2:34:24
 
+Description :
+Fix bug when toggling an x10 object.
+
+----------------------------
 Revision : 1.39
 Date : 2018/2/7 5:42:46
 
