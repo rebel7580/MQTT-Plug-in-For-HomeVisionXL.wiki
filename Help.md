@@ -75,9 +75,6 @@ HomeVision objects <i>subscribe</i> to commands so that external entities can co
 ON, OFF, TOGGLE and ON {level} are supported.
 For a full list of Actions based on the received topic and payload, see 
 <a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions">Help: Object Actions</a>
-
-[Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
-
 <h3>Standard State Topics</h3>
 For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -85,9 +82,7 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-For a full list of Actions based on the received topic and payload, see
-
-[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+For a full list of Actions based on the received topic and payload, see <a href=https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions">Help: External Device Actions</a>
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the objects's new state.
