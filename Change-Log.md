@@ -21,7 +21,6 @@ Date : 2018/2/3 19:28:2
 Description :
 Fix issue where stat for vars not always reporting 2-byte values when option is set.
 Report on and off in uppercase.
-Don't report level for Appliance models.
 Report "Unknown" when light state not known (insead of "")
 
 ----------------------------
