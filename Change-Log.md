@@ -1,4 +1,12 @@
 <pre>
+
+----------------------------
+Revision : 1.42
+Date : 2018/2/9 16:7:27
+Description :
+Fix Error when turning on an appliance module
+Fix double stat responses for applicance modules
+
 ----------------------------
 Revision : 1.41
 Date : 2018/2/8 22:43:43
