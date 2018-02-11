@@ -1,6 +1,12 @@
 <pre>
 
 ----------------------------
+Revision : 1.43
+Date : 2018/2/11 18:22:36
+Description :
+Fix error caused by list update deselecting entry for edit.
+
+----------------------------
 Revision : 1.42
 Date : 2018/2/9 16:7:27
 Description :
