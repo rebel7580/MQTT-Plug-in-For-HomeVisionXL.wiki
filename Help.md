@@ -1,5 +1,5 @@
-<!-- $Revision: 1.12 $ -->
-<!-- $Date: 2018/02/08 01:59:52 $ -->
+<!-- $Revision: 1.14 $ -->
+<!-- $Date: 2018/02/19 23:16:26 $ -->
 <html>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
@@ -17,7 +17,8 @@ to control them
 and SUBSCRIBES to <i>status</i> topics from these devices to track their state changes.
 Changes are tracked by Actions such as setting Flags or Variables and running Macros based on that status.
 <li>
-For "Internal" objects defined in HomeVision,
+For "Internal" objects defined in HomeVision
+(such as X-10 modules, flags, inputs, etc.),
 the MQTT Plug-in acts as a "proxy" for them, essentially making them appear to be MQTT-enabled.
 For each selected object, the plug-in 
 SUBSCRIBES to a <i>command</i> topic
@@ -73,8 +74,9 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see 
-<a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions">Help: Object Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_int.html">Object Actions</a>
+<!-- [Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
+-->
 <h3>Standard State Topics</h3>
 For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -82,7 +84,9 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-For a full list of Actions based on the received topic and payload, see <a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions">Help: External Device Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_ext.html">External Device Actions</a>
+<!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+-->
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the objects's new state.
@@ -193,7 +197,10 @@ Note: When "Use Variable as Flag" is not selected, Payloads with "on" or "off" d
 <li>
 Macros can be assigned for "On" and "Off" states.
 The same macro can be assigned to both states, or different macros can be assigned.
-You can also assign a macro to just one of the states, leaving the other set to "None".</ul>
+You can also assign a macro to just one of the states, leaving the other set to "None".
+<li>
+Choose whether to log MQTT messages sent or received by this device.
+</ul>
 <li>
 Devices can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new device.
@@ -263,6 +270,8 @@ You can modify these fields to whatever you want, keeping in mind the rules abov
 <br>
 More than one object can have the same topic. This allows a single incoming command to control several objects.
 However, note that if a single topic is assigned to multiple objects, when ANY of those objects changes state, the same status message is published so that any external client that might be subscribed to the status message won't be able to tell which object changed state.
+<li>
+Choose whether to log MQTT messages sent or received by this device.
 </ul>
 <li>
 Objects can be edited by clicking the "Edit" button.
@@ -290,6 +299,23 @@ change it to the MQTT broker's domain or explicit IP address.
 QOS values for Publish and Subscribe messages can be set for brokers that do not support the defaults of QOS 1 for Publish and QOS 2 for Subscribe.
 <li>
 If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
+<li>
+If logging is desired, check "Create log file".
+Doing so will display an entry box for the folder for the logs.
+Log files will be created in this folder.
+You can enter the folder name directly, or click the "..." button to browse to or create it.
+To keep file sizes to a reasonable length, a new file is created each day there is logging information.
+The file name is "MQTTLogYYMMDD", with a ".txt" extension if HomeVisionXL is running in Windows.
+<ul>
+<li>
+Only "Publish" messages for devices/objects that have their "sent" or "received" options checked are logged.
+This includes messages sent via the "right-click" menu, serial or NetIO.
+<li>
+"Subscribe" and "Unsubscribe" messages are not logged.
+<li>
+Received messages to "cmnd/homevision/#" are always logged.
+However, responses to this command are determined by the affected objects' settings.
+</ul>
 <li>
 "Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed, except in the rare case that they conflict with other plug-ins.
 </ul>
