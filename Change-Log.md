@@ -1,6 +1,14 @@
 <pre>
 
 ----------------------------
+Revision : 1.46
+Date : 2018/2/19 23:4:18
+Description :
+- Add per device/object logging.
+- Fix level reporting bug for x10/light on/toggle
+- Fix incorrect state/level being saved when editing.
+
+----------------------------
 Revision : 1.43
 Date : 2018/2/11 18:22:36
 Description :
