@@ -1,6 +1,15 @@
 <pre>
 
 ----------------------------
+Revision : 1.48
+Date : 2018/3/8 21:45:11
+
+Description :
+- Fixed external devices without a flag or var assigned didn't get updated at startup.
+- Updated log error messages
+- Fixed double stat pub when a two-var increment crosses a 256 boundary.
+
+----------------------------
 Revision : 1.46
 Date : 2018/2/19 23:4:18
 Description :
