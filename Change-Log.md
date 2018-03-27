@@ -1,9 +1,15 @@
 <pre>
+----------------------------
+Revision : 1.49
+Date : 2018/3/27 16:55:3
+Description :
+Add Retain option.
+Add support for multiple relays/switches in one device.
+Change startup hook to make init more reliable.
 
 ----------------------------
 Revision : 1.48
 Date : 2018/3/8 21:45:11
-
 Description :
 - Fixed external devices without a flag or var assigned didn't get updated at startup.
 - Updated log error messages
