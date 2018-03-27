@@ -2,9 +2,6 @@
 <!-- $Date: 2018/02/07 22:23:32 $ -->
 <html>
 <head>
-<title>
-MQTT Object Actions
-</title>
 </head>
 <body>
 The following Tables describe the Action and MQTT response for Objects when they receive the following command topic and payload.
