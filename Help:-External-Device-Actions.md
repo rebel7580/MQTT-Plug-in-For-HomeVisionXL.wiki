@@ -1,11 +1,7 @@
 <!-- $Revision: 1.2 $ -->
 <!-- $Date: 2018/02/02 04:08:02 $ -->
 <html>
-<head>
-<title>
-MQTT External Device Actions
-</title>
-</head>
+
 <body>
 The following Table describes the Action when External Devices send the following state topic and payload.
 <pre>
