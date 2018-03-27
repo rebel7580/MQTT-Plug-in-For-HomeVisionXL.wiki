@@ -1,5 +1,5 @@
-<!-- $Revision: 1.14 $ -->
-<!-- $Date: 2018/02/19 23:16:26 $ -->
+<!-- $Revision: 1.15 $ -->
+<!-- $Date: 2018/03/27 17:10:24 $ -->
 <html>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
@@ -39,6 +39,7 @@ Topics can be assigned to devices either as abbreviated ("Standard") topics or f
 Standard topics follow the Tasmota structure, so only the unique sub-topic portion need be entered. Standard topics are indicated by enclosing the sub-topic with "&lt;" and "&gt;".
 If a topic starts with a "&lt;", the appropriate prefix is automatically added.
 If a topic ends with a "&gt;", the appropriate postfix is automatically added.
+A "&gt;" may be followed by an optional index digit.
 Prefixes and postfixes are defined in the Settings Tab. 
 <br>
 <br>
@@ -84,7 +85,7 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-For a full list of Actions based on the received topic and payload, see <a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions">External Device Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_ext.html">External Device Actions</a>
 <!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 -->
 <br>
@@ -167,6 +168,16 @@ When such a device is commanded to turn on, it will be "published" by:
 Topics can contain multiple levels, indicated by "/", but should not start or end with a "/".
 <li>
 A topic should not contain "#" or "+" wildcards, since it is used both to subscribe and publish and wildcards are not allowed in published topics.
+<li>
+To accommodate certain Sonoff-Tasmota devices that have multiple relays or switches, a single digit can follow the "&gt;" postfix indicator to specify the relay or switch.
+For example, an external device set with a topic of
+<pre>
+    &lt;FloorLamp&gt;2
+</pre>
+will respond to the following message:
+<pre>
+    stat/FloorLamp/POWER2 On
+</pre>
 <li>
 <i>Device Names</i>, not topics, are used by NetIO and serial commands to publish commands to MQTT devices.
 If the "topic" is simple and descriptive, it can be copied to the <i>Name</i> field.
@@ -270,6 +281,11 @@ You can modify these fields to whatever you want, keeping in mind the rules abov
 <br>
 More than one object can have the same topic. This allows a single incoming command to control several objects.
 However, note that if a single topic is assigned to multiple objects, when ANY of those objects changes state, the same status message is published so that any external client that might be subscribed to the status message won't be able to tell which object changed state.
+<br><br>
+An exception to this is if different index numbers are appended to the topic, in which case each will act and report independently.
+<li>
+Choose whether you want object status messages sent with the "retained" flag set.
+The retain flag will cause most brokers to "remember" the status and send it to any client that later subscribes to the status topic.
 <li>
 Choose whether to log MQTT messages sent or received by this device.
 </ul>
@@ -321,7 +337,7 @@ However, responses to this command are determined by the affected objects' setti
 </ul>
 <h2>Responding to External Device State Changes</h2>
 Refer to 
-<a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions">External Device Actions</a>
+<a href="MQTT_Actions_ext.html">External Device Actions</a>
 <!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 -->
 for responses to received messages.
@@ -468,4 +484,3 @@ Note: For NetIO, a topic with spaces must be enclosed by braces {}.
 Double-quotes are not allowed due to the way NetIO handles arguments of the netioaction command.
 </body>
 </html>
-
