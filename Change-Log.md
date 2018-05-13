@@ -11,36 +11,36 @@ Change startup hook to make init more reliable.
 Revision : 1.48
 Date : 2018/3/8 21:45:11
 Description :
-- Fixed external devices without a flag or var assigned didn't get updated at startup.
-- Updated log error messages
-- Fixed double stat pub when a two-var increment crosses a 256 boundary.
+Fixed external devices without a flag or var assigned didn't get updated at startup.
+Updated log error messages.
+Fixed double stat pub when a two-var increment crosses a 256 boundary.
 
 ----------------------------
 Revision : 1.46
 Date : 2018/2/19 23:4:18
 Description :
-- Add per device/object logging.
-- Fix level reporting bug for x10/light on/toggle
-- Fix incorrect state/level being saved when editing.
+Add per device/object logging.
+Fixed level reporting bug for x10/light on/toggle.
+Fixed incorrect state/level being saved when editing.
 
 ----------------------------
 Revision : 1.43
 Date : 2018/2/11 18:22:36
 Description :
-Fix error caused by list update deselecting entry for edit.
+Fixed error caused by list update deselecting entry for edit.
 
 ----------------------------
 Revision : 1.42
 Date : 2018/2/9 16:7:27
 Description :
-Fix Error when turning on an appliance module
-Fix double stat responses for applicance modules
+Fixed Error when turning on an appliance module.
+Fixed double stat responses for applicance modules.
 
 ----------------------------
 Revision : 1.41
 Date : 2018/2/8 22:43:43
 Description :
-Fix confusion with Inputs/Ouputs when Adding/Editing X10 I or O group objects.
+Fixed confusion with Inputs/Ouputs when Adding/Editing X10 I or O group objects.
 
 ----------------------------
 Revision : 1.40
@@ -66,7 +66,7 @@ Redo status processing to remove repetitious code.
 Revision : 1.38
 Date : 2018/2/3 19:28:2
 Description :
-Fix issue where stat for vars not always reporting 2-byte values when option is set.
+Fixed issue where stat for vars not always reporting 2-byte values when option is set.
 Report on and off in uppercase.
 Report "Unknown" when light state not known (insead of "")
 
@@ -77,7 +77,7 @@ Description :
 Changes to fully implement "var as flag" and "Use two Vars" options.
 Prevent underlying list to be changed while editing device/object.
 Make sure lists get refreshed at correct times.
-Fix failure to trigger after changing serial prefix.
+Fixed failure to trigger after changing serial prefix.
 At startup, only try to get updates for configured object types.
 Only send "Off" instead if "Off 0" for off state.
 Remove constraint on duplicate topics.
@@ -88,7 +88,7 @@ Revision : 1.36
 Date : 2018/1/22 4:38:39
 Description :
 Refine "cycle" behavior
-Fix object list when x-10 is not enabled
+Fixed object list when x-10 is not enabled
 
 ----------------------------
 Revision : 1.35
@@ -118,7 +118,7 @@ Add "Var as Flag" option when configuring external device
 Add setting var and hvac with payload "on xx"
 Move var and hvac values to "Level" column.
 Add "special case" payload of "cycle"
-Fix var toggle to use correct current state
+Fixed var toggle to use correct current state
 Make flag/var ids in external device list look the same as in object list
 Improve the look of the "change" windows
 Set object not-used id from 512 to 256
