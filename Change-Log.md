@@ -1,5 +1,18 @@
 <pre>
 ----------------------------
+Revision : 1.51
+Date : 2018/7/15 18:11:15
+Description :
+Add mqttcomm proc for other plugins to use MQTT
+
+----------------------------
+Revision : 1.50
+Date : 2018/4/12 15:47:19
+Description :
+Better handling of errors due to inaccessable log file
+Better handling of errors due to uninitialized object states during startup.
+
+----------------------------
 Revision : 1.49
 Date : 2018/3/27 16:55:3
 Description :
