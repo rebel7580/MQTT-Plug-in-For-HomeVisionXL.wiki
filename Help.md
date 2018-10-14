@@ -531,12 +531,12 @@ The mqttcomm proc returns 1 for a successful operation.
 <br>
 Examples:
 <pre>
-    mqttcomm caseta sub &lt;utilityroom&gt;                  subscribes to cmnd/utilityroom/POWER
-    mqttcomm caseta unsub stat/utility/power           unsubscribes to stat/utilityroom/power
-    mqttcomm caseta stat &lt;utilityroom&gt; on              publishes stat/utilityroom/POWER on
-    mqttcomm caseta cmnd &lt;utilityroom&gt; on              publishes cmnd/utilityroom/POWER on
-    mqttcomm caseta stat "cmnd/living room/state" on   publishes cmnd/living room/state on
-    mqttcomm caseta pub "cmnd/living room/state" on    publishes cmnd/living room/state on
+    mqttcomm caseta sub &lt;utilityroom&gt;                 subscribes to cmnd/utilityroom/POWER
+    mqttcomm caseta unsub stat/utility/power          unsubscribes to stat/utilityroom/power
+    mqttcomm caseta stat &lt;utilityroom&gt; on             publishes stat/utilityroom/POWER on
+    mqttcomm caseta cmnd &lt;utilityroom&gt; on             publishes cmnd/utilityroom/POWER on
+    mqttcomm caseta stat "cmnd/living room/state" on  publishes cmnd/living room/state on
+    mqttcomm caseta pub "cmnd/living room/state" on   publishes cmnd/living room/state on
 </pre>
 <br>
 <br>
