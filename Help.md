@@ -1,5 +1,5 @@
-<!-- $Revision: 1.15 $ -->
-<!-- $Date: 2018/03/27 17:10:24 $ -->
+<!-- $Revision: 1.16 $ -->
+<!-- $Date: 2018/10/14 20:04:12 $ -->
 <html>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
@@ -75,7 +75,7 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see <a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions">Object Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_int.html">Object Actions</a>
 <!-- [Help: Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
 -->
 <h3>Standard State Topics</h3>
@@ -85,7 +85,7 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-For a full list of Actions based on the received topic and payload, see <a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions">External Device Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_ext.html">External Device Actions</a>
 <!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 -->
 <br>
@@ -337,7 +337,7 @@ However, responses to this command are determined by the affected objects' setti
 </ul>
 <h2>Responding to External Device State Changes</h2>
 Refer to 
-<a href="https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions">External Device Actions</a>
+<a href="MQTT_Actions_ext.html">External Device Actions</a>
 <!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 -->
 for responses to received messages.
@@ -464,11 +464,11 @@ Examples:
 <pre>
     mqtt: sub tele/somedevice/state;
     mqtt: unsub tele/somedevice/state;
-    mqtt: pub "cmnd/living room/POWER" some payload info
+    mqtt: pub "cmnd/living room/POWER" some payload info;
 </pre>
 Note: If a topic has spaces, the entire topic should be enclosed in double-quotes or braces {}.
 <br>
-Note: Double-quotes or braces are NOT necessary for any subsequent spaces in the payload portion.
+Note: Double-quotes or braces are NOT necessary for any spaces in the payload portion.
 <br>
 <br>
 Generic MQTT messages can be sent via NetIO using a "netioaction" command in the NetIO application in a similar way as serial commands.
@@ -482,5 +482,64 @@ Examples:
 </pre>
 Note: For NetIO, a topic with spaces must be enclosed by braces {}.
 Double-quotes are not allowed due to the way NetIO handles arguments of the netioaction command.
+
+<h3>Sending MQTT Messages from another Plug-in</h3>
+
+Other plug-ins can interface with the MQTT plug-in via the mqttcomm proc.
+The calling plug-in should import the command via:
+<pre>
+    hvImport mqttcomm
+</pre>
+The mqttcomm proc has the following format:
+<pre>
+    mqttcomm {type} stat|cmnd &lt;{topic}&gt;|{topic} {payload}
+    mqttcomm {type} sub|unsub &lt;{topic}&gt;|{topic}
+    mqttcomm {type} pub {topic} {payload}
+    
+</pre>
+"type" is the name of the calling plugin's id.</dd>
+<br>
+<br>
+"topic" can either be enclosed in "&lt;&gt;" or not. If enclosed in "&lt;&gt;", MQTT's standard pre- and post-fixes will be added to create a full topic.
+Otherwise, a topic with no enclosing "&lt;&gt;" is used as-is, without adding the standard pre- and post-fixes, essentially creating generic MQTT messages.
+<br>
+<br>
+A "stat" or "cmnd", when used with a topic with no enclosing "&lt;&gt;", ignores the "stat" or "cmnd" and is the same as using "pub".
+<br>
+<br>
+When the &lt;{topic}&gt; form is used with "sub" or "unsub", a "cmnd" pre-fix is assumed.
+To subscribe or unsubscribe to a "stat" type topic, use the topic without the &lt;&gt;.
+<br>
+<br>
+For topics with no enclosing "&lt;&gt;", if the topic contains spaces, the topic should be enclosed in double-quotes.
+<br>
+<br>
+"payload" is the MQTT message payload and is valid only for "cmnd", "stat" and "pub" actions.
+Double-quotes or braces are NOT necessary for any spaces in the payload portion.
+<br>
+<br>
+The mqttcomm proc returns an empty string if mqtt is not ready.
+This can be used to trigger retries until MQTT is ready.
+<br>
+<br>
+The mqttcomm proc returns 0 if the type, action or topic is missing or NULL,
+or if there is no payload for a cmnd or stat command.
+<br>
+<br>
+The mqttcomm proc returns 1 for a successful operation.
+<br>
+<br>
+Examples:
+<pre>
+    mqttcomm caseta sub &lt;utilityroom&gt;                   subscribes to cmnd/utilityroom/POWER
+    mqttcomm caseta unsub stat/utility/power            unsubscribes to stat/utilityroom/power
+    mqttcomm caseta stat &lt;utilityroom&gt; on               publishes stat/utilityroom/POWER on
+    mqttcomm caseta cmnd &lt;utilityroom&gt; on               publishes cmnd/utilityroom/POWER on
+    mqttcomm caseta stat "cmnd/living room/state" on    publishes cmnd/living room/state on
+    mqttcomm caseta pub "cmnd/living room/state" on     publishes cmnd/living room/state on
+</pre>
+<br>
+<br>
 </body>
 </html>
+
