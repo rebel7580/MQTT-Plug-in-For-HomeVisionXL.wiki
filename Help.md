@@ -1,6 +1,11 @@
-<!-- $Revision: 1.16 $ -->
-<!-- $Date: 2018/10/14 20:04:12 $ -->
+<!-- $Revision: 1.17 $ -->
+<!-- $Date: 2019/01/01 22:54:20 $ -->
 <html>
+<head>
+<title>
+MQTT Client Plug-in
+</title>
+</head>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
 <h2>Overview</h2>
@@ -460,11 +465,16 @@ Generic MQTT messages can be sent within a schedule via serial commands and take
     mqtt: pub {topic} {payload};
     mqtt: sub|unsub {topic};
 </pre>
+For "pub" commands, if the last word in the payload is "retain",
+the command is sent with the MQTT retain flag set.
+<br>
+<br>
 Examples:
 <pre>
     mqtt: sub tele/somedevice/state;
     mqtt: unsub tele/somedevice/state;
     mqtt: pub "cmnd/living room/POWER" some payload info;
+    mqtt: pub "cmnd/living room/POWER" some payload info retain;
 </pre>
 Note: If a topic has spaces, the entire topic should be enclosed in double-quotes or braces {}.
 <br>
@@ -479,6 +489,7 @@ Examples:
     sends:  netioaction mqtt sub tele/somedevice/state
     sends:  netioaction mqtt unsub tele/somedevice/state
     sends:  netioaction mqtt pub {cmnd/living room/POWER} some payload info
+    sends:  netioaction mqtt pub {cmnd/living room/POWER} some payload info retain
 </pre>
 Note: For NetIO, a topic with spaces must be enclosed by braces {}.
 Double-quotes are not allowed due to the way NetIO handles arguments of the netioaction command.
@@ -516,6 +527,8 @@ For topics with no enclosing "&lt;&gt;", if the topic contains spaces, the topic
 <br>
 "payload" is the MQTT message payload and is valid only for "cmnd", "stat" and "pub" actions.
 Double-quotes or braces are NOT necessary for any spaces in the payload portion.
+If the last word in the payload is "retain",
+the command is sent with the MQTT retain flag set.
 <br>
 <br>
 The mqttcomm proc returns an empty string if mqtt is not ready.
@@ -531,12 +544,12 @@ The mqttcomm proc returns 1 for a successful operation.
 <br>
 Examples:
 <pre>
-    mqttcomm caseta sub &lt;utilityroom&gt;                 subscribes to cmnd/utilityroom/POWER
-    mqttcomm caseta unsub stat/utility/power          unsubscribes to stat/utilityroom/power
-    mqttcomm caseta stat &lt;utilityroom&gt; on             publishes stat/utilityroom/POWER on
-    mqttcomm caseta cmnd &lt;utilityroom&gt; on             publishes cmnd/utilityroom/POWER on
-    mqttcomm caseta stat "cmnd/living room/state" on  publishes cmnd/living room/state on
-    mqttcomm caseta pub "cmnd/living room/state" on   publishes cmnd/living room/state on
+    mqttcomm caseta sub &lt;utilityroom&gt;                   subscribes to cmnd/utilityroom/POWER
+    mqttcomm caseta unsub stat/utility/power            unsubscribes to stat/utilityroom/power
+    mqttcomm caseta stat &lt;utilityroom&gt; on               publishes stat/utilityroom/POWER on
+    mqttcomm caseta cmnd &lt;utilityroom&gt; on               publishes cmnd/utilityroom/POWER on
+    mqttcomm caseta stat "cmnd/living room/state" on    publishes cmnd/living room/state on
+    mqttcomm caseta pub "cmnd/living room/state" on     publishes cmnd/living room/state on
 </pre>
 <br>
 <br>
