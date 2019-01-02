@@ -1,11 +1,6 @@
 <!-- $Revision: 1.17 $ -->
 <!-- $Date: 2019/01/01 22:54:20 $ -->
 <html>
-<head>
-<title>
-MQTT Client Plug-in
-</title>
-</head>
 <body>
 <font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
 <h2>Overview</h2>
@@ -94,7 +89,6 @@ If received, the plug-in looks for a message of "on" or "off" and takes action a
 For a full list of Actions based on the received topic and payload, see 
 <!--  <a href="MQTT_Actions_ext.html">External Device Actions</a> -->
 [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
-
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the objects's new state.
