@@ -1,14 +1,20 @@
 <pre>
 ----------------------------
+Revision : 1.55
+Date : 2018/12/31 3:15:37
+Description :
+Add subscription for RESULT as well as POWER
+Allow specifying "retain" for publish commands
+Update netioaction and serial descriptions to reflect retain etc.
+
+----------------------------
 Revision : 1.54
 Date : 2018/10/14 20:2:5
 Description :
-- add "cmnd" and "pub" to mttcomm
-- fix return codes for mqttcomm
-
-- Update interface to caseta's netio for caseta  rev. 1.8 changes.
-
-- add test for mymqtt eq empty for corner cases.
+Add "cmnd" and "pub" to mttcomm
+Fix return codes for mqttcomm
+Update interface to caseta's netio for caseta  rev. 1.8 changes.
+Add test for mymqtt eq empty for corner cases.
 
 ----------------------------
 Revision : 1.51
