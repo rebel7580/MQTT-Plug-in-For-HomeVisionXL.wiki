@@ -1,8 +1,9 @@
-<!-- $Revision: 1.17 $ -->
-<!-- $Date: 2019/01/01 22:54:20 $ -->
+<!-- $Revision: 1.19 $ -->
+<!-- $Date: 2019/01/22 01:07:19 $ -->
 <html>
+<head>
 <body>
-<font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
+<h1>MQTT Client Plug-in</h1>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
@@ -48,7 +49,7 @@ prefix OR postfix is automatically added.
 Otherwise, the topic is used as-is without any additional portions prepended/appended to it.
 Thus by not putting "&lt;" and "&gt;" around your topic,
 you can use any topic structure you want.
-However, the plug-in will not respond when receiving MQTT topics that don't follow the standard prefixes and postfixes.
+However, the plug-in does not have built-in processing when receiving MQTT topics that don't follow the standard prefixes and postfixes. In these cases, you need to provide your own custom procedures. See <b>Custom Processing of Received Messages</b>.
 
 <h3>Standard Command Topics</h3>
 The following command topics are supported (using default prefixes and postfixes):
@@ -76,7 +77,9 @@ An empty payload requests the device to publish its state without changing the s
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
 For a full list of Actions based on the received topic and payload, see 
-[[Help: Object Actions|Help:-Object-Actions]].
+<!--<a href="MQTT_Actions_int.html">Object Actions</a>-->
+ [[Help: Object Actions|Help:-Object-Actions]]
+
 <h3>Standard State Topics</h3>
 For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -85,20 +88,28 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
 For a full list of Actions based on the received topic and payload, see 
-<!--  <a href="MQTT_Actions_ext.html">External Device Actions</a> -->
-[[Help: External Device Actions|Help:-External-Device-Actions]].
+<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a>
+-->
+[[Help: External Device Actions|Help:-External-Device-Actions]]
+
 <br>
 <br>
-When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the objects's new state.
+When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the object's new state.
 
 <h3>Last Will and Testament Topic</h3>
-For each external device <i>with a standard topic</i>, the plug-in <i>subscribes</i> to
+For each external device with a <i>standard topic</i>
+that has "Subscribe to Last Will and Testament" checked,
+the plug-in automatically <i>subscribes</i> to
 a <i>Last Will and Testament</i> topic as follows:
 <pre>
         Full Topic     
     tele/{topic}/LWT
 </pre>
 If received, the plug-in looks for a message of "online" or "offline".
+<br>
+<br>
+If the topic is not in the form of a standard topic,
+the "Subscribe to Last Will and Testament" checkbox has no effect.
 <br>
 <br>
 LWT is not supported for internal objects.
@@ -114,12 +125,15 @@ When a message is received in the form:
     cmnd/homevision/{object type}/POWER  empty or "?"
     cmnd/homevision/POWER                empty or "?"
 </pre>
-for each defined object matching "object type", or for all object types if not specified, the plug-in will <i>publish</i> a state message to indicate the objects' new state.
+for each defined object matching "object type"
+(one of
+x10, light, var, flag, hvac, temp, analog, input or output)
+or for all object types if not specified, the plug-in will <i>publish</i> a state message to indicate the object's current state.
 This feature can be used by an MQTT entity to quickly sync up with HomeVision object states.
 <br>
 <br>
 The only valid Payloads are empty or "?".
-You cannot use this topic to control multiple objects.
+You cannot use this topic to <i>control</i> objects.
 <h2>Configuring Devices</h2>
 <h3>Ext Devices Tab</h3>
 This tab contains a list of supported external devices.
@@ -209,6 +223,13 @@ Macros can be assigned for "On" and "Off" states.
 The same macro can be assigned to both states, or different macros can be assigned.
 You can also assign a macro to just one of the states, leaving the other set to "None".
 <li>
+If you wish to have custom processing of received messages for this topic, enter a procedure name in the "Command" field.
+See "Custom Processing of Received Messages" for details.
+<li>
+Check "Subscribe to Last Will and Testament" to subscribe standard topics to LWT.
+If the topic is not in the form of a standard topic,
+this selection has no effect.
+<li>
 Choose whether to log MQTT messages sent or received by this device.
 </ul>
 <li>
@@ -256,7 +277,7 @@ When sorting by ID, object types are always grouped together and sorted within t
 <i>New/Edit/Delete Internal Objects</i>
 <ul>
 <li>
-To enter a new object, Click the "New" button and start by selecting an object from the dropdown list.
+To enter a new object, Click the "New" button and start by selecting an object from the drop-down list.
 Objects included in the list are those that have been checked in the
 "Object Type List Enable" section of the "Int Object" tab.
 <li>
@@ -320,10 +341,12 @@ Doing so will display an entry box for the folder for the logs.
 Log files will be created in this folder.
 You can enter the folder name directly, or click the "..." button to browse to or create it.
 To keep file sizes to a reasonable length, a new file is created each day there is logging information.
-The file name is "MQTTLogYYMMDD", with a ".txt" extension if HomeVisionXL is running in Windows.
+The file name is "MQTTLogYYMMDD", with an extension determined by "Log File Extension".
+If "Log File Extension" is empty, the file will have a ".txt" extension if HomeVisionXL is running in Windows,
+and no extension if running in Linux.
 <ul>
 <li>
-Only "Publish" messages for devices/objects that have their "sent" or "received" options checked are logged.
+Only "Publish" messages for devices/objects that have their "Log sent messages" or "Log received messages" options checked are logged.
 This includes messages sent via the "right-click" menu, serial or NetIO.
 <li>
 "Subscribe" and "Unsubscribe" messages are not logged.
@@ -502,7 +525,7 @@ The mqttcomm proc has the following format:
     mqttcomm {type} pub {topic} {payload}
     
 </pre>
-"type" is the name of the calling plugin's id.</dd>
+"type" is the name of the calling plug-in.</dd>
 <br>
 <br>
 "topic" can either be enclosed in "&lt;&gt;" or not. If enclosed in "&lt;&gt;", MQTT's standard pre- and post-fixes will be added to create a full topic.
@@ -545,8 +568,133 @@ Examples:
     mqttcomm caseta stat "cmnd/living room/state" on    publishes cmnd/living room/state on
     mqttcomm caseta pub "cmnd/living room/state" on     publishes cmnd/living room/state on
 </pre>
+<i>Notes on the "sub" form of mqttcomm</i>
 <br>
 <br>
+When something subscribes to a topic, the assumption is that some action should be taken when a message with that topic arrives.
+So how is that handled when a plug-in uses <i>mqttcomm</i> to subscribe to a topic?
+<br>
+<br>
+If a standard topic is used,
+then a subscription to a "cmnd/topic/POWER" is made.
+When received, this topic means either report back the current device state,
+or change the device state based on the payload.
+That means that when the MQTT plug-in receives the message, it must communicate with the subscribing plug-in to complete the response.
+It does this by using the subscribing plug-in's <i>netio</i> and <i>netioaction</i> procedures.
+<br>
+<br>
+If the message is "cmnd/topic/POWER" with an empty (or "?") payload,
+the subscribing plug-in's <i>netio</i> is called requesting "status".
+The results are published as a state message. in the case of the first example above, the message would be:
+<pre>
+    stat/topic/POWER ON 100
+</pre>
+If the message contains a payload, some action is needed,
+so the payload is sent to the subscribing plug-in using it's <i>netioaction</i> procedure.
+<h3>Custom Processing of Received Messages</h3>
+
+Sometimes a topic may not fit the standard forms supported by the plug-in, or the actions taken (setting flags, variables and running macros)
+may not be powerful enough.
+If you wish to have custom processing of received messages for a topic,
+enter a procedure name in the "Command" field.
+<br>
+<br>
+Note: If a custom procedure is present in the "Command" field,
+the "Flag/Var", On Macro", and "Off Macro" fields are ignored.
+However, you can instead use the action command in your procedure
+to do what you want with flags, vars, macros, etc..
+<br>
+<br>
+<b>CAUTION:
+<i>There is little validation of the name of the custom procedure.
+Care should be taken to avoid any standard TCL procedure names
+as inadvertently using an existing procedure name may result in abnormal behavior!
+</i></b>
+<br>
+<br>
+The procedure must be defined in another enabled plug-in, 
+and must be made public via the "hvPublic" command.
+A plug-in can contain several different procedures that are called by different messages.
+The procedure will be called like this:
+<pre>
+    procedure_name topic payload
+</pre>
+Example:
+<br>
+<br>
+Suppose we have a device with a DTH11 temperature/humidity senor attached, and we want to turn on a ventilator fan when the humidity gets high and turn it off when it is low.
+We could get periodic MQTT status reports like this:
+<pre>
+    stat/BathHumidity/STATUS10 {"StatusSNS":{
+        "Time": "2018.02.01 22:48:39",
+        "DHT11": {
+          "Temperature": 75.0,
+          "Humidity": 82.0
+        },
+        "TempUnit": "F"
+      }
+    }
+</pre>
+(The JSON payload is expanded here for readability.)
+<br>
+<br>
+In the "Ext Devices" tab, add an external device for the humidity sensor with a full topic of
+<pre>
+    stat/BathHumidity/STATUS10
+</pre>
+and set "Command" to "humid".
+The MQTT plug-in will explicitly subscribe to this topic instead of the normal standard state topics.
+<br>
+<br>
+Add an external device for the fan with a standard topic
+<pre>
+    &lt;BathFan&gt;
+</pre>
+so that it will report status
+in the standard way, like this:
+<pre>
+    stat/BathFan/POWER ON
+</pre>
+and set "Command" to "bathfan" to the MQTT plug-in.
+<br>
+<br>
+Create a plug-in containing the following:
+<pre>
+    tcl::tm::path add [file dirname [info script]]
+    package require json 1.0
+
+    hvImport mqttcomm
+    
+    hvPublic humid
+    proc humid {topic payload} {
+        global fanStatus
+        if {$payload eq ""} return
+        if {[catch {::json::json2dict $payload} status]} return
+
+        set humidity [dict get $status StatusSNS DHT11 Humidity]
+        if {$humidity &gt; 80 && !$fanStatus} {
+            mqttcomm humid pub "cmnd/BathFan/POWER" on
+        }
+        if {$humidity &lt; 40 && $fanStatus} {
+            mqttcomm humid pub "cmnd/BathFan/POWER" off
+        }
+    }
+    
+    hvPublic bathfan
+    proc bathfan {topic payload} {
+        global fanStatus
+        if {[lindex [split $topic "/"] end] eq "POWER"} {
+            if {$payload eq "ON"} {
+                set fanStatus 1
+            } elseif {$payload eq "OFF"} {
+                set fanStatus 0
+            }
+        }
+    }
+    </pre>
+Procedure <i>humid</i> is called whenever a humidity status message is received. It processes the JSON status message to get the humidity and turns the fan on or off depending on the humidity level.
+<br>
+<br>
+Procedure <i>bathfan</i> is called whenever a state messages from the fan switch is received. It tracks the state of the fan so <i>humid</i> only turns the fan on/off if it is not already.
 </body>
 </html>
-
