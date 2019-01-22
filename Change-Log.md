@@ -1,5 +1,17 @@
 <pre>
 ----------------------------
+Revision : 1.58
+Date : 2019/1/22 1:43:56
+Description :
+Allow setting of log file extension via Settings screen.
+For devices, added an entry box to specify a custom procedure for handling received messages.
+  This procedure should be defined and made public in another plug-in.
+For devices, added a checkbox to indicate if a Last Will and Testament (LWT) topic should be subscribed to,
+  instead of assuming it for a standard topic. Still only valid for a standard topic.
+When transitioning to this release from an older one, the new LWT checkbox will default to SET
+  for all devices with standard topics.
+Fixed bug where device numbers at end of topic were ignored.
+----------------------------
 Revision : 1.55
 Date : 2018/12/31 3:15:37
 Description :
