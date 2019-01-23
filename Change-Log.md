@@ -1,5 +1,14 @@
 <pre>
 ----------------------------
+Revision : 1.59
+Date : 2019/1/23 5:16:20
+Description :
+When a Command procedure is set, the topic can now contain MQTT wildcards + and #.
+Added some input validation for the above (but it's not perfect!)
+Fixed: Changed device entries didn't always unsubscribe the old topic.
+Fixed: If a topic is set with a relay/switch number, the LWT topic mistakenly also has the relay/switch number.
+
+----------------------------
 Revision : 1.58
 Date : 2019/1/22 1:43:56
 Description :
@@ -11,6 +20,7 @@ For devices, added a checkbox to indicate if a Last Will and Testament (LWT) top
 When transitioning to this release from an older one, the new LWT checkbox will default to SET
   for all devices with standard topics.
 Fixed bug where device numbers at end of topic were ignored.
+
 ----------------------------
 Revision : 1.55
 Date : 2018/12/31 3:15:37
