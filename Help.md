@@ -1,7 +1,6 @@
-<!-- $Revision: 1.19 $ -->
-<!-- $Date: 2019/01/22 01:07:19 $ -->
+<!-- $Revision: 1.20 $ -->
+<!-- $Date: 2019/01/23 06:04:45 $ -->
 <html>
-<head>
 <body>
 <h1>MQTT Client Plug-in</h1>
 <h2>Overview</h2>
@@ -76,10 +75,9 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see 
-<!--<a href="MQTT_Actions_int.html">Object Actions</a>-->
- [[Help: Object Actions|Help:-Object-Actions]]
-
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_int.html">Object Actions</a>
+<!-- [[Help: Object Actions|Help:-Object-Actions]]
+-->
 <h3>Standard State Topics</h3>
 For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
@@ -87,11 +85,9 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-For a full list of Actions based on the received topic and payload, see 
-<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_ext.html">External Device Actions</a>
+<!-- [[Help: External Device Actions|Help:-External-Device-Actions]]
 -->
-[[Help: External Device Actions|Help:-External-Device-Actions]]
-
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the object's new state.
@@ -169,7 +165,7 @@ To enter a new device, click the "New" button, and start with the <i>Topic</i>.
 <li>
 Topics are case-sensitive!
 <li>
-A "Standard" topic, for which prefix and postfix substitution is performed (see Settings Tab),
+A "Standard" topic, for which prefix and postfix substitution is performed (see <b>Settings Tab</b>),
 is indicated by enclosing it in "&lt;" and "&gt;".
 E.g., "<{topic}>".
 <i>This should be your default method for specifying topics.</i>
@@ -180,7 +176,11 @@ When such a device is commanded to turn on, it will be "published" by:
 <li>
 Topics can contain multiple levels, indicated by "/", but should not start or end with a "/".
 <li>
-A topic should not contain "#" or "+" wildcards, since it is used both to subscribe and publish and wildcards are not allowed in published topics.
+A topic with <i>default</i> processing of received messages should not contain "#" or "+" MQTT wildcards, since it is used both to subscribe and publish and wildcards are not allowed in published topics.
+<li>
+A topic with <i>custom</i> processing of received messages MAY contain "#" or "+" MQTT wildcards, since it will only be subscribed to.
+Use of wildcards should adhere to the MQTT standards.
+However, care should be taken when using them. It's probably a bad idea to have "#" as a topic, as it will subscribe to EVERYTHING!
 <li>
 To accommodate certain Sonoff-Tasmota devices that have multiple relays or switches, a single digit can follow the "&gt;" postfix indicator to specify the relay or switch.
 For example, an external device set with a topic of
@@ -224,7 +224,7 @@ The same macro can be assigned to both states, or different macros can be assign
 You can also assign a macro to just one of the states, leaving the other set to "None".
 <li>
 If you wish to have custom processing of received messages for this topic, enter a procedure name in the "Command" field.
-See "Custom Processing of Received Messages" for details.
+See <b>Custom Processing of Received Messages</b> for details.
 <li>
 Check "Subscribe to Last Will and Testament" to subscribe standard topics to LWT.
 If the topic is not in the form of a standard topic,
@@ -237,7 +237,7 @@ Devices can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new device.
 <li>
 Use the "Delete" button to delete a device.
-When a device is deleted, the plug-in un-subscribes to any topics related to that device.
+When a device is deleted, the plug-in unsubscribes to any topics related to that device.
 <li>
 When "Done" is clicked, devices with standard topics are subscribed to their state and LWT full topics.
 Devices with custom topics are subscribed only to the topic as-is.
@@ -261,7 +261,7 @@ Alphanumeric and the underscore are the only allowed characters.
 <b>N.B.:</b> HomeVision allows duplicate names among objects, so some modification to the suggested default names will be necessary to achieve uniqueness in the object lists.
 <li>
 <i>Topic</i> is the topic used for publishing and subscribing.
-Topic rules are the same as external devices.
+Topic rules are the same as external devices with default processing (i.e., no MQTT wildcards).
 <li>
 The <i>State</i> column will show the reported state of the object.
 The auto reporting feature for objects must be turned on, or your schedule must explicitly send updates for this to work.
@@ -314,7 +314,7 @@ Objects can be edited by clicking the "Edit" button.
 This brings up the same window used for adding a new object.
 <li>
 Use the "Delete" button to delete an object.
-When a object is deleted, the plug-in un-subscribes to any topics related to that device.
+When a object is deleted, the plug-in unsubscribes to any topics related to that device.
 <li>
 When "Done" is clicked, objects with standard topics are subscribed to their command full topics.
 Objects with custom topics are subscribed only to the topic as-is.
@@ -367,14 +367,16 @@ for responses to received messages.
 <br>
 Note that an assigned Flag or Variable is always updated before the macro is run.
 <h2>Controlling Devices</h2>
-<h3>Device Display Area</h3>
-Right-clicking on a Device line in the Device Display Area
+<h3>Device/Object Display Area</h3>
+Right-clicking on a line in the Device/Object Display Area
 will bring up a menu from which you can select "On", "Off", "Toggle", and "State", with the addition of "Set to" for internal objects.
 One or more of these items may be grayed out if not appropriate for the object type.
-When selected, the corresponding <b>command</b> topic is published. (See <i>Command Topics</i> above).
+When selected, for standard topics, the corresponding <i>command</i> topic is published. (See <b>Standard Command Topics</b> above).
 <br>
 <br>
-For external devices, this presumably will make its way through the MQTT broker to the external device which would then act on the command.
+For external devices, this typically will make its way through the MQTT broker to the external device which would then act on the command.
+For external device topics that are not standard, or at least missing the leading "&lt;", the topic will be published "as-is", with the appropriate payload.
+Since the plug-in will have subscribed to this topic, the message will be sent right back to the plug-in from the broker.
 <br>
 <br>
 For internal objects, 
@@ -698,3 +700,4 @@ Procedure <i>humid</i> is called whenever a humidity status message is received.
 Procedure <i>bathfan</i> is called whenever a state messages from the fan switch is received. It tracks the state of the fan so <i>humid</i> only turns the fan on/off if it is not already.
 </body>
 </html>
+
