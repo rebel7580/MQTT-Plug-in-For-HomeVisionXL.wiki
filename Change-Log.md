@@ -6,7 +6,8 @@ Description :
 When a Command procedure is set, the topic can now contain MQTT wildcards + and #.
 Added some input validation for the above (but it's not perfect!)
 Fixed: Changed device entries didn't always unsubscribe the old topic.
-Fixed: If a topic is set with a relay/switch number, the LWT topic mistakenly also has the relay/switch number.
+Fixed: If a topic is set with a relay/switch number, the LWT topic mistakenly also
+  has the relay/switch number.
 
 ----------------------------
 Revision : 1.58
@@ -15,10 +16,11 @@ Description :
 Allow setting of log file extension via Settings screen.
 For devices, added an entry box to specify a custom procedure for handling received messages.
   This procedure should be defined and made public in another plug-in.
-For devices, added a checkbox to indicate if a Last Will and Testament (LWT) topic should be subscribed to,
-  instead of assuming it for a standard topic. Still only valid for a standard topic.
-When transitioning to this release from an older one, the new LWT checkbox will default to SET
-  for all devices with standard topics.
+For devices, added a checkbox to indicate if a Last Will and Testament (LWT) topic
+  should be subscribed to, instead of assuming it for a standard topic. Still only
+  valid for a standard topic.
+When transitioning to this release from an older one, the new LWT checkbox will default
+  to SET for all devices with standard topics.
 Fixed bug where device numbers at end of topic were ignored.
 
 ----------------------------
