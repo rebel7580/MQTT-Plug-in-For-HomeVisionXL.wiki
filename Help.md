@@ -76,8 +76,9 @@ An empty payload requests the device to publish its state without changing the s
 HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
 ON, OFF, TOGGLE and ON {level} are supported.
 For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_int.html">Object Actions</a>
-<!-- [[Help: Object Actions|Help:-Object-Actions]]
--->
+<!----> 
+[[Help: Object Actions|Help:-Object-Actions]]
+
 <h3>Standard State Topics</h3>
 For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
 <pre>
