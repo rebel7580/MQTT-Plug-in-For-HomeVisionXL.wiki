@@ -1,5 +1,5 @@
-<!-- $Revision: 1.20 $ -->
-<!-- $Date: 2019/01/23 06:04:45 $ -->
+<!-- $Revision: 1.21 $ -->
+<!-- $Date: 2019/11/01 04:44:28 $ -->
 <html>
 <body>
 <h1>MQTT Client Plug-in</h1>
@@ -339,6 +339,10 @@ change it to the MQTT broker's domain or explicit IP address.
 "MQTT Broker Port" defaults to "1883" and probably won't need to change.
 <li>
 QOS values for Publish and Subscribe messages can be set for brokers that do not support the defaults of QOS 1 for Publish and QOS 2 for Subscribe.
+<li>
+Select the type of device state response for "stat" MQTT messages.
+Responses can be either the "OFF"/"ON"/"ON {level}" format or strictly "{level}", i.e., 0-100.
+Response type can be set separately for appliance modules and all others (standard X-10, PCS, custom Lights, etc.).
 <li>
 If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
 <li>
