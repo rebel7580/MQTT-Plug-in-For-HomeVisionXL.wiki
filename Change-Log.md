@@ -1,5 +1,18 @@
 <pre>
 ----------------------------
+Revision : 1.61
+Date : 2019/11/1 4:42:10
+Description :
+Fix missing ramp argument when setting levels for custom lights
+Add options to set response types of ON/OFF or just level.
+
+----------------------------
+Revision : 1.60
+Date : 2019/10/14 2:7:27
+Description :
+add missing hvPublic for mqttlog
+
+----------------------------
 Revision : 1.59
 Date : 2019/1/23 5:16:20
 Description :
