@@ -1,5 +1,11 @@
 <pre>
 ----------------------------
+Revision : 1.63
+Date : 2020/1/17 18:31:59
+Description :
+Fix multiple command serial string processing.
+
+----------------------------
 Revision : 1.62
 Date : 2019/11/2 1:34:47
 Description :
