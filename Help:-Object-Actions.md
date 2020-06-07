@@ -1,12 +1,11 @@
-<!-- $Revision: 1.3 $ -->
-<!-- $Date: 2018/02/07 22:23:32 $ -->
+<!-- $Revision: 1.4 $ -->
+<!-- $Date: 2020/05/24 00:56:36 $ -->
 <html>
-<head>
-</head>
+
 <body>
 The following Tables describe the Action and MQTT response for Objects when they receive the following command topic and payload.
 <pre>
-     topic: cmnd/topic/POWER {Payload}
+     <b>topic: cmnd/topic/POWER {Payload}</b>
 </pre>
 <div align=center>
 <table border="1" cellspacing="0">
@@ -21,80 +20,80 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
   <td>stat/topic/POWER ON
-  {level in %}|OFF</td>
+  {level in %}|OFF*</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">on</td>
   <td>Set to On</td>
   <td>stat/topic/POWER ON
-  {level in %}</td>
+  {level in %}*</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">off</td>
   <td>Set to Off</td>
-  <td>stat/topic/POWER OFF</td>
+  <td>stat/topic/POWER OFF*</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">toggle</td>
   <td>Toggle</td>
   <td>stat/topic/POWER ON
-  {level in %}|OFF</td>
+  {level in %}|OFF*</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">on value</td>
   <td>Set to On at level {value}%</td>
   <td>stat/topic/POWER ON
-  {level in %}</td>
+  {level in %}*</td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">value</td>
   <td>Set to On at level {value}%</td>
   <td>stat/topic/POWER ON
-  {level in %}</td>
+  {level in %}*</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
   <td>stat/topic/POWER ON
-  {level in %}|OFF</td>
+  {level in %}|OFF*</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">on</td>
   <td>Set to On</td>
   <td>stat/topic/POWER ON
-  {level in %}</td>
+  {level in %}*</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">off</td>
   <td>Set to Off</td>
-  <td>stat/topic/POWER OFF</td>
+  <td>stat/topic/POWER OFF*</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">toggle</td>
   <td>Toggle</td>
-  <td>stat/topic/POWER ON {level in %}|OFF</td>
+  <td>stat/topic/POWER ON {level in %}|OFF*</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">value</td>
   <td>Set to On at level {value}%</td>
-  <td>stat/topic/POWER ON {level in %}</td>
+  <td>stat/topic/POWER ON {level in %}*</td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">on value</td>
   <td>Set to On at level {value}%</td>
   <td>stat/topic/POWER ON
-  {level in %}</td>
+  {level in %}*</td>
  </tr>
  <tr>
   <td align="center">Flag</td>
@@ -378,7 +377,7 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">Variable</td>
   <td align="center">Yes</td>
   <td align="center">-</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>No Action</td>
   <td></td>
  </tr> <tr>
@@ -402,7 +401,7 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">Variable</td>
   <td align="center">No</td>
   <td align="center">No</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>Increment Var</td>
   <td>stat/topic/POWER {value}</td>
  </tr>
@@ -428,7 +427,7 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">Variable</td>
   <td align="center">No</td>
   <td align="center">Yes</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>Increment Var, Increment Var+1 if Var overflows</td>
   <td>stat/topic/POWER {value}</td>
  </tr>
@@ -440,12 +439,17 @@ The following Tables describe the Action and MQTT response for Objects when they
 <br>
 
 <br>
-<br>
-Payload Note:
+
+* Stat responses for X10 and Custom Lights will respond with OFF/ON/ON {level} or 0-100, depending on the setting of the Response Option.
+<br><br>
+Command Payload Notes:
 <ul>
-<li>cmnd payloads are case-insensitive.<li>If Payload is a floating point number, it is converted to an integer first.
-<li>A Payload starting with "cycle" can contain additional trailing words (which are ignored).
+<li>cmnd payloads are case-insensitive.
+<li>If Payload is a floating point number, it is truncated to an integer first.
+<li>A Payload starting with {Count text} can contain additional trailing words (which are ignored).
 </ul>
+
+
 
 </body>
 </html>
