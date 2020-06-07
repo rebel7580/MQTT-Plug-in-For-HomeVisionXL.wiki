@@ -1,14 +1,15 @@
-<!-- $Revision: 1.2 $ -->
-<!-- $Date: 2018/02/02 04:08:02 $ -->
+<!-- $Revision: 1.3 $ -->
+<!-- $Date: 2020/05/24 00:56:23 $ -->
 <html>
 
 <body>
 The following Table describes the Action when External Devices send the following state topic and payload.
 <pre>
-     topic: stat/topic/POWER
+     <b>topic: stat/topic/POWER</b>
 </pre>
 <div align=center>
 <table border="1" cellspacing="0">
+<th colspan="6">Cmd/Trig = None</th>
  <tr>
   <th>Flag/Var</th>
   <th>Var as Flag</th>
@@ -19,8 +20,8 @@ The following Table describes the Action when External Devices send the followin
  </tr>
  <tr>
   <td align="center">x</td>
-  <td align="center">-</td>
-  <td align="center">-</td>
+  <td align="center">x</td>
+  <td align="center">x</td>
   <td align="center">x</td>
   <td align="center">None</td>
   <td>No Action</td>
@@ -114,7 +115,7 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">-</td>
   <td align="center">-</td>
   <td align="center">Macro A / Macro B</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>No Action</td>
  </tr>
 <tr>
@@ -206,7 +207,7 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">Yes</td>
   <td align="center">x</td>
   <td align="center">Macro A / Macro B</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>No Action</td>
  </tr>
  <tr>
@@ -266,7 +267,7 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">No</td>
   <td align="center">No</td>
   <td align="center">Macro A / Macro B</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>Increment Var, then Run Macro A, if any</td>
  </tr>
  <tr>
@@ -274,8 +275,110 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">No</td>
   <td align="center">Yes</td>
   <td align="center">Macro A / Macro B</td>
-  <td align="center">cycle</td>
+  <td align="center">{Count text}</td>
   <td>Increment Var, Increment Var+1 if Var overflows, then Run Macro A, if any</td>
+ </tr>
+<th colspan="6">Cmd/Trig = Command</th>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">any text</td>
+  <td>Run command in "Command" field, if any, with topic and payload as arguments.</td>
+ </tr>
+<th colspan="6">Cmd/Trig = Trigger, Topic Type = Standard, All</th>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">on</td>
+  <td>Run trigger in "Trigger On" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">off</td>
+  <td>Run trigger in "Trigger On" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">value</td>
+  <td>Run trigger in "Trigger On" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">on value</td>
+  <td>Run trigger in "Trigger On" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">x</td>
+  <td align="center">x</td>
+  <td align="center">x</td>
+  <td align="center">x/x</td>
+  <td align="center">{Count text}</td>
+  <td>Same Actions as <b>Cmd/Trig = None</b>.</td>
+ </tr>
+<th colspan="6">Cmd/Trig = Trigger, Topic Type = Standard, On/Off</th>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">on</td>
+  <td>Run trigger in "Trigger On" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">off</td>
+  <td>Run trigger in "Trigger Off" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">value</td>
+  <td>If value = 0, Run trigger in "Trigger Off" field, if any.
+  Otherwise, Run trigger in "Trigger ON" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">on value</td>
+  <td>If value = 0, Run trigger in "Trigger Off" field, if any.
+  Otherwise, Run trigger in "Trigger ON" field, if any.</td>
+ </tr>
+ <tr>
+  <td align="center">x</td>
+  <td align="center">x</td>
+  <td align="center">x</td>
+  <td align="center">x/x</td>
+  <td align="center">{Count text}</td>
+  <td>Same Actions as <b>Cmd/Trig = None</b>.</td>
+ </tr>
+<th colspan="6">Cmd/Trig = Trigger, Topic Type = Custom</th>
+ <tr>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-</td>
+  <td align="center">-/-</td>
+  <td align="center">any text</td>
+  <td>Run trigger in "Trigger" field, if any.</td>
  </tr>
 </table>
 </div>
@@ -283,9 +386,9 @@ The following Table describes the Action when External Devices send the followin
 <br>
 Payload Note:
 <ul>
-<li>If Payload is a floating point number, it is converted to an integer first.
-<li>A Payload starting with "cycle" can contain additional trailing words (which are ignored).
+<li>If Payload is a floating point number, it is truncated to an integer first,
+except for Command mode, where the payload remains unchanged.
+<li>A Payload starting with {Count text} can contain additional trailing words (which are ignored).
 </ul>
-
 </body>
 </html>
