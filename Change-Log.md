@@ -1,5 +1,17 @@
 <pre>
 ----------------------------
+Revision : 1.69
+Date : 2020/5/30 3:19:21
+Description :
+Add Trigger feature. (Works best with Action plug-in version 1.3 or later.)
+Expose "Count/Cycle" feature and make customizable.
+Add "<>" to topic for new external devices as a reminder.
+"Var as Flag" now defaults to off.
+Improve gray-outs for various Var/Flag combinations.
+Change logging to recover from lost network-connected destinations.
+Ensure custom commands are always made Public.
+
+----------------------------
 Revision : 1.63
 Date : 2020/1/17 18:31:59
 Description :
@@ -9,7 +21,7 @@ Fix multiple command serial string processing.
 Revision : 1.62
 Date : 2019/11/2 1:34:47
 Description :
-- Fix bug in setCmd that mixed response types.
+Fix bug in setCmd that mixed response types.
 
 ----------------------------
 Revision : 1.61
