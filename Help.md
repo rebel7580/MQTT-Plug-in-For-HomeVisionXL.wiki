@@ -1,8 +1,8 @@
 <!-- $Revision: 1.21 $ -->
 <!-- $Date: 2019/11/01 04:44:28 $ -->
 <html>
-<body>
 <h1>MQTT Client Plug-in</h1>
+<body>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
@@ -28,8 +28,9 @@ PUBLISHES a <i>status</i> topic when it changes state.
 <li>
 Generic MQTT topics can be sent from your schedule via serial commands or from NetIO, independent of any configured devices.
 </ul>
-The client plug-in is designed to work easily with Tasmota based devices, using a similar topic and LWT structure.
-Other devices that follow different topic structures likely can be accommodated as well.
+While the client plug-in is designed to work easily with Tasmota based devices, using a similar topic and LWT structure,
+other devices that follow different topic structures likely can be accommodated as well.
+There is a lot of flexibility in the plug-in allowing support for many different situations.
 <br>
 <br>
 <b>Note: To perform actions on internal objects, this plug-in uses the Actions Plug-in. The Actions Plug-in must be enabled to control internal objects.</b>
@@ -40,7 +41,7 @@ Standard topics follow the Tasmota structure, so only the unique sub-topic porti
 If a topic starts with a "&lt;", the appropriate prefix is automatically added.
 If a topic ends with a "&gt;", the appropriate postfix is automatically added.
 A "&gt;" may be followed by an optional index digit.
-Prefixes and postfixes are defined in the Settings Tab. 
+Prefixes and postfixes are defined in the <b>Settings Tab</b>. 
 <br>
 <br>
 In fact, if a topic has only a "&lt;" OR a "&gt;", then only the appropriate
@@ -56,29 +57,30 @@ The following command topics are supported (using default prefixes and postfixes
         Full Topic     Payload
     cmnd/{topic}/POWER  ON
     cmnd/{topic}/POWER  ON {level}*
+    cmnd/{topic}/POWER  {level}*
     cmnd/{topic}/POWER  OFF
     cmnd/{topic}/POWER  TOGGLE
     cmnd/{topic}/POWER  {empty}** 
 </pre>
 {topic} is defined during device configuration.
 <br>
-* Level is expressed as a percentage. Valid only for internal objects.
+* Level is expressed as a percentage, 0-100.
+For X-10 devices, it  is converted to the nearest discrete level supported.
 <br>
 ** A payload of "?" will also work, for those external entities that don't allow an empty payload.
 <br>
 <br>
-The plug-in <i>publishes</i> commands to external devices.
+The plug-in <i>publishes</i> command topics to external devices.
 Usually, after receiving one of these commands, an external device will publish its state.
 The plug-in receives this report by <i>subscribing</i> to the state topic. (See next.)
 An empty payload requests the device to publish its state without changing the state of the device.
 <br>
 <br>
-HomeVision objects <i>subscribe</i> to commands so that external entities can control them.
-ON, OFF, TOGGLE and ON {level} are supported.
-For a full list of Actions based on the received topic and payload, see 
+HomeVision objects <i>subscribe</i> to command topics so that external entities can control them.
+For a full list of Actions based on the received topic and payload, see
 <!-- 
 <a href="MQTT_Actions_int.html">Object Actions</a>
---> 
+-->
 [[Help: Object Actions|Help:-Object-Actions]]
 
 <h3>Standard State Topics</h3>
@@ -88,7 +90,7 @@ For each external device, the plug-in <i>subscribes</i> to a state topic as foll
     stat/{topic}/POWER
 </pre>
 If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
-For a full list of Actions based on the received topic and payload, see 
+For a full list of Actions based on the received topic and payload, see
 <!-- 
 <a href="MQTT_Actions_ext.html">External Device Actions</a>
 -->
@@ -130,12 +132,32 @@ When a message is received in the form:
 for each defined object matching "object type"
 (one of
 x10, light, var, flag, hvac, temp, analog, input or output)
-or for all object types if not specified, the plug-in will <i>publish</i> a state message to indicate the object's current state.
+or for all object types if not specified, the plug-in will <i>publish</i> a state message for each object to indicate its current state.
+Only those objects specified in the <b>Int Objects Tab</b> are reported.
 This feature can be used by an MQTT entity to quickly sync up with HomeVision object states.
 <br>
 <br>
 The only valid Payloads are empty or "?".
 You cannot use this topic to <i>control</i> objects.
+<h3>Special Counting Payload</h3>
+The MQTT plug-in has special handling to provide a "counting" feature.
+Certain MQTT messages will <i>increment</i> selected variable(s) each time the message is received. To activate this feature,
+create either an external device or internal object with either one or two variables selected.
+Then, in the "Count Payload Text" of the <i>Settings Tab</i>, enter the text you will use to indicate you want to "Count".
+For external devices, receiving a "stat" or "tele" "POWER" message that has its first word in the payload matching "Count Payload Text" will cause the selected variable(s) to increment.
+For internal objects, a "cmnd" "Power" message will do the same.
+<br>
+<br>
+For example, if "Count Payload Text" is set to "CYCLE", and an internal object is created with Var-100 and Var-101 assigned to it but re-named "Watchdog",
+then when the following is received:
+<pre>
+    cmnd/Watchdog/POWER CYCLE
+</pre>
+Var-100 and Var-101 are incremented.
+<br>
+<br>
+Note: Other messages that would set variables assigned to this topic will continue to do so.
+You can use this to advantage; sending a "cmnd" "POWER" message with a payload of "0" would "reset" the variables so subsequent "Count" messages would start from zero.
 <h2>Configuring Devices</h2>
 <h3>Ext Devices Tab</h3>
 This tab contains a list of supported external devices.
@@ -175,7 +197,9 @@ A "Standard" topic, for which prefix and postfix substitution is performed (see 
 is indicated by enclosing it in "&lt;" and "&gt;".
 E.g., "<{topic}>".
 <i>This should be your default method for specifying topics.</i>
-When such a device is commanded to turn on, it will be "published" by:
+To help with this, a new device will have "<>" already inserted in the topic field.
+(You can delete or modify it as needed.)
+An external device with this form of topic will publish a "turn on" command like this:
 <pre>
     cmnd/{topic}/POWER  ON
 </pre>
@@ -229,7 +253,7 @@ Macros can be assigned for "On" and "Off" states.
 The same macro can be assigned to both states, or different macros can be assigned.
 You can also assign a macro to just one of the states, leaving the other set to "None".
 <li>
-If you wish to have custom processing of received messages for this topic, enter a procedure name in the "Command" field.
+If you wish to have custom processing of received messages or triggers for this topic, select the appropriate mode and enter command/triggers.
 See <b>Custom Processing of Received Messages</b> for details.
 <li>
 Check "Subscribe to Last Will and Testament" to subscribe standard topics to LWT.
@@ -237,6 +261,8 @@ If the topic is not in the form of a standard topic,
 this selection has no effect.
 <li>
 Choose whether to log MQTT messages sent or received by this device.
+<li> Click "OK" to save your edits,
+or "Cancel" to discard them.
 </ul>
 <li>
 Devices can be edited by clicking the "Edit" button.
@@ -247,6 +273,7 @@ When a device is deleted, the plug-in unsubscribes to any topics related to that
 <li>
 When "Done" is clicked, devices with standard topics are subscribed to their state and LWT full topics.
 Devices with custom topics are subscribed only to the topic as-is.
+<i>You must click "Done" for any of your changes to become effective!</i>
 </ul>
 
 <h3>Int Objects Tab</h3>
@@ -285,7 +312,8 @@ When sorting by ID, object types are always grouped together and sorted within t
 <li>
 To enter a new object, Click the "New" button and start by selecting an object from the drop-down list.
 Objects included in the list are those that have been checked in the
-"Object Type List Enable" section of the "Int Object" tab.
+"Object Type List Enable" section of the <b>Int Object Tab</b>.
+<ul>
 <li>
 If a variable is selected, two additional options are available.
 <ul>
@@ -324,7 +352,9 @@ When a object is deleted, the plug-in unsubscribes to any topics related to that
 <li>
 When "Done" is clicked, objects with standard topics are subscribed to their command full topics.
 Objects with custom topics are subscribed only to the topic as-is.
+<i>You must click "Done" for any of your changes to become effective!</i>
 </ul>
+
 <h3>Settings Tab</h3>
 <ul>
 <li>
@@ -332,7 +362,10 @@ Prefixes and Postfixes can be set for "standard" topics.
 The defaults conform to the Tasmota structure.
 However, they can be changed if necessary.
 <li>
-"MQTT Broker web/IP Address" defaults to "localhost" which should work if your MQTT broker is on the same computer as HomeVisionXL.
+If desired, enter the "Count" payload text.
+Leave blank if not used.
+<li>
+"MQTT Broker web/IP Address" defaults to "localhost" which should work if your MQTT broker is on the same (Linux) computer as HomeVisionXL.
 If it doesn't work, or the broker and HomeVisionXL are on different computers,
 change it to the MQTT broker's domain or explicit IP address.
 <li>
@@ -340,11 +373,11 @@ change it to the MQTT broker's domain or explicit IP address.
 <li>
 QOS values for Publish and Subscribe messages can be set for brokers that do not support the defaults of QOS 1 for Publish and QOS 2 for Subscribe.
 <li>
+If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
+<li>
 Select the type of device state response for "stat" MQTT messages.
 Responses can be either the "OFF"/"ON"/"ON {level}" format or strictly "{level}", i.e., 0-100.
 Response type can be set separately for appliance modules and all others (standard X-10, PCS, custom Lights, etc.).
-<li>
-If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
 <li>
 If logging is desired, check "Create log file".
 Doing so will display an entry box for the folder for the logs.
@@ -369,10 +402,9 @@ However, responses to this command are determined by the affected objects' setti
 </ul>
 <h2>Responding to External Device State Changes</h2>
 Refer to 
-<!-- 
 <a href="MQTT_Actions_ext.html">External Device Actions</a>
+<!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 -->
-[[Help: External Device Actions|Help:-External-Device-Actions]]
 for responses to received messages.
 <br>
 <br>
@@ -552,6 +584,11 @@ When the &lt;{topic}&gt; form is used with "sub" or "unsub", a "cmnd" pre-fix is
 To subscribe or unsubscribe to a "stat" type topic, use the topic without the &lt;&gt;.
 <br>
 <br>
+<b>Caution:</b>
+Make sure when subscribing to a topic that the topic is unique to any other in your system, especially <i>Internal Objects</i>.
+Otherwise multiple, possibly conflicting, responses may occur to status requests (via "cmnd/topic/POWER ?" for example).
+<br>
+<br>
 For topics with no enclosing "&lt;&gt;", if the topic contains spaces, the topic should be enclosed in double-quotes.
 <br>
 <br>
@@ -608,12 +645,20 @@ so the payload is sent to the subscribing plug-in using it's <i>netioaction</i> 
 
 Sometimes a topic may not fit the standard forms supported by the plug-in, or the actions taken (setting flags, variables and running macros)
 may not be powerful enough.
+There are two methods that provide more advanced processing:
+<ul>
+<li> 
+Custom commands - Create a plug-in and define a command to run when a topic is received;
+<li>
+Triggers - Send trigger strings to HomeVisionXL or plug-ins.
+</ul>
+<h4>Custom Commands</h4>
 If you wish to have custom processing of received messages for a topic,
-enter a procedure name in the "Command" field.
+click "Command" and enter a procedure name in the "Command" field.
 <br>
 <br>
-Note: If a custom procedure is present in the "Command" field,
-the "Flag/Var", On Macro", and "Off Macro" fields are ignored.
+Note: If "Command" is selected,
+the "Flag/Var", "On Macro" and "Off Macro" fields are ignored.
 However, you can instead use the action command in your procedure
 to do what you want with flags, vars, macros, etc..
 <br>
@@ -628,6 +673,8 @@ as inadvertently using an existing procedure name may result in abnormal behavio
 The procedure must be defined in another enabled plug-in, 
 and must be made public via the "hvPublic" command.
 A plug-in can contain several different procedures that are called by different messages.
+<br>
+<br>
 The procedure will be called like this:
 <pre>
     procedure_name topic payload
@@ -635,31 +682,34 @@ The procedure will be called like this:
 Example:
 <br>
 <br>
-Suppose we have a device with a DTH11 temperature/humidity senor attached, and we want to turn on a ventilator fan when the humidity gets high and turn it off when it is low.
-We could get periodic MQTT status reports like this:
+Suppose we have a device (named BathHumidity) running Tasmota software with a AM2301 temperature/humidity sensor attached , and we want to turn on a ventilator fan (named BathFan) when the humidity gets high (&gt;70) and turn it off when it is low (&lt;55).
+We would get periodic MQTT tele reports like this:
 <pre>
-    stat/BathHumidity/STATUS10 {"StatusSNS":{
-        "Time": "2018.02.01 22:48:39",
-        "DHT11": {
-          "Temperature": 75.0,
-          "Humidity": 82.0
+
+    tele/BathHumidity/SENSOR {
+        "Time":"2020-05-20T15:13:25",
+        "Switch2":"OFF",
+        "AM2301": {
+              "Temperature": 75.0,
+              "Humidity": 82.0
         },
         "TempUnit": "F"
-      }
     }
+
 </pre>
 (The JSON payload is expanded here for readability.)
 <br>
 <br>
-In the "Ext Devices" tab, add an external device for the humidity sensor with a full topic of
+In the <b>Ext Devices Tab</b>, add an external device for the humidity sensor with a full topic of
 <pre>
-    stat/BathHumidity/STATUS10
+    tele/BathHumidity/SENSOR
 </pre>
-and set "Command" to "humid".
 The MQTT plug-in will explicitly subscribe to this topic instead of the normal standard state topics.
+Click "Command" and set the <i>Command</i> entry field to "humid".
+Click "OK" to save this entry.
 <br>
 <br>
-Add an external device for the fan with a standard topic
+Add another external device for the fan with a standard topic
 <pre>
     &lt;BathFan&gt;
 </pre>
@@ -668,7 +718,11 @@ in the standard way, like this:
 <pre>
     stat/BathFan/POWER ON
 </pre>
-and set "Command" to "bathfan" to the MQTT plug-in.
+Click "Command" and set the <i>Command</i> entry field to "bathfan".
+Click "OK" to save this entry.
+<br>
+<br>
+Don't forget that you must Click "Done" for your changes to be effective!
 <br>
 <br>
 Create a plug-in containing the following:
@@ -684,11 +738,11 @@ Create a plug-in containing the following:
         if {$payload eq ""} return
         if {[catch {::json::json2dict $payload} status]} return
 
-        set humidity [dict get $status StatusSNS DHT11 Humidity]
-        if {$humidity &gt; 80 && !$fanStatus} {
+        set humidity [dict get $status AM2301 Humidity]
+        if {$humidity &gt; 70 && !$fanStatus} {
             mqttcomm humid pub "cmnd/BathFan/POWER" on
         }
-        if {$humidity &lt; 40 && $fanStatus} {
+        if {$humidity &lt; 55 && $fanStatus} {
             mqttcomm humid pub "cmnd/BathFan/POWER" off
         }
     }
@@ -704,11 +758,127 @@ Create a plug-in containing the following:
             }
         }
     }
-    </pre>
+</pre>
 Procedure <i>humid</i> is called whenever a humidity status message is received. It processes the JSON status message to get the humidity and turns the fan on or off depending on the humidity level.
 <br>
 <br>
-Procedure <i>bathfan</i> is called whenever a state messages from the fan switch is received. It tracks the state of the fan so <i>humid</i> only turns the fan on/off if it is not already.
+Procedure <i>bathfan</i> is called whenever a state message from the fan switch is received. It tracks the state of the fan so <i>humid</i> only turns the fan on/off if it is not already.
+In reality, <i>bathfan</i> isn't necessary, as turning on the fan while it is already on does no harm. It's here mainly as an example of how to set up a command.
+<h4>Triggers</h4>
+For those not comfortable with creating custom procedures, Triggers are a way to get a little more processing power without coding.
+Works well for sequential actions that don't require decision making.
+<br>
+<br>
+Instead of a command procedure, you enter serial trigger strings to do what you want. A serial trigger string can be one or more "built-in" HomeVisionXL strings and/or serial strings supported by existing plug-ins.
+<br>
+<br>
+Note: Like "Command",
+the "Flag/Var", "On Macro" and "Off Macro" fields are ignored.
+However, you can instead use the action command in your trigger(s)
+to do what you want with flags, vars, macros, etc..
+<br>
+<br>
+To use Triggers, select "Trigger". 
+Once selected, the "Topic Type" options are available. 
+<br>
+<br>
+Selecting "Standard" is used with standard topics
+(generally, those of the form &lt;topic&gt;),
+so "stat" messages with payloads of "on", "off","on {level}" and "{level}" are available.
+If "All" is selected, then only one trigger entry is provided, and this is run regardless of the payload.
+If "On/Off" is selected, there are separate entries for the "on" and "off" states. However, one of the two fields can be empty, which means that nothing will happen for messages received with that state.
+A payload of "0" or "on 0" implies "off".
+<br>
+<br>
+Selecting "Custom" should be used for topics that don't adhere to the "standard" topic model, and hence can't be guaranteed an "on/off" payload.
+Only one trigger entry is available and is run regardless of the payload contents.
+<br>
+<br>
+The following special character strings will cause substitutions for every occurrence in a trigger string(s).
+(Note: %X, %P, %E, %L don't make sense for "Custom" trigger strings, but, if used, will result in a "0" being substituted.)
+<dl>
+<dt>%X</dt>
+<dd>Substitute a received 0-100 level scaled to 0-16 (standard <b>X</b>10).</dd>
+<dt>%P</dt>
+<dd>Substitute a received 0-100 level scaled to 0-31 (<b>P</b>cs).</dd>
+<dt>%E</dt>
+<dd>Substitute a received 0-100 level scaled to 0-63 (dir<b>E</b>ct to level).</dd>
+<dt>%L</dt>
+<dd>Substitute a received 0-100 <b>L</b>evel unscaled.</dd>
+<dt>%O</dt>
+<dd>Substitute the t<b>O</b>pic.</dd>
+<dt>%M</dt>
+<dd>Substitute the entire payload  (<b>M</b>essage) unmodified.
+<dt>%D</dt>
+<dd>Substitute the current <b>D</b>ate in the form YYYYMMDD.</dd>
+<dt>%T</dt>
+<dd>Substitute the current <b>T</b>ime in the form HH:MM:SS.</dd>
+</dl>
+<br>
+<br>
+Examples:
+<br>
+<br>
+Play a sound file and run a program when the topic is received.
+This example shows how two separate "built-in" triggers can work together in one trigger string. 
+(Assumes that the sound and program functions are working on your system.)
+<br>
+<pre>
+Options: Custom. 
+
+Trigger:
+    Play wav file "alarm"  Run program "sendtext"
+</pre>
+<br>
+Write a daily log file. (This may be redundant, as the MQTT plug-in has logging capability in other forms, but shows what can be done.)
+<pre>
+Options: Standard, All.
+ 
+Trigger:
+    write to file "filename%D" "%T: %O:%M"
+</pre>
+<br>
+<i>The following examples require action plug-in version 1.3 or greater.</i>
+<br>
+<br>
+Turn on/off other lights to same level as triggering device.
+<br>
+<pre>
+Options: Standard, On/Off. 
+
+On Trigger:
+    action: x10 pcslevel c12 %P, x10 level a3 %X;
+
+Off Trigger:
+    action: x10 off c12, x10 off a3;
+</pre>
+<br>
+Tune a TV to a channel using IR.
+(Select cable input to TV, then tune a channel with a .5 second delay between digits.)
+<br>
+<pre>
+Options: Standard, On/Off. 
+
+On Trigger:
+    action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1;
+
+Off Trigger:
+    {empty}
+</pre>
+<br>
+Tune a TV to a channel on a streaming service.
+(Turn on TV, .5 second delay for TV to turn on, select streaming device input, then select streaming channel.)
+This example shows how two separate plug-in triggers (action and roku) can work together in one trigger string.
+<br>
+<pre>
+Options: Standard, On/Off. 
+
+On Trigger:
+    action: ir transmit 2 1,wait for 500,ir transmit 26 1; roku: 13;
+
+Off Trigger:
+    {empty}
+</pre>
 </body>
 </html>
 
