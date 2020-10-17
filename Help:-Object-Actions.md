@@ -1,11 +1,11 @@
-<!-- $Revision: 1.4 $ -->
-<!-- $Date: 2020/05/24 00:56:36 $ -->
+<!-- $Revision: 1.6 $ -->
+<!-- $Date: 2020/10/08 00:49:30 $ -->
 <html>
 
 <body>
 The following Tables describe the Action and MQTT response for Objects when they receive the following command topic and payload.
 <pre>
-     <b>topic: cmnd/topic/POWER {Payload}</b>
+     <b>topic: cmnd/topic/POWER {Payload}<sup>1</sup></b>
 </pre>
 <div align=center>
 <table border="1" cellspacing="0">
@@ -13,87 +13,87 @@ The following Tables describe the Action and MQTT response for Objects when they
   <th>Object Type</th>
   <th>Payload</th>
   <th>Action</th>
-  <th>Response</th>
+  <th>Response<sup>1</sup></th>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
   <td>stat/topic/POWER ON
-  {level in %}|OFF*</td>
+  {level in %}|OFF<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">on</td>
   <td>Set to On</td>
   <td>stat/topic/POWER ON
-  {level in %}*</td>
+  {level in %}<sup2></sup></td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">off</td>
   <td>Set to Off</td>
-  <td>stat/topic/POWER OFF*</td>
+  <td>stat/topic/POWER OFF<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">toggle</td>
   <td>Toggle</td>
   <td>stat/topic/POWER ON
-  {level in %}|OFF*</td>
+  {level in %}|OFF<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">on value</td>
   <td>Set to On at level {value}%</td>
   <td>stat/topic/POWER ON
-  {level in %}*</td>
+  {level in %}<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">X-10</td>
   <td align="center">value</td>
   <td>Set to On at level {value}%</td>
   <td>stat/topic/POWER ON
-  {level in %}*</td>
+  {level in %}<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">none or &quot;?&quot;</td>
   <td>None</td>
   <td>stat/topic/POWER ON
-  {level in %}|OFF*</td>
+  {level in %}|OFF<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">on</td>
   <td>Set to On</td>
   <td>stat/topic/POWER ON
-  {level in %}*</td>
+  {level in %}<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">off</td>
   <td>Set to Off</td>
-  <td>stat/topic/POWER OFF*</td>
+  <td>stat/topic/POWER OFF<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">toggle</td>
   <td>Toggle</td>
-  <td>stat/topic/POWER ON {level in %}|OFF*</td>
+  <td>stat/topic/POWER ON {level in %}|OFF<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">value</td>
   <td>Set to On at level {value}%</td>
-  <td>stat/topic/POWER ON {level in %}*</td>
+  <td>stat/topic/POWER ON {level in %}<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Custom Light</td>
   <td align="center">on value</td>
   <td>Set to On at level {value}%</td>
   <td>stat/topic/POWER ON
-  {level in %}*</td>
+  {level in %}<sup>2</sup></td>
  </tr>
  <tr>
   <td align="center">Flag</td>
@@ -211,34 +211,57 @@ The following Tables describe the Action and MQTT response for Objects when they
  </tr>
  <tr>
   <td align="center">HVAC</td>
-  <td align="center">on </td>
-  <td>Not Supported</td>
-  <td>-</td>
- </tr>
- <tr>
-  <td align="center">HVAC</td>
-  <td align="center">off</td>
-  <td>Not Supported</td>
-  <td>-</td>
- </tr>
- <tr>
-  <td align="center">HVAC</td>
-  <td align="center">toggle</td>
-  <td>Not Supported</td>
-  <td>-</td>
- </tr>
- <tr>
-  <td align="center">HVAC</td>
-  <td align="center">on value</td>
+  <td align="center">value</td>
   <td>Set Setpoint to value (0-99, ignored otherwise)</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+<tr>
+  <td align="center">HVAC</td>
+  <td align="center">run<sup>3</sup></td>
+  <td>Set Control Mode to Run</td>
   <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
  </tr>
  <tr>
   <td align="center">HVAC</td>
-  <td align="center">value</td>
-  <td>Set Setpoint to value (0-99, ignored otherwise)</td>
-  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON
-  {temperature} {setpoint}</td>
+  <td align="center">hold<sup>3</sup></td>
+  <td>Set Control Mode to Hold</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+ <tr>
+  <td align="center">HVAC</td>
+  <td align="center">off<sup>3</sup></td>
+  <td>Set HVAC Mode to Off</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+ <tr>
+  <td align="center">HVAC</td>
+  <td align="center">cool<sup>3</sup></td>
+  <td>Set HVAC Mode to Cool</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+ <tr>
+  <td align="center">HVAC</td>
+  <td align="center">heat<sup>3</sup></td>
+  <td>Set HVAC Mode to Heat</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+ <tr>
+  <td align="center">HVAC</td>
+  <td align="center">auto<sup>3</sup></td>
+  <td>Set HVAC Mode to Auto</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+ <tr>
+  <td align="center">HVAC</td>
+  <td align="center">fanauto<sup>3</sup></td>
+  <td>Set Fan Mode to Auto</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
+ </tr>
+  <tr>
+  <td align="center">HVAC</td>
+  <td align="center">fanon<sup>3</sup></td>
+  <td>Set Fan Mode to On</td>
+  <td>stat/topic/POWER Run|Hold Off|Cool|Heat|Auto Auto|ON {temperature} {setpoint}</td>
  </tr>
  <tr>
   <td align="center">DTS</td>
@@ -322,7 +345,7 @@ The following Tables describe the Action and MQTT response for Objects when they
   <th>Use 2 Vars</th>
   <th>Payload</th>
   <th>Action</th>
-  <th>Response*</th>
+  <th>Response<sup>1,2</sup></th>
  </tr>
   <tr>
   <td align="center">Variable</td>
@@ -431,18 +454,20 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td>Increment Var, Increment Var+1 if Var overflows</td>
   <td>stat/topic/POWER {value}</td>
  </tr>
-
 </table>
-
 </div>
 <br>
 <br>
-
-<br>
-
-* Stat responses for X10 and Custom Lights will respond with OFF/ON/ON {level} or 0-100, depending on the setting of the Response Option.
+<sup>1</sup> Order of "cmnd", "stat", "topic", "POWER" depend on topic settings. Prefix and Postfix are defaults.
+<br> 
+<sup>2</sup> Stat responses for X10 and Custom Lights will respond with OFF/ON/ON {level} or 0-100, depending on the setting of the Response Option Settings.
+Stat RESULT response may be in addition to or replace POWER response depending on State Response settings.
+<br> 
+<sup>3</sup> One or more of these items can be included in the same payload.
+If conflicting items for the same mode are present, the last one takes effect.
+Items are case insensitive.
 <br><br>
-Command Payload Notes:
+Payload Notes:
 <ul>
 <li>cmnd payloads are case-insensitive.
 <li>If Payload is a floating point number, it is truncated to an integer first.
