@@ -1,11 +1,11 @@
-<!-- $Revision: 1.3 $ -->
-<!-- $Date: 2020/05/24 00:56:23 $ -->
+<!-- $Revision: 1.5 $ -->
+<!-- $Date: 2020/10/08 00:49:30 $ -->
 <html>
 
 <body>
 The following Table describes the Action when External Devices send the following state topic and payload.
 <pre>
-     <b>topic: stat/topic/POWER</b>
+     <b>topic: stat/topic/POWER<sup>1</sup></b>
 </pre>
 <div align=center>
 <table border="1" cellspacing="0">
@@ -384,10 +384,13 @@ The following Table describes the Action when External Devices send the followin
 </div>
 <br>
 <br>
+<sup>1</sup> Order of "stat", "topic", "POWER" depend on topic settings. Prefix and Postfix are defaults.
+<br>
+<br>
 Payload Note:
 <ul>
 <li>If Payload is a floating point number, it is truncated to an integer first,
-except for Command mode, where the payload remains unchanged.
+except for "Cmd/Trig = Command" or "Cmd/Trig = Trigger, Topic Type = Custom", where the payload remains unchanged.
 <li>A Payload starting with {Count text} can contain additional trailing words (which are ignored).
 </ul>
 </body>
