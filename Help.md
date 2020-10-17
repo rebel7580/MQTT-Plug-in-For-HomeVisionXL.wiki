@@ -1,5 +1,5 @@
-<!-- $Revision: 1.21 $ -->
-<!-- $Date: 2019/11/01 04:44:28 $ -->
+<!-- $Revision: 1.24 $ -->
+<!-- $Date: 2020/10/17 22:00:28 $ -->
 <html>
 <h1>MQTT Client Plug-in</h1>
 <body>
@@ -10,14 +10,14 @@ to control HomeVision objects by MQTT sources.
 The MQTT interface has three distinct functions:
 <ul>
 <li>
-For "External" MQTT-enabled devices (e.g., Sonoff switches with Tasmota SW),
+For "external" MQTT-enabled devices (e.g., Sonoff switches with Tasmota SW),
 the MQTT Plug-in acts as an MQTT controller.
 The plug-in PUBLISHES <i>command</i> topics to these devices
 to control them
 and SUBSCRIBES to <i>status</i> topics from these devices to track their state changes.
 Changes are tracked by Actions such as setting Flags or Variables and running Macros based on that status.
 <li>
-For "Internal" objects defined in HomeVision
+For "internal" objects defined in HomeVision
 (such as X-10 modules, flags, inputs, etc.),
 the MQTT Plug-in acts as a "proxy" for them, essentially making them appear to be MQTT-enabled.
 For each selected object, the plug-in 
@@ -26,7 +26,7 @@ so it can be controlled
 and
 PUBLISHES a <i>status</i> topic when it changes state.
 <li>
-Generic MQTT topics can be sent from your schedule via serial commands or from NetIO, independent of any configured devices.
+Generic MQTT topics can be sent from the HomeVision schedule via serial commands, from NetIO, or from custom plug-ins, independent of any configured devices.
 </ul>
 While the client plug-in is designed to work easily with Tasmota based devices, using a similar topic and LWT structure,
 other devices that follow different topic structures likely can be accommodated as well.
@@ -37,37 +37,75 @@ There is a lot of flexibility in the plug-in allowing support for many different
 <h2> Supported MQTT Topics</h2>
 <h3>Standard and Custom Topics</h3>
 Topics can be assigned to devices either as abbreviated ("Standard") topics or full topics.
-Standard topics follow the Tasmota structure, so only the unique sub-topic portion need be entered. Standard topics are indicated by enclosing the sub-topic with "&lt;" and "&gt;".
+Standard topics follow the Tasmota structure, so only the unique sub-topic portion need be entered. Default standard topics are indicated by enclosing the sub-topic with "&lt;" and "&gt;".
 If a topic starts with a "&lt;", the appropriate prefix is automatically added.
 If a topic ends with a "&gt;", the appropriate postfix is automatically added.
-A "&gt;" may be followed by an optional index digit.
-Prefixes and postfixes are defined in the <b>Settings Tab</b>. 
+A "&gt;" may be followed by optional index digits.
+Prefixes and postfixes are defined in the <b>Settings Tab</b>.
+Most of the examples to follow assume use of the defaults.
 <br>
 <br>
-In fact, if a topic has only a "&lt;" OR a "&gt;", then only the appropriate
+To provide additional flexibility in defining a system's topic structure, standard topics can have the prefix and postfix indicators in any position relative to the sub-topic.
+The following are possible (where "T" is the sub-topic):
+<pre>
+   Template        Example
+      &lt;T&gt;       cmnd/T/POWER    --&gt; Tasmota standard and MQTT plug-in default
+      T&lt;&gt;       T/cmnd/POWER    
+      &lt;&gt;T       cmnd/POWER/T
+      &gt;T&lt;       POWER/T/cmnd
+      T&gt;&lt;       T/POWER/cmnd
+      &gt;&lt;T       POWER/cmnd/T
+</pre>
+To accommodate certain Tasmota devices that have multiple relays or switches, one or more digits can follow the "&gt;" postfix index to specify the relay or switch.
+For example, an external device of this type that sends out state reports like this:
+<pre>
+    stat/FloorLamp/POWER2 ON
+</pre>
+should be set up with this topic structure:
+<pre>
+    &lt;FloorLamp&gt;2
+</pre>
+Devices that send out reports for several "relays" should have separate entries in the <b>Ext Devices Tab</b> for each "relay".
+<br>
+<br>
+Note 1:
+While Tasmota indices are in the range of "1" through "32",
+the plug-in allows any number of digits.
+When using one of the templates where the topic follows a postfix with a relay index, care should be taken to avoid topics that start with a number, as the plug-in won't be able to tell where the index ends and the topic begins.
+<br>
+<br>Note 2:
+Tasmota considers "POWER1" and "POWER" as the same and interchangeable.
+However, the plug-in treats them as different, meaning "POWER" won't match a full topic containing "POWER1".
+<br>
+<br>
+If a topic has only a "&lt;" OR a "&gt;", then only the appropriate
 prefix OR postfix is automatically added.
 Otherwise, the topic is used as-is without any additional portions prepended/appended to it.
-Thus by not putting "&lt;" and "&gt;" around your topic,
-you can use any topic structure you want.
-However, the plug-in does not have built-in processing when receiving MQTT topics that don't follow the standard prefixes and postfixes. In these cases, you need to provide your own custom procedures. See <b>Custom Processing of Received Messages</b>.
+Thus by not putting "&lt;" and "&gt;" in a topic,
+any topic structure can be used.
+However, the plug-in does not have built-in processing when receiving MQTT topics that don't follow the standard prefixes and postfixes. In these cases custom procedures need to be provided. See <b>Custom Processing of Received Messages</b>.
+<br>
+<br>
+Most of the examples in the rest of this Help follow the Tasmota standard.
 
-<h3>Standard Command Topics</h3>
-The following command topics are supported (using default prefixes and postfixes):
+<h3>Standard Command Topic</h3>
+The following command topic is supported (using default prefixes and postfixes) with various payloads:
 <pre>
         Full Topic     Payload
-    cmnd/{topic}/POWER  ON
-    cmnd/{topic}/POWER  ON {level}*
-    cmnd/{topic}/POWER  {level}*
-    cmnd/{topic}/POWER  OFF
-    cmnd/{topic}/POWER  TOGGLE
-    cmnd/{topic}/POWER  {empty}** 
+    cmnd/<i>topic</i>/POWER  ON
+    cmnd/<i>topic</i>/POWER  ON <i>level</i>*
+    cmnd/<i>topic</i>/POWER  <i>level</i>*
+    cmnd/<i>topic</i>/POWER  OFF
+    cmnd/<i>topic</i>/POWER  TOGGLE
+    cmnd/<i>topic</i>/POWER  empty or "?"** 
 </pre>
-{topic} is defined during device configuration.
-<br>
-* Level is expressed as a percentage, 0-100.
+<i>topic</i> is defined during device configuration.
+<br>Payloads are case-insensitive for incoming messages.<br>
+* <i>level</i> is expressed as a percentage, 0-100.
 For X-10 devices, it  is converted to the nearest discrete level supported.
+Any status reports back will have the discrete level.
 <br>
-** A payload of "?" will also work, for those external entities that don't allow an empty payload.
+** "?" for those external entities that don't allow an empty payload.
 <br>
 <br>
 The plug-in <i>publishes</i> command topics to external devices.
@@ -77,29 +115,38 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 <br>
 HomeVision objects <i>subscribe</i> to command topics so that external entities can control them.
-For a full list of Actions based on the received topic and payload, see
-<!-- 
+For a full list of Actions based on the received topic and payload, see 
+<!--
 <a href="MQTT_Actions_int.html">Object Actions</a>
 -->
 [[Help: Object Actions|Help:-Object-Actions]]
 
-<h3>Standard State Topics</h3>
-For each external device, the plug-in <i>subscribes</i> to a state topic as follows:
+<h3>Standard State Topic</h3>
+For each external device, the plug-in <i>subscribes</i> to the following topic (assuming "&lt;<i>topic</i>&gt; in the "Topic" field):
 <pre>
-        Full Topic     
-    stat/{topic}/POWER
+        Full Topic                     Payload
+    stat/<i>topic</i>/POWER<i>x</i>           OFF/ON/ON <i>level</i>/<i>level</i>
 </pre>
-If received, the plug-in looks for a message of "on" or "off" and takes action according to the device's configuration.
+When a POWER topic is received, the plug-in looks for a message of "on" or "off" and takes action according to the device's settings in the <b>Ext Devices Tab</b>.
 For a full list of Actions based on the received topic and payload, see
 <!-- 
-<a href="MQTT_Actions_ext.html">External Device Actions</a>
+<a href="MQTT_Actions_ext.html">External Device Actions</a>.
 -->
 [[Help: External Device Actions|Help:-External-Device-Actions]]
 
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the object's new state.
-
+<h3>RESULT State Topic</h3>
+Certain devices, i.e., those running Tasmota software, usually produce both at POWER state messsage and a RESULT state message with the POWER info in a JSON formatted payload.
+In fact, RESULT state messages can be sent from the device when many other actions occur.
+<br>
+<br>
+To receive such messages, they must explicitly be entered as a device in the <b>Ext Devices Tab</b> with a <i>custom command</i> defined to process the message.
+<pre>
+          Topic                         Payload
+    stat/<i>topic</i>/RESULT               a JSON string
+</pre>
 <h3>Last Will and Testament Topic</h3>
 For each external device with a <i>standard topic</i>
 that has "Subscribe to Last Will and Testament" checked,
@@ -107,9 +154,9 @@ the plug-in automatically <i>subscribes</i> to
 a <i>Last Will and Testament</i> topic as follows:
 <pre>
         Full Topic     
-    tele/{topic}/LWT
+      tele/<i>topic</i>/LWT
 </pre>
-If received, the plug-in looks for a message of "online" or "offline".
+If received, the plug-in looks for a message of "online" or "offline" and attempt to display this message in the <b>Ext Devices Tab</b>.
 <br>
 <br>
 If the topic is not in the form of a standard topic,
@@ -126,24 +173,24 @@ The MQTT plug-in automatically subscribes to:
 When a message is received in the form:
 <pre>
         Full Topic                        Payload
-    cmnd/homevision/{object type}/POWER  empty or "?"
-    cmnd/homevision/POWER                empty or "?"
+    cmnd/homevision/<i>object_type</i>/POWER    empty or "?"
+    cmnd/homevision/POWER               empty or "?"
 </pre>
-for each defined object matching "object type"
+for each defined object matching <i>object_type</i>
 (one of
 x10, light, var, flag, hvac, temp, analog, input or output)
 or for all object types if not specified, the plug-in will <i>publish</i> a state message for each object to indicate its current state.
-Only those objects specified in the <b>Int Objects Tab</b> are reported.
+<i>Only those objects specified in the <b>Int Objects Tab</b> are reported</i>.
 This feature can be used by an MQTT entity to quickly sync up with HomeVision object states.
 <br>
 <br>
 The only valid Payloads are empty or "?".
-You cannot use this topic to <i>control</i> objects.
+This topic cannot be used to <i>control</i> objects.
 <h3>Special Counting Payload</h3>
 The MQTT plug-in has special handling to provide a "counting" feature.
 Certain MQTT messages will <i>increment</i> selected variable(s) each time the message is received. To activate this feature,
 create either an external device or internal object with either one or two variables selected.
-Then, in the "Count Payload Text" of the <i>Settings Tab</i>, enter the text you will use to indicate you want to "Count".
+Then, in the "Count Payload Text" of the <i>Settings Tab</i>, enter the text that will indicate "Count".
 For external devices, receiving a "stat" or "tele" "POWER" message that has its first word in the payload matching "Count Payload Text" will cause the selected variable(s) to increment.
 For internal objects, a "cmnd" "Power" message will do the same.
 <br>
@@ -157,7 +204,7 @@ Var-100 and Var-101 are incremented.
 <br>
 <br>
 Note: Other messages that would set variables assigned to this topic will continue to do so.
-You can use this to advantage; sending a "cmnd" "POWER" message with a payload of "0" would "reset" the variables so subsequent "Count" messages would start from zero.
+This can be used to advantage; sending a "cmnd" "POWER" message with a payload of "0" would "reset" the variables so subsequent "Count" messages would start from zero.
 <h2>Configuring Devices</h2>
 <h3>Ext Devices Tab</h3>
 This tab contains a list of supported external devices.
@@ -194,15 +241,12 @@ To enter a new device, click the "New" button, and start with the <i>Topic</i>.
 Topics are case-sensitive!
 <li>
 A "Standard" topic, for which prefix and postfix substitution is performed (see <b>Settings Tab</b>),
-is indicated by enclosing it in "&lt;" and "&gt;".
-E.g., "<{topic}>".
-<i>This should be your default method for specifying topics.</i>
+is indicated by enclosing it in "&lt;" and "&gt;"
+(or one of the variations mentioned previously).
+E.g., "<<i>topic</i>>".
+<i>This should be the default method for specifying topics.</i>
 To help with this, a new device will have "<>" already inserted in the topic field.
-(You can delete or modify it as needed.)
-An external device with this form of topic will publish a "turn on" command like this:
-<pre>
-    cmnd/{topic}/POWER  ON
-</pre>
+(Delete or modify as needed.)
 <li>
 Topics can contain multiple levels, indicated by "/", but should not start or end with a "/".
 <li>
@@ -211,16 +255,7 @@ A topic with <i>default</i> processing of received messages should not contain "
 A topic with <i>custom</i> processing of received messages MAY contain "#" or "+" MQTT wildcards, since it will only be subscribed to.
 Use of wildcards should adhere to the MQTT standards.
 However, care should be taken when using them. It's probably a bad idea to have "#" as a topic, as it will subscribe to EVERYTHING!
-<li>
-To accommodate certain Sonoff-Tasmota devices that have multiple relays or switches, a single digit can follow the "&gt;" postfix indicator to specify the relay or switch.
-For example, an external device set with a topic of
-<pre>
-    &lt;FloorLamp&gt;2
-</pre>
-will respond to the following message:
-<pre>
-    stat/FloorLamp/POWER2 On
-</pre>
+
 <li>
 <i>Device Names</i>, not topics, are used by NetIO and serial commands to publish commands to MQTT devices.
 If the "topic" is simple and descriptive, it can be copied to the <i>Name</i> field.
@@ -251,9 +286,9 @@ Note: When "Use Variable as Flag" is not selected, Payloads with "on" or "off" d
 <li>
 Macros can be assigned for "On" and "Off" states.
 The same macro can be assigned to both states, or different macros can be assigned.
-You can also assign a macro to just one of the states, leaving the other set to "None".
+A macro can be assigned to just one of the states, leaving the other set to "None".
 <li>
-If you wish to have custom processing of received messages or triggers for this topic, select the appropriate mode and enter command/triggers.
+To have custom processing of received messages or triggers for this topic, select the appropriate mode and enter command/triggers.
 See <b>Custom Processing of Received Messages</b> for details.
 <li>
 Check "Subscribe to Last Will and Testament" to subscribe standard topics to LWT.
@@ -261,7 +296,7 @@ If the topic is not in the form of a standard topic,
 this selection has no effect.
 <li>
 Choose whether to log MQTT messages sent or received by this device.
-<li> Click "OK" to save your edits,
+<li> Click "OK" to save edits,
 or "Cancel" to discard them.
 </ul>
 <li>
@@ -273,12 +308,13 @@ When a device is deleted, the plug-in unsubscribes to any topics related to that
 <li>
 When "Done" is clicked, devices with standard topics are subscribed to their state and LWT full topics.
 Devices with custom topics are subscribed only to the topic as-is.
-<i>You must click "Done" for any of your changes to become effective!</i>
+<i>Click "Done" for changes to become effective!</i>
 </ul>
 
 <h3>Int Objects Tab</h3>
 This tab contains a list of supported internal objects.
 These can be any of: X-10, Custom Lights, Flags, Variables, Inputs, Outputs, Digital Temperature Sensors, Analog Inputs, or HVAC.
+Add only those objects that need to be visible to or acted on by the MQTT network.
 <ul>
 <li>
 <i>ID</i>
@@ -297,7 +333,7 @@ Alphanumeric and the underscore are the only allowed characters.
 Topic rules are the same as external devices with default processing (i.e., no MQTT wildcards).
 <li>
 The <i>State</i> column will show the reported state of the object.
-The auto reporting feature for objects must be turned on, or your schedule must explicitly send updates for this to work.
+The auto reporting feature for objects must be turned on, or the HomeVision schedule must explicitly send updates for this to work.
 When the state has not (yet) been reported, a "-" may show.
 Variables always show a "-" for the state.
 <li>
@@ -329,16 +365,18 @@ If the option is not selected, the received value is written as a 1-byte number 
 If an X-10 object is selected, then choose a Model.
 Model is used to determine how level changes are done.
 <li>
-Clicking "Copy Object to Topic, Name" will populate the Topic and Name fields with an appropriate version of the object name.
-You can modify these fields to whatever you want, keeping in mind the rules above for topics and object/device names.
+Clicking "Copy Object to Topic, Name" will populate the "Topic" and "Name" fields with an appropriate version of the object name.
+Some validation is done on the "Topic" and "Name" fields; the "OK" button will be grayed out if either field fails validation. 
+The "Topic" and "Name" fields can be modified, keeping in mind the rules above for topics and object/device names.
 <br>
 <br>
 More than one object can have the same topic. This allows a single incoming command to control several objects.
 However, note that if a single topic is assigned to multiple objects, when ANY of those objects changes state, the same status message is published so that any external client that might be subscribed to the status message won't be able to tell which object changed state.
-<br><br>
+<br>
+<br>
 An exception to this is if different index numbers are appended to the topic, in which case each will act and report independently.
 <li>
-Choose whether you want object status messages sent with the "retained" flag set.
+Choose if object status messages should be sent with the "retained" flag set.
 The retain flag will cause most brokers to "remember" the status and send it to any client that later subscribes to the status topic.
 <li>
 Choose whether to log MQTT messages sent or received by this device.
@@ -352,7 +390,7 @@ When a object is deleted, the plug-in unsubscribes to any topics related to that
 <li>
 When "Done" is clicked, objects with standard topics are subscribed to their command full topics.
 Objects with custom topics are subscribed only to the topic as-is.
-<i>You must click "Done" for any of your changes to become effective!</i>
+<i>Click "Done" for changes to become effective!</i>
 </ul>
 
 <h3>Settings Tab</h3>
@@ -360,12 +398,13 @@ Objects with custom topics are subscribed only to the topic as-is.
 <li>
 Prefixes and Postfixes can be set for "standard" topics.
 The defaults conform to the Tasmota structure.
-However, they can be changed if necessary.
+They can be changed if necessary, but
+avoid Prefixes and Postfixes that have digits at the beginning or end.
 <li>
 If desired, enter the "Count" payload text.
 Leave blank if not used.
 <li>
-"MQTT Broker web/IP Address" defaults to "localhost" which should work if your MQTT broker is on the same (Linux) computer as HomeVisionXL.
+"MQTT Broker web/IP Address" defaults to "localhost" which should work if the MQTT broker is on the same (Linux) computer as HomeVisionXL.
 If it doesn't work, or the broker and HomeVisionXL are on different computers,
 change it to the MQTT broker's domain or explicit IP address.
 <li>
@@ -375,21 +414,46 @@ QOS values for Publish and Subscribe messages can be set for brokers that do not
 <li>
 If a username and password is used to log into the broker, check the "Use Username/Password" box and then fill in the username and password.
 <li>
-Select the type of device state response for "stat" MQTT messages.
-Responses can be either the "OFF"/"ON"/"ON {level}" format or strictly "{level}", i.e., 0-100.
-Response type can be set separately for appliance modules and all others (standard X-10, PCS, custom Lights, etc.).
+Select the type(s) of state responses desired.
+<i>Valid only for internal objects!</i>
+<br>
+"Power" enables a standard response like this:
+<pre>
+        Full Topic                     Payload
+    stat/<i>topic</i>/POWER<i>x</i>               OFF/ON/ON <i>level</i>/<i>level</i>
+</pre>
+"RESULT" enables a response like this, if "Dimming" is unchecked:
+<pre>
+        Full Topic                     Payload
+    stat/<i>topic</i>/RESULT          {"POWER<i>x</i>":"OFF/ON/ON <i>level</i>/<i>level</i>"}
+</pre>
+or like this if "Dimming" is checked:
+<pre>
+        Full Topic                     Payload
+    stat/<i>topic</i>/RESULT          {"POWER<i>x</i>":"OFF/ON","Dimmer":<i>level</i>}*
+</pre>
+* Note: If set to "Response uses 0-100" (see next item), the POWER value will still be "OFF" if 0 and "ON" if otherwise.
+<br>
+One or both of "Power" or "RESULT" <i>must</i> be selected.
+If both are <i>unchecked</i>, "Power" will be re-selected automatically.
+"Dimming" has no effect if "Power" only is selected.
+<li>
+Select the format of device state responses for "stat" MQTT messages.
+<i>Valid only for internal objects!</i>
+Responses can be either the "OFF"/"ON"/"ON <i>level</i>" format or strictly "<i>level</i>", i.e., 0-100.
+Response format can be set separately for appliance modules (which normally would be best set to "OFF/ON") and all others (standard X-10, PCS, Custom Lights, etc.).
 <li>
 If logging is desired, check "Create log file".
 Doing so will display an entry box for the folder for the logs.
 Log files will be created in this folder.
-You can enter the folder name directly, or click the "..." button to browse to or create it.
+Enter the folder name directly, or click the "..." button to browse to or create it.
 To keep file sizes to a reasonable length, a new file is created each day there is logging information.
 The file name is "MQTTLogYYMMDD", with an extension determined by "Log File Extension".
 If "Log File Extension" is empty, the file will have a ".txt" extension if HomeVisionXL is running in Windows,
 and no extension if running in Linux.
 <ul>
 <li>
-Only "Publish" messages for devices/objects that have their "Log sent messages" or "Log received messages" options checked are logged.
+Only messages for devices/objects that have their "Log sent messages" or "Log received messages" options checked are logged.
 This includes messages sent via the "right-click" menu, serial or NetIO.
 <li>
 "Subscribe" and "Unsubscribe" messages are not logged.
@@ -408,17 +472,22 @@ Refer to
 for responses to received messages.
 <br>
 <br>
-Note that an assigned Flag or Variable is always updated before the macro is run.
+Note that an assigned Flag or Variable is always updated before the macro is run so the macro can take advantage of the new value.
 <h2>Controlling Devices</h2>
 <h3>Device/Object Display Area</h3>
 Right-clicking on a line in the Device/Object Display Area
-will bring up a menu from which you can select "On", "Off", "Toggle", and "State", with the addition of "Set to" for internal objects.
-One or more of these items may be grayed out if not appropriate for the object type.
+will bring up a menu from which "On", "Off", "Toggle", "State", and "Set to" can be selected.
+For internal objects, one or more of these items may be grayed out if not appropriate for the object type.
+
+For external devices, none are grayed out as there is no knowledge of the capabilities of the device. Some or all of these items may not work based on what the device can do (or not do).
+<br>
+<br>
 When selected, for standard topics, the corresponding <i>command</i> topic is published. (See <b>Standard Command Topics</b> above).
+For other non-standard topics, the right-click items may or may not make sense.
 <br>
 <br>
 For external devices, this typically will make its way through the MQTT broker to the external device which would then act on the command.
-For external device topics that are not standard, or at least missing the leading "&lt;", the topic will be published "as-is", with the appropriate payload.
+For external device topics that are not standard, or at least missing the "&lt;", the topic will be published "as-is", with the appropriate payload.
 Since the plug-in will have subscribed to this topic, the message will be sent right back to the plug-in from the broker.
 <br>
 <br>
@@ -432,21 +501,23 @@ the MQTT broker will send it right back to the plug-in,
 which will then set the object to the requested state.
 If the command topic causes an object state change, the plug-in completes the sequence by publishing a state topic showing the new state.
 Here's a sequence chart example that might make it more clear:
-<pre>    HomeVision              Plug-in                   MQTT Broker
-                       Select X-10 object "Den"
-                        and click "Toggle"                   
-                       cmnd/den/POWER TOGGLE ---&gt;
-                                             &lt;--- cmnd/den/POWER TOGGLE
+<pre>    HomeVision              Plug-in                       MQTT Broker
+
+                     Right-click X-10 object "Den"
+                         and click "Toggle":
+
+                        cmnd/den/POWER TOGGLE     ---&gt;
+                                                  &lt;--- cmnd/den/POWER TOGGLE
                    &lt;--- HV cmd to toggle Den
     sends X-10 cmd
-     to toggle Den    
-                   ---&gt; stat/den/POWER       ---&gt;
+     to toggle Den
+                   ---&gt; stat/den/POWER            ---&gt;
 </pre>
 
 <h3>Serial Control</h3>
 MQTT devices can be controlled within a schedule via serial commands which take the form:
 <pre>
-    mqtt: {device/object name} {command};
+    mqtt: <i>device_name/object_name</i> <i>command</i>;
 </pre>
 For example, to toggle a device <i>named</i> "sonoff1",
 the serial command would be:
@@ -454,9 +525,9 @@ the serial command would be:
     mqtt: sonoff1 toggle;
 </pre>
 "mqtt:" is whatever the "Serial string prefix" is defined as.
-":' is whatever the "Serial string terminator character(s)" is defined as.
+";' is whatever the "Serial string terminator character(s)" is defined as.
 "toggle" or "2", "on" or "1", "off" or "0", and "state" are allowed.
-X-10 and Custom Lights can be set to a level by using "on {level}". E.g.,
+X-10 and Custom Lights can be set to a level by using "on <i>level</i>". E.g.,
 <pre>
     mqtt: den on 50;
 </pre>
@@ -465,7 +536,7 @@ The <i>command</i> portion is converted to lower case before being sent.
 <br>
 <br>
 Note: Device <i>names</i> are limited to alphas, numbers and the underscore.
-<br><br>Note: While serial commands from the schedule work for internal objects as well as external devices, it may make more sense to just set the internal object directly in the schedule.
+<br>Note: While serial commands from the schedule work for internal objects as well as external devices, it may make more sense to just set the internal object directly in the schedule.
 In either case, the plug-in will publish a state change topic if the state actually changed.
 <h3>NetIO</h3>
 MQTT devices can be controlled via NetIO using a "netioaction" command in the NetIO application.
@@ -497,15 +568,15 @@ If the device's state has not yet been reported, the last value of the Flag or V
 <br>
 Also note that this command is essentially the same as the more direct gets:
 <pre>
-    reads:  get var state var#
+    reads:  get var state <i>var#</i>
 </pre>
 or
 <pre>
-    reads:  get flag state flag#
+    reads:  get flag state <i>flag#</i>
 </pre>
 or
 <pre>
-    reads:  get x10 state id#
+    reads:  get x10 state <i>id#</i>
 </pre>
 except that no NetIO Custom Returns processing is done.
 So the direct object gets are probably better to use then the MQTT versions.
@@ -518,23 +589,26 @@ This gives freedom to send anything necessary without tying messages to specific
 Generic messages can be sent by either NetIO or serial commands.
 <br>
 <br>
-Note that this is most useful for publishing topics.
-While subscribing to a topic is possible, at this time, there is no valid function to process any published MQTT message to that topic.
-<br>
-<br>
 Generic MQTT messages can be sent within a schedule via serial commands and take the form:
 <pre>
-    mqtt: pub {topic} {payload};
-    mqtt: sub|unsub {topic};
+    mqtt: pub <i>topic</i> {<i>payload</i>};
+    mqtt: sub|unsub <i>topic</i> {<i>callback</i>};
 </pre>
 For "pub" commands, if the last word in the payload is "retain",
 the command is sent with the MQTT retain flag set.
 <br>
 <br>
+For sub and unsub, if <i>callback</i> is given,
+then a public callback proc must exist somewhere.
+<br>
+<br>
+If <i>callback</i> is not present, then the serial command essentially does nothing.
+<br>
+<br>
 Examples:
 <pre>
-    mqtt: sub tele/somedevice/state;
-    mqtt: unsub tele/somedevice/state;
+    mqtt: sub tele/somedevice/state mycb;
+    mqtt: unsub tele/somedevice/state mycb;
     mqtt: pub "cmnd/living room/POWER" some payload info;
     mqtt: pub "cmnd/living room/POWER" some payload info retain;
 </pre>
@@ -548,101 +622,18 @@ Generic MQTT messages can be sent via NetIO using a "netioaction" command in the
 <br>
 Examples:
 <pre>
-    sends:  netioaction mqtt sub tele/somedevice/state
-    sends:  netioaction mqtt unsub tele/somedevice/state
+    sends:  netioaction mqtt sub tele/somedevice/state mycb
+    sends:  netioaction mqtt unsub tele/somedevice/state mycb
     sends:  netioaction mqtt pub {cmnd/living room/POWER} some payload info
     sends:  netioaction mqtt pub {cmnd/living room/POWER} some payload info retain
 </pre>
 Note: For NetIO, a topic with spaces must be enclosed by braces {}.
 Double-quotes are not allowed due to the way NetIO handles arguments of the netioaction command.
 
-<h3>Sending MQTT Messages from another Plug-in</h3>
-
-Other plug-ins can interface with the MQTT plug-in via the mqttcomm proc.
-The calling plug-in should import the command via:
-<pre>
-    hvImport mqttcomm
-</pre>
-The mqttcomm proc has the following format:
-<pre>
-    mqttcomm {type} stat|cmnd &lt;{topic}&gt;|{topic} {payload}
-    mqttcomm {type} sub|unsub &lt;{topic}&gt;|{topic}
-    mqttcomm {type} pub {topic} {payload}
-    
-</pre>
-"type" is the name of the calling plug-in.</dd>
-<br>
-<br>
-"topic" can either be enclosed in "&lt;&gt;" or not. If enclosed in "&lt;&gt;", MQTT's standard pre- and post-fixes will be added to create a full topic.
-Otherwise, a topic with no enclosing "&lt;&gt;" is used as-is, without adding the standard pre- and post-fixes, essentially creating generic MQTT messages.
-<br>
-<br>
-A "stat" or "cmnd", when used with a topic with no enclosing "&lt;&gt;", ignores the "stat" or "cmnd" and is the same as using "pub".
-<br>
-<br>
-When the &lt;{topic}&gt; form is used with "sub" or "unsub", a "cmnd" pre-fix is assumed.
-To subscribe or unsubscribe to a "stat" type topic, use the topic without the &lt;&gt;.
-<br>
-<br>
-<b>Caution:</b>
-Make sure when subscribing to a topic that the topic is unique to any other in your system, especially <i>Internal Objects</i>.
-Otherwise multiple, possibly conflicting, responses may occur to status requests (via "cmnd/topic/POWER ?" for example).
-<br>
-<br>
-For topics with no enclosing "&lt;&gt;", if the topic contains spaces, the topic should be enclosed in double-quotes.
-<br>
-<br>
-"payload" is the MQTT message payload and is valid only for "cmnd", "stat" and "pub" actions.
-Double-quotes or braces are NOT necessary for any spaces in the payload portion.
-If the last word in the payload is "retain",
-the command is sent with the MQTT retain flag set.
-<br>
-<br>
-The mqttcomm proc returns an empty string if mqtt is not ready.
-This can be used to trigger retries until MQTT is ready.
-<br>
-<br>
-The mqttcomm proc returns 0 if the type, action or topic is missing or NULL,
-or if there is no payload for a cmnd or stat command.
-<br>
-<br>
-The mqttcomm proc returns 1 for a successful operation.
-<br>
-<br>
-Examples:
-<pre>
-    mqttcomm caseta sub &lt;utilityroom&gt;                   subscribes to cmnd/utilityroom/POWER
-    mqttcomm caseta unsub stat/utility/power            unsubscribes to stat/utilityroom/power
-    mqttcomm caseta stat &lt;utilityroom&gt; on               publishes stat/utilityroom/POWER on
-    mqttcomm caseta cmnd &lt;utilityroom&gt; on               publishes cmnd/utilityroom/POWER on
-    mqttcomm caseta stat "cmnd/living room/state" on    publishes cmnd/living room/state on
-    mqttcomm caseta pub "cmnd/living room/state" on     publishes cmnd/living room/state on
-</pre>
-<i>Notes on the "sub" form of mqttcomm</i>
-<br>
-<br>
-When something subscribes to a topic, the assumption is that some action should be taken when a message with that topic arrives.
-So how is that handled when a plug-in uses <i>mqttcomm</i> to subscribe to a topic?
-<br>
-<br>
-If a standard topic is used,
-then a subscription to a "cmnd/topic/POWER" is made.
-When received, this topic means either report back the current device state,
-or change the device state based on the payload.
-That means that when the MQTT plug-in receives the message, it must communicate with the subscribing plug-in to complete the response.
-It does this by using the subscribing plug-in's <i>netio</i> and <i>netioaction</i> procedures.
-<br>
-<br>
-If the message is "cmnd/topic/POWER" with an empty (or "?") payload,
-the subscribing plug-in's <i>netio</i> is called requesting "status".
-The results are published as a state message. in the case of the first example above, the message would be:
-<pre>
-    stat/topic/POWER ON 100
-</pre>
-If the message contains a payload, some action is needed,
-so the payload is sent to the subscribing plug-in using it's <i>netioaction</i> procedure.
 <h3>Custom Processing of Received Messages</h3>
-
+<b>Note: This section applies to external devices only.</b>
+<br>
+<br>
 Sometimes a topic may not fit the standard forms supported by the plug-in, or the actions taken (setting flags, variables and running macros)
 may not be powerful enough.
 There are two methods that provide more advanced processing:
@@ -653,14 +644,14 @@ Custom commands - Create a plug-in and define a command to run when a topic is r
 Triggers - Send trigger strings to HomeVisionXL or plug-ins.
 </ul>
 <h4>Custom Commands</h4>
-If you wish to have custom processing of received messages for a topic,
+To have custom processing of received messages for a topic,
 click "Command" and enter a procedure name in the "Command" field.
+The procedure becomes the callback proc for this topic.
 <br>
 <br>
 Note: If "Command" is selected,
 the "Flag/Var", "On Macro" and "Off Macro" fields are ignored.
-However, you can instead use the action command in your procedure
-to do what you want with flags, vars, macros, etc..
+However, the action command can be used in the procedure to manipulate flags, vars, macros, etc..
 <br>
 <br>
 <b>CAUTION:
@@ -677,7 +668,7 @@ A plug-in can contain several different procedures that are called by different 
 <br>
 The procedure will be called like this:
 <pre>
-    procedure_name topic payload
+    procedure_name <i>topic</i> <i>payload</i> <i>retain</i>
 </pre>
 Example:
 <br>
@@ -722,7 +713,7 @@ Click "Command" and set the <i>Command</i> entry field to "bathfan".
 Click "OK" to save this entry.
 <br>
 <br>
-Don't forget that you must Click "Done" for your changes to be effective!
+Click "Done" for changes to be effective!
 <br>
 <br>
 Create a plug-in containing the following:
@@ -730,7 +721,7 @@ Create a plug-in containing the following:
     tcl::tm::path add [file dirname [info script]]
     package require json 1.0
 
-    hvImport mqttcomm
+    hvImport mqttComm
     
     hvPublic humid
     proc humid {topic payload} {
@@ -740,10 +731,10 @@ Create a plug-in containing the following:
 
         set humidity [dict get $status AM2301 Humidity]
         if {$humidity &gt; 70 && !$fanStatus} {
-            mqttcomm humid pub "cmnd/BathFan/POWER" on
+            mqttComm pub "cmnd/BathFan/POWER" on
         }
         if {$humidity &lt; 55 && $fanStatus} {
-            mqttcomm humid pub "cmnd/BathFan/POWER" off
+            mqttComm pub "cmnd/BathFan/POWER" off
         }
     }
     
@@ -759,6 +750,9 @@ Create a plug-in containing the following:
         }
     }
 </pre>
+(See next Section for a description of "mqttComm".)
+<br>
+<br>
 Procedure <i>humid</i> is called whenever a humidity status message is received. It processes the JSON status message to get the humidity and turns the fan on or off depending on the humidity level.
 <br>
 <br>
@@ -769,13 +763,13 @@ For those not comfortable with creating custom procedures, Triggers are a way to
 Works well for sequential actions that don't require decision making.
 <br>
 <br>
-Instead of a command procedure, you enter serial trigger strings to do what you want. A serial trigger string can be one or more "built-in" HomeVisionXL strings and/or serial strings supported by existing plug-ins.
+Instead of a command procedure, enter serial trigger strings to perform actions. A serial trigger string can be one or more "built-in" HomeVisionXL strings and/or serial strings supported by existing plug-ins.
 <br>
 <br>
 Note: Like "Command",
 the "Flag/Var", "On Macro" and "Off Macro" fields are ignored.
-However, you can instead use the action command in your trigger(s)
-to do what you want with flags, vars, macros, etc..
+However, use the action command in trigger(s)
+to manipulate flags, vars, macros, etc..
 <br>
 <br>
 To use Triggers, select "Trigger". 
@@ -815,13 +809,12 @@ The following special character strings will cause substitutions for every occur
 <dd>Substitute the current <b>T</b>ime in the form HH:MM:SS.</dd>
 </dl>
 <br>
-<br>
 Examples:
 <br>
 <br>
 Play a sound file and run a program when the topic is received.
 This example shows how two separate "built-in" triggers can work together in one trigger string. 
-(Assumes that the sound and program functions are working on your system.)
+(Assumes that the sound and program functions are working.)
 <br>
 <pre>
 Options: Custom. 
@@ -878,6 +871,285 @@ On Trigger:
 
 Off Trigger:
     {empty}
+</pre>
+Note: <i>roku</i> is a custom plug-in not generally available.
+
+<h3>Sending/Receiving MQTT Messages from/to Another Plug-in</h3>
+When total control for MQTT message processing is needed,
+this method takes "Custom Commands" a step farther.
+A plug-in can be essentially independent of processing that is done in the MQTT plug-in, except for using it as a MQTT transport mechanism.
+<br>
+<br>
+Other plug-ins can interface with the MQTT plug-in via the <i>mqttComm</i> command.
+The calling plug-in should import the command via:
+<pre>
+    hvImport mqttComm
+</pre>
+The <i>mqttComm</i> command has the following formats:
+<pre>
+    mqttComm {-log} sub|unsub &lt;<i>topic</i>&gt;|<i>topic</i> <i>callback</i> 
+    mqttComm {-log -retain} stat|cmnd &lt;<i>topic</i>&gt;|<i>topic</i> {<i>payload</i>}
+    mqttComm {-log -retain} pub <i>topic</i> {<i>payload</i>}
+</pre>
+<ul>
+<li>Note: In previous versions (&lt; 1.76), "type", the name of the calling plug-in, was the first argument.
+This has been deprecated.
+However, for backward compatibility,
+new versions of the command will allow (and ignore) a "type" argument.
+<li>-log: Log the command.
+This argument is optional.
+<li>-retain: The sent message is retained by the broker.
+This argument is optional.
+<li><i>topic</i>: Can either be enclosed in "&lt;&gt;" (or any of the other standard forms) or not. If a standard form is used, MQTT's standard prefixes and the Power post-fix will be added to create a full topic.
+Otherwise, a topic with neither "&lt;" nor "&gt;" is used as-is, without adding the standard pre- and post-fixes, essentially creating generic MQTT messages.
+If the topic contains spaces, the topic along with any "&lt;" or "&gt;",
+should be enclosed in double-quotes.
+<li><i>payload</i>: The MQTT message payload to send and is valid only for "cmnd", "stat" and "pub" actions.
+Double-quotes or braces are NOT necessary for any spaces in the payload portion.
+<li><i>callback</i>: The name of a proc in the calling plug-in that will process the subscribed-to incoming message and is valid only for "sub" and "unsub". It will be called like this:
+<pre>
+    <i>callback fulltopic payload retain</i>
+</pre>
+<ul>
+<li><i>fulltopic</i>: the complete topic, including any prefix or postfix.
+<li><i>payload</i>: the message payload.
+<li>When a new subscription is made by a client, all retained messages that match the full topic are reported with <i>retain</i> set to 1. Any messages matching the full topic that are subsequently received by the broker are reported with a value of 0.
+
+</ul>
+</ul>
+See below for further details on the use of callbacks!
+<br>
+<br>
+A "stat" or "cmnd", when used with a topic with neither "&lt;" nor "&gt;", ignores the "stat" or "cmnd" and is the same as using "pub".
+<br>
+<br>
+A "pub" or "cmnd", when used with a standard topic, is the same as using "cmnd".
+<br>
+<br>
+When the standard form is used with "sub" or "unsub", a "cmnd" pre-fix is assumed.
+To subscribe or unsubscribe to a "stat" type topic, use the topic without the &lt;.
+Example: To subscribe to a stat message:
+<pre>
+    mqttComm sub stat/utilityroom> cascallback
+</pre>
+which will subscribe to
+<pre>
+    stat/utilityroom/POWER
+</pre>
+with "cascallback" as the callback proc.
+<br>
+<br><b>Caution:</b>
+Make sure when subscribing to a topic that the topic is unique, especially compared to <i>external devices</i> and <i>internal objects</i>.
+The MQTT client allows multiple, different callback procs to be assigned to the same topic (via different subscriptions) resulting in all of the procs being called when the common topic arrives.
+This could be useful, but normally it will cause unexpected behavior.
+<br>
+<br>
+The mqttComm proc returns an empty string if mqtt is not ready.
+This can be used to trigger retries until MQTT is ready.
+<br>
+<br>
+The mqttComm proc returns 0 if the type, action or topic is missing or NULL,
+or if there is no payload for a cmnd or stat command.
+<br>
+<br>
+The mqttComm proc returns 1 for a successful operation.
+<br>
+<br>
+Examples:
+<pre>
+    mqttComm sub &lt;utilityroom&gt; cascallback       subscribes to cmnd/utilityroom/POWER with callback cascallback
+    mqttComm cmnd &lt;utilityroom&gt; on               publishes cmnd/utilityroom/POWER on
+    mqttComm stat &lt;utilityroom&gt; on               publishes stat/utilityroom/POWER on
+    mqttComm unsub stat/utilityroom/power        unsubscribes to stat/utilityroom/power
+    mqttComm stat "cmnd/living room/state" on    publishes cmnd/living room/state on
+    mqttComm pub "cmnd/living room/state" on     publishes cmnd/living room/state on
+</pre>
+<br>
+<br>
+<i>Callbacks with the "sub" form of mqttComm</i>
+<br>
+<br>
+When something subscribes to a topic, the assumption is that some action should be taken when a message with that topic arrives.
+So how is that handled when a plug-in uses <i>mqttComm</i> to subscribe to a topic?
+<br>
+<br>
+This is best explained by example.
+Let's assume a plug-in wants to subscribe to a topic:
+<pre>
+    mqttComm sub &lt;utilityroom&gt; cascb     
+</pre>
+This results in a subscription to
+<pre>
+    cmnd/utilityroom/POWER
+</pre>
+When received, this topic means either report back the current device state (with an empty or "?" payload),
+or change the device state based on the payload.
+That means that when the MQTT plug-in receives the message, it must communicate with the subscribing plug-in to complete the response.
+It does this by calling the callback proc. Let's say some external entity wants to know the state of utilityroom.
+When the mqtt plug-in received the appropriate message, it calls the callback proc like this:
+<pre>
+    cascb cmnd/utilityroom/POWER "?" 0
+</pre>
+A proc "cascb" must be defined in the calling plug-in to handle the message.
+In this case, it should eventually use another mqttComm command to send back status, maybe like this:
+
+<pre>
+    mqttComm stat &lt;utilityroom&gt; On 50   ---&gt;   stat/utilityroom/POWER ON 50
+</pre>
+There are a couple of different approaches to handling subscribed topics. Which is better depends on the goals of the plug-in.
+<br>
+<br>
+If the plug-in is going to handle a few very specific fulltopics,
+a separate callback for each might be the best way to handle them.
+<br>
+<br>
+If it needs to handle a number of very similar fulltopics, one callback that parses the fulltopic might be best.
+<br>
+<br>
+Either approach will work.
+<h3>Other Public Procedures Supplied/Called by the MQTT Plug-in</h3>
+<br>
+<br>
+<b>topicTemplate</b>
+<br>
+<br>
+To help with parsing full topics,
+the mqtt plug-in makes public a helper proc that will split a full topic (the topic returned to the callback) into its parts and provide other info about the full topic.
+<br>
+<br>
+The calling plug-in should import the command via:
+<pre>
+    hvImport topicTemplate
+</pre>
+The <i>topicTemplate</i> command has the following format:
+<pre>
+    topicTemplate <i>topic</i>
+</pre>
+<ul>
+<li><i>topic</i>: fulltopic received by the callback.
+</ul>
+topicTemplate returns a list containing a dict with the following key/values:
+<br>
+<br>
+<table border="0" cellspacing="10">
+ <tr>
+  <th>Key</th>
+  <th>Value</th>
+ </tr>
+ <tr>
+  <td align="center">template</td>
+  <td>One of &lt;T&gt;, &gt;T&lt;, &lt;&gt;T, T&lt;&gt;, &gt;&lt;T, T&gt;&lt;, &lt;T, &gt;T, T&gt;, T&lt;, T.</td>
+ </tr>
+ <tr>
+  <td align="center">pre pos</td>
+  <td>Prefix position 1-3, 0 if no prefix.</td>
+ </tr>
+ <tr>
+  <td align="center">pre type</td>
+  <td>Prefix string, "" if no prefix.</td>
+ </tr>
+ <tr>
+  <td align="center">topic pos</td>
+  <td>Sub-topic position 1-3</td>
+ </tr>
+ <tr>
+  <td align="center">topic name</td>
+  <td>Sub-topic string</td>
+ </tr>
+ <tr>
+  <td align="center">topic type</td>
+  <td>"s" (standard-contains both &lt; and &gt;), "ns" (non-standard) otherwise.</td>
+ </tr>
+ <tr>
+  <td align="center">post pos</td>
+  <td>Postfix position 1-3, 0 if no postfix.</td>
+ </tr>
+ <tr>
+  <td align="center">post type</td>
+  <td>Postfix string, "" if no prefix.</td>
+ </tr>
+ <tr>
+  <td align="center">post ntype</td>
+  <td>Post type with "Relay" number striped off.</td>
+ </tr>
+ <tr>
+  <td align="center">post index</td>
+  <td>"Relay" number or "[0-9]*" if none, or "" if no postfix.</td>
+ </tr>
+ <tr>
+  <td align="center">match</td>
+  <td>Regexp expression to match the full topic.</td>
+ </tr>
+</table>
+<br>
+<br>
+There are some details and cautions concerning the use of this helper proc.
+Contact the author for further support.
+<br>
+<br>
+<b>mqttLog</b>
+<br>
+<br>
+Puts an entry into the current MQTT log file.
+<br>
+<br>
+The calling plug-in should import the command via:
+<pre>
+    hvImport mqttLog
+</pre>
+The <i>mqttlog</i> command has the following format:
+<pre>
+    mqttLog <i>string</i> {<i>color</i>}
+</pre>
+<ul>
+<li>
+<i>string</i>: String to log.
+<li><i>color</i>: If "debug" is imported into the calling proc,
+will send string to the debug plug-in in <i>color</i>, Default: red.
+</ul>
+<br>
+<b>mqttReady</b>
+<br>
+<br>
+This proc is <i>called</i> by the MQTT plug-in to indicate whether it is connected or disconnected to the MQTT broker (and hence ready to take mqttComm calls).
+The using plug-in should make the command public via:
+<pre>
+    hvPublic mqttReady
+</pre>
+When the MQTT connection changes, the MQTT plug-in calls <i>mqttReady</i> like this:
+<pre>
+    mqttReady <i>status</i>
+</pre>
+<ul>
+<li>
+<i>status</i> is a list of either {connected} or {disconnected <i>reason</i>}.
+Possible values for reason are:
+<pre>
+    0 Normal disconnect
+    1 Unacceptable protocol version
+    2 Identifier rejected
+    3 Server unavailable
+    4 Bad user name or password
+</pre>
+</ul>
+Using this proc is only necessary to make sure the plug-in's subscriptions are re-done automatically in the case the connection to the broker going down (likely reason "3") and then recovers.
+<br>
+<br>
+Reasons "1", "2", and "4" are fatal and need to be corrected before a connection can be made.
+<br>
+<br>
+To use, define an mqttReady proc to respond to the connected and/or disconnected states.
+Typical use:
+<pre>
+    hvPublic mqttReady
+    proc mqttReady {status} {
+    
+        if {[lindex $status 0] eq "connected"} {
+            #code to run when MQTT is ready.
+        } else {
+            #code to run when MQTT is not ready.
+        }
+    }
 </pre>
 </body>
 </html>
