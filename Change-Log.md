@@ -38,7 +38,8 @@ Miscellaneous Changes:
 - Update to version 2.0 of MQTT client: mqtt-2.0.tm. BREAKING change for plug-ins using callbacks.
   Current users MUST download mqtt-2.0.tm. Original mqtt-1.0.tm file is deprecated and can be deleted.
 
-All other changes default to original behavior, so no action is necessary unless you want to take advantage of the new features.
+All other changes default to original behavior, so no action is necessary unless you want
+to take advantage of the new features.
 
 Significant updates have been made to the Help pages, so please review for more details on the above changes/additions.
 (Either in plug-in help or the Github Wiki.)
