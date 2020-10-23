@@ -1,5 +1,5 @@
-<!-- $Revision: 1.6 $ -->
-<!-- $Date: 2020/10/08 00:49:30 $ -->
+<!-- $Revision: 1.7 $ -->
+<!-- $Date: 2020/10/23 19:54:39 $ -->
 <html>
 
 <body>
@@ -307,7 +307,7 @@ The following Tables describe the Action and MQTT response for Objects when they
  </tr>
  <tr>
   <td align="center">Analog</td>
-  <td align="center">on </td>
+  <td align="center">on</td>
   <td>Not Supported</td>
   <td>-</td>
  </tr>
@@ -334,6 +334,42 @@ The following Tables describe the Action and MQTT response for Objects when they
   <td align="center">value</td>
   <td>Not Supported</td>
   <td>-</td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">none or &quot;?&quot;</td>
+  <td>None</td>
+  <td>stat/topic/POWER UNKNOWN<sup>4</sup></td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">on </td>
+  <td>Send IR command 1 time</td>
+  <td>stat/topic/POWER On 1</td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">off</td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">toggle</td>
+  <td>Not Supported</td>
+  <td>-</td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">on value</td>
+  <td>Send IR command value times<sup>5</sup></td>
+  <td>stat/topic/POWER On {value}</td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">value</td>
+  <td>Send IR command value times<sup>5</sup></td>
+  <td>stat/topic/POWER On {value}</td>
  </tr>
  </table>
  <br>
@@ -460,12 +496,16 @@ The following Tables describe the Action and MQTT response for Objects when they
 <br>
 <sup>1</sup> Order of "cmnd", "stat", "topic", "POWER" depend on topic settings. Prefix and Postfix are defaults.
 <br> 
-<sup>2</sup> Stat responses for X10 and Custom Lights will respond with OFF/ON/ON {level} or 0-100, depending on the setting of the Response Option Settings.
+<sup>2</sup> Stat responses for X10,Custom Lights and IR  will respond with an OFF/ON/ON {level} or 0-100 format, depending on the setting of the Response Option Settings.
 Stat RESULT response may be in addition to or replace POWER response depending on State Response settings.
 <br> 
 <sup>3</sup> One or more of these items can be included in the same payload.
 If conflicting items for the same mode are present, the last one takes effect.
 Items are case insensitive.
+<br> 
+<sup>4</sup> "Unknown" is sent in response to a state query since IR objects have no state.
+<br> 
+<sup>5</sup> If value is outside the range of 1-9, it is set to the the closest allowed value (e.g., 0=&gt;1, 20=&gt;9). 
 <br><br>
 Payload Notes:
 <ul>
