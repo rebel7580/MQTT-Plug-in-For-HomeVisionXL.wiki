@@ -1,5 +1,5 @@
-<!-- $Revision: 1.24 $ -->
-<!-- $Date: 2020/10/17 22:00:28 $ -->
+<!-- $Revision: 1.25 $ -->
+<!-- $Date: 2020/10/23 19:54:39 $ -->
 <html>
 <h1>MQTT Client Plug-in</h1>
 <body>
@@ -313,7 +313,7 @@ Devices with custom topics are subscribed only to the topic as-is.
 
 <h3>Int Objects Tab</h3>
 This tab contains a list of supported internal objects.
-These can be any of: X-10, Custom Lights, Flags, Variables, Inputs, Outputs, Digital Temperature Sensors, Analog Inputs, or HVAC.
+These can be any of: X-10, Custom Lights, Flags, Variables, Inputs, Outputs, IR, Digital Temperature Sensors, Analog Inputs, or HVAC.
 Add only those objects that need to be visible to or acted on by the MQTT network.
 <ul>
 <li>
