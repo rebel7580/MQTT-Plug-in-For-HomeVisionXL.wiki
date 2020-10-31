@@ -42,11 +42,12 @@ Helper Procedure Adds and Changes:
 Miscellaneous Changes:
 - HVAC: Added other controls besides setpoint (Run/Hold, Off/Cool/Heat/Auto, FanAuto/FanOn).
 - Fix up issues with objects sometimes reporting null levels.
-- Update to version 2.0 of MQTT client: mqtt-2.0.tm. BREAKING change for plug-ins using callbacks.
+- Update to version 2.0 of MQTT client: mqtt-2.0.tm.
+  This is a BREAKING change for plug-ins using callbacks: a "retain" argument is added, e.g.:
+      proc xyz {topic msg retain}  { ... }`
   Current users MUST download mqtt-2.0.tm. Original mqtt-1.0.tm file is deprecated and can be deleted.
 
-All other changes default to original behavior, so no action is necessary unless you want
-to take advantage of the new features.
+All other changes default to original behavior.
 
 Significant updates have been made to the Help pages, so please review for more details on the above changes/additions.
 (Either in plug-in help or the Github Wiki.)
