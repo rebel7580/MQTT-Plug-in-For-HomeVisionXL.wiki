@@ -1042,7 +1042,7 @@ topicTemplate returns a list containing a dict with the following key/values:
  </tr>
  <tr>
   <td align="center">pre pos</td>
-  <td>Prefix position 1-3, 0 if no prefix.</td>
+  <td>Prefix position 1-3, -1 if no prefix.</td>
  </tr>
  <tr>
   <td align="center">pre type</td>
@@ -1062,7 +1062,7 @@ topicTemplate returns a list containing a dict with the following key/values:
  </tr>
  <tr>
   <td align="center">post pos</td>
-  <td>Postfix position 1-3, 0 if no postfix.</td>
+  <td>Postfix position 1-3, -1 if no postfix.</td>
  </tr>
  <tr>
   <td align="center">post type</td>
