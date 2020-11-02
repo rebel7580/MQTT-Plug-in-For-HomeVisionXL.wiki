@@ -1,5 +1,13 @@
 <pre>
 ----------------------------
+Revision : 1.88
+Date : 2020/11/2 18:47:22
+
+Description :
+- Fix incorrect object field when editing IR config
+- Remove retain option from IR objects
+
+----------------------------
 Revision : 1.87
 Date : 2020/10/23 19:35:51
 
