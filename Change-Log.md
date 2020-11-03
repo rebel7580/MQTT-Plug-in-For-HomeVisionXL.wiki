@@ -43,7 +43,7 @@ Date : 2020/10/17 21:33:56
 ### Miscellaneous Changes:
 - HVAC: Added other controls besides setpoint (Run/Hold, Off/Cool/Heat/Auto, FanAuto/FanOn).
 - Fix up issues with objects sometimes reporting null levels.
-- Update to version 2.0 of MQTT client: mqtt-2.0.tm. Current users MUST download mqtt-2.0.tm. Original mqtt-1.0.tm file is deprecated and can be deleted.
+- Update to version 2.0 of MQTT client:`` mqtt-2.0.tm``. Current users MUST download ``mqtt-2.0.tm``. Original ``mqtt-1.0.tm`` file is deprecated and can be deleted.
   
   This is a **BREAKING** change for plug-ins using callbacks: a ``retain`` argument is added, e.g.:
   
