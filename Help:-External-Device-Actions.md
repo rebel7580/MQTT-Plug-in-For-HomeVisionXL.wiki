@@ -9,7 +9,7 @@ The following Table describes the Action when External Devices send the followin
 </pre>
 <div align=center>
 <table border="1" cellspacing="0">
-<th colspan="6">Cmd/Trig = None</th>
+
  <tr>
   <th>Flag/Var</th>
   <th>Var as Flag</th>
@@ -17,7 +17,7 @@ The following Table describes the Action when External Devices send the followin
   <th>Macro</th>
   <th>Payload</th>
   <th>Action</th>
- </tr>
+ </tr><th colspan="6">Cmd/Trig = None</th>
  <tr>
   <td align="center">x</td>
   <td align="center">x</td>
