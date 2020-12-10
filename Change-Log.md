@@ -1,3 +1,9 @@
+## Revision : 1.90
+Date : 2020/12/10 16:10:32
+
+- Fix Error caused by typo when adding new Output item (bug introduced in 1.82).
+- Turn Result Dimming checkbox to off if Result is unselected.
+
 ## Revision : 1.88
 Date : 2020/11/2 18:47:22
 
