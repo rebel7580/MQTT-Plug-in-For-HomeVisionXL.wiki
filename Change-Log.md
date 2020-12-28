@@ -1,7 +1,7 @@
 ## Revision : 1.91
 Date : 2020/12/28 17:44:25
 
-- Fix Flag and Output objects cause error when receiving a cmnd message.
+- Fix Flag and Output objects causing error when receiving a cmnd message.
 
 ## Revision : 1.90
 Date : 2020/12/10 16:10:32
