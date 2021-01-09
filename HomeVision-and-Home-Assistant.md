@@ -38,15 +38,40 @@ An external device can be controlled by sending an MQTT message like this:
 
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For HA, this means that **virtual** external devices can be created and used to cause actions in HV.
 ## MQTT Auto Discovery
-The MQTT plug-in provide an Auto Discovery feature that pushes discovery messages to HA for internal objects. INternal Objects are classified in the following ways:
+The MQTT plug-in provide an Auto Discovery feature that pushes discovery messages to HA for internal objects.
+Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
+Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See **Variables** in the **Other Tips** section of an example.
 
+Internal Objects are classified in the following ways.
+Notes for common elements:
+An MQTT message is sent in the form:
+<pre>
+homeassistant/{entity type}/{id}/config {payload}
+</pre>
+{entity type} is a HA defined entity.
+<br>
+{id} is a unique id constructed from the MQTT plug-in's client ID and the objects's ID.
+<br>
+{payload} is the required HA definition of elements for the entity.
+
+In these examples, it is assumed that the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
 ### X-10, Light Objects
-Defined as light entities.
-`
+Defined as "light" entities. 
+<pre>
 homeassistant/light/HVXLb1d0d912ed315aad_C_9/config
 {
         "unique_id": "HVXLb1d0d912ed315aad_C_9",
         "name": "C_9 Kitchen_Sink",
+        "state_topic": "stat/KitchenSink/RESULT",
+        "command_topic": "cmnd/KitchenSink/POWER",
+        "payload_on": "ON",
+        "payload_off": "OFF",
+        "state_value_template": "{{ value_json.POWER }}",
+        "brightness_command_topic": "cmnd/KitchenSink/POWER",
+        "brightness_state_topic": "stat/KitchenSink/RESULT",
+        "brightness_scale": 100,
+        "brightness_value_template": "{{ value_json.Dimmer }}",
+        "on_command_type": "brightness",
         "qos": 1,
         "retain": true,
         "device": {
@@ -57,19 +82,267 @@ homeassistant/light/HVXLb1d0d912ed315aad_C_9/config
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
-        },
-        "state_topic": "stat/KitchenSink/RESULT",
-        "command_topic": "cmnd/KitchenSink/POWER",
-        "payload_on": "ON",
-        "payload_off": "OFF",
-        "state_value_template": "{{ value_json.POWER }}",
-        "brightness_command_topic": "cmnd/KitchenSink/POWER",
-        "brightness_state_topic": "stat/KitchenSink/RESULT",
-        "brightness_scale": 100,
-        "brightness_value_template": "{{ value_json.Dimmer }}",
-        "on_command_type": "brightness"
+        }
 }
-`
+</pre>
 
+### Flags
+Defined as "switch" entity. In this case, the STATE RESULT payload uses "STATE" instead if "POWER" 
+<pre>
+homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_FL_18",
+        "name": "FL_18 Trace_1",
+        "state_topic": "stat/Trace1/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "command_topic": "cmnd/Trace1/POWER",
+        "payload_on": "Set",
+        "payload_off": "Clear",
+        "state_on": "Set",
+        "state_off": "Clear",
+        "qos": 1,
+        "retain": true,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_FL_18"
+                ],
+                "name": "FL_18",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
+### Inputs
+Defined as "binary Sensor" entity. "payload_on" and "payload_off" are defined as the text in HVXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
+Note: binary sensors do not have "retain" set.
+<pre>
+homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_IB-5",
+        "name": "IB-5 Door1",
+        "state_topic": "stat/Door1/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "payload_on": "Open",
+        "payload_off": "Closed",
+        "device_class": "garage_door",
+        "qos": 1,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_IB-5"
+                ],
+                "name": "IB-5",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
+### Outputs
+Defined as "switch" entity. "state_on" and "state_off" are defined as the text in HVXL's _Output Port Summary's_ "High State Label" and "Low State Label", respectively. Note: this is opposite of inputs!
+<pre>
+homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_OA-3",
+        "name": "OA-3 Sprinkler_Enable",
 
+        "state_topic": "stat/SprinklerEnable/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "command_topic": "cmnd/SprinklerEnable/POWER",
+        "payload_on": "high",
+        "payload_off": "low",
+        "state_on": "Enabled",
+        "state_off": "Disabled",
+        "qos": 1,
+        "retain": true,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_OA-3"
+                ],
+                "name": "OA-3",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
+### IR
+Defined as "switch" entity. Number of repeats is set to 1. 
+Because IR objects have no real "on/off" state, IR switches will show as off, and when clicked to On, will shortly return back to the Off position, since the state message payload will not match.
+<pre>
+homeassistant/switch/HVXLb1d0d912ed315aad_IR_152/config
+14:52:32.273 mqttx: {
+        "unique_id": "HVXLb1d0d912ed315aad_IR_152",
+        "name": "IR_152 Candles_on",
+        "state_topic": "stat/Candleson/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "command_topic": "cmnd/Candleson/POWER",
+        "payload_on": "ON 1",
+        "payload_off": "Off 1",
+        "state_on": "ON",
+        "state_off": "Unknown",
+        "qos": 1,
+        "retain": true,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_IR_152"
+                ],
+                "name": "IR_152",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
+These IR entities can also be used in Buttons, which makes a little more sense UI-wise. This can be added in the UI, which will create a button object like this:
+<pre>
+      - type: button
+        tap_action:
+          action: toggle
+        entity: switch.ir_119_comcast_nav_up
+        show_name: false
+        name: UP
+        show_icon: true
+        icon: 'mdi:arrow-up-box'
+        icon_height: 50px
+        hold_action:
+          action: none
+</pre>
+### Digital Temperature Sensors
+Defined as a "sensor" entity. Device_class is "temperature". Assumes F.
+<pre>
+homeassistant/sensor/HVXLb1d0d912ed315aad_TE_0/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_TE_0",
+        "name": "TE_0 Digital_temp_sensor_0",
+        "state_topic": "stat/Digitaltempsensor0/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "unit_of_measurement": "F",
+        "device_class": "temperature",
+        "qos": 1,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_TE_0"
+                ],
+                "name": "TE_0",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
+### Analog Inputs
+Defined as a "sensor" entity. 
+<pre>
+homeassistant/sensor/HVXLb1d0d912ed315aad_AN_0/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_AN_0",
+        "name": "AN_0 Analog_Input_0",
+        "state_topic": "stat/AnalogInput0/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "qos": 1,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_AN_0"
+                ],
+                "name": "AN_0",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+ }
+</pre>
+### HVAC
+Defined as a "climate" entity. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
+<pre>
+homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_HV_1",
+        "name": "HV_1 Zone1",
+        "qos": 1,
+        "retain": true,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_HV_1"
+                ],
+                "name": "HV_1",
+                "model": "TX-15",
+                "manufacturer": "RCS",
+                "via_device": "HomeVisionXL"
+        },
+        "modes": [
+                "Off",
+                "Cool",
+                "Heat",
+                "Auto"
+        ],
+        "fan_modes": [
+                "Auto",
+                "On"
+        ],
+        "hold_modes": [
+                "Run",
+                "Hold"
+        ],
+        "mode_command_topic": "cmnd/Zone1/POWER",
+        "hold_command_topic": "cmnd/Zone1/POWER",
+        "temperature_command_topic": "cmnd/Zone1/POWER",
+        "fan_mode_command_topic": "cmnd/Zone1/POWER",
+        "current_temperature_topic": "stat/Zone1/RESULT",
+        "current_temperature_template": "{{ value_json.Temperature }}",
+        "mode_state_topic": "stat/Zone1/RESULT",
+        "mode_state_template": "{{ value_json.HVAC }}",
+        "hold_state_topic": "stat/Zone1/RESULT",
+        "hold_state_template": "{{ value_json.Control }}",
+        "temperature_state_topic": "stat/Zone1/RESULT",
+        "temperature_state_template": "{{ value_json.Setpoint }}",
+        "fan_mode_state_topic": "stat/Zone1/RESULT",
+        "fan_mode_state_template": "{{ value_json.Fan }}",
+        "temperature_unit": "F",
+        "precision": 1.0,
+        "max_temp": 99,
+        "min_temp": 55
+}
+</pre>
+## Other Tips
+### Variables
+A way to handle variables is to creat a slider that takes its value from a State message from HVXL and trasmitss back a new value if the slider is manually changed.
+This can be done by creating an "input number" object (to creat the slider) along with two automations. You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
+<pre>
+# Example configuration.yaml entry using 'input_number' in an action in an automation
+input_number:
+  var_145:
+    name: Var 145 Slider
+    min: 1
+    max: 255
+    step: 1
+    unit_of_measurement: step
+</pre>    
+The automations should be in _automation.yaml_ or after the `automation: !include automations.yaml` line in _configuration.yaml_.
+<pre>
+# This automation script runs when a value is received via MQTT on retained topic
+# It sets the value slider on the GUI.
+automation myvars:
+  - alias: Set var 145
+    trigger:
+      platform: mqtt
+      topic: 'stat/Var145/RESULT'
+    action:
+      service: input_number.set_value
+      data:
+        entity_id: input_number.var_145
+        value: "{{ trigger.payload_json.STATE }}"
 
+# This second automation script runs when the slider is moved.
+# It publishes its value to the same MQTT topic it is also subscribed to.
+  - alias: slider moved
+    trigger:
+      platform: state
+      entity_id: input_number.var_145
+    action:
+      service: mqtt.publish
+      data:
+        topic: 'cmnd/Var145/POWER'
+        retain: true
+        payload: "{{ states('input_number.var_145') | int }}"
+</pre>
