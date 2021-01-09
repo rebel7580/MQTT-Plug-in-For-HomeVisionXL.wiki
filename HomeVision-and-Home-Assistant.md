@@ -1,4 +1,4 @@
-# **This is a draft work-in-progress and may have significant errors!**
+# **This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**
 
 # Tips for Interfacing HomeVision with Home Assistant
 This help discussing ways to connect Home Assistant to your HomeVision controller running HomeVisionXL.
