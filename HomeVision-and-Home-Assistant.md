@@ -1,9 +1,11 @@
+# **This is a draft work-in-progress and may have significant errors!**
+
 # Tips for Interfacing HomeVision with Home Assistant
 This help discussing ways to connect Home Assistant to your HomeVision controller running HomeVisionXL.
 Emphasis is primarily on using MQTT as the connecting method and assumes you have an MQTT broker running in your system.
 ## Basics of the HomeVisionXL MQTT plug-in
 The MQTT plug-in provides support for monitoring and controlling of both HomeVision ("internal") objects via MQTT, and "External" devices such as ESP8266 based products running Tasmota [link here!] software.
-This Help doesn't go into all the details of the MQTT plug-in. See the [[MQTT Help|Help]] for that.
+This Help doesn't go into all the details of the MQTT plug-in. See [[MQTT Help|Help]] for that.
 ### How the MQTT plug-in handles internal objects
 The MQTT plug-in exposes internal objects to the MQTT system by _publishing _ STATE topics to report an object's state and by _subscribing_ to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
 
@@ -346,3 +348,28 @@ automation myvars:
         retain: true
         payload: "{{ states('input_number.var_145') | int }}"
 </pre>
+### Running Macros, Setting Flags and Variables and Executing Other Actions.
+The handling of external devices has significant capabilites for executing actions within HVXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
+We can use these capabilites to enable HA to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically. Instead we will program HA to be that "device".
+
+Example to run differnt macros when "on' and when "off". Useful for a HA UI switch.
+
+First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and OFf macro fields.
+
+Next set up a switch in HA's _configuration.yaml_:
+<pre>
+- switch:
+  - platform: mqtt
+    unique_id: "HA_Outside_Deco"
+    name: "HA_Outside_Deco"
+    state_topic: "stat/HA_Outside_Deco/POWER"
+    command_topic: "stat/HA_Outside_Deco/POWER"
+    payload_on: "ON 1"
+    payload_off: "OFF"
+    state_on: "ON 1"
+    state_off: "OFF"
+    device: {"identifiers":["HA_Outside_Deco"],"name":"HA_Outside_Deco","model":"HomeVision","manufacturer":"CustomSolutions","via_device":"HomeVisionXL"}
+    qos: 1
+</pre>
+Note that _command_topic_ and the _state_topic_ are the same. Since HVXL responds to state messages to execute actions, HA must send a "stat" message to the MQTT plug-in. HA also will listen to the state_topic, so will hear its own message an assure that the switch is in the correct state.
+
