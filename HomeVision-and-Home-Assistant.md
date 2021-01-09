@@ -3,7 +3,7 @@ This help discussing ways to connect Home Assistant to your HomeVision controlle
 Emphasis is primarily on using MQTT as the connecting method and assumes you have an MQTT broker running in your system.
 ## Basics of the HomeVisionXL MQTT plug-in
 The MQTT plug-in provides support for monitoring and controlling of both HomeVision ("internal") objects via MQTT, and "External" devices such as ESP8266 based products running Tasmota [link here!] software.
-This Help doesn't go into all the details of the MQTT plug-in. See [[Help|Help]] for that.
+This Help doesn't go into all the details of the MQTT plug-in. See the [[MQTT Help|Help]] for that.
 ### How the MQTT plug-in handles internal objects
 The MQTT plug-in exposes internal objects to the MQTT system by _publishing _ STATE topics to report an object's state and by _subscribing_ to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
 
