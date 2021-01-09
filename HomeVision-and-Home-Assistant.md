@@ -356,6 +356,9 @@ Example to run differnt macros when "on' and when "off". Useful for a HA UI swit
 
 First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and OFf macro fields.
 
+![](https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png)
+
+
 Next set up a switch in HA's _configuration.yaml_:
 <pre>
 - switch:
@@ -368,8 +371,26 @@ Next set up a switch in HA's _configuration.yaml_:
     payload_off: "OFF"
     state_on: "ON 1"
     state_off: "OFF"
-    device: {"identifiers":["HA_Outside_Deco"],"name":"HA_Outside_Deco","model":"HomeVision","manufacturer":"CustomSolutions","via_device":"HomeVisionXL"}
+    device: {"identifiers":
     qos: 1
 </pre>
 Note that _command_topic_ and the _state_topic_ are the same. Since HVXL responds to state messages to execute actions, HA must send a "stat" message to the MQTT plug-in. HA also will listen to the state_topic, so will hear its own message an assure that the switch is in the correct state.
+
+Lastly, add in a switch to your UI.
+
+Using the same basic switch design as above, here are two other ways to do things in HVXL:
+
+This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the _action plug-in_ to run the macros, then a serial command to _custom plug-in_ to control a candles object.
+
+![](https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png)
+
+
+This one shows using a single trigger (independent of ON/OFF) to send a series of IR commands. The actual trigger command is:
+
+`action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;`
+
+
+![](https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png)
+
+
 
