@@ -9,7 +9,7 @@ This Help doesn't go into all the details of the MQTT plug-in. See [[MQTT Help|H
 ### How the MQTT plug-in handles internal objects
 The MQTT plug-in exposes internal objects to the MQTT system by _publishing _ STATE topics to report an object's state and by _subscribing_ to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
 
-When an exposed internal object changes state, it typicaly produces one or two (depending on options chosen in "Settings") MQTT messages:
+When an exposed internal object changes state, it typically produces one or two (depending on options chosen in "Settings") MQTT messages:
 
 `stat/topic/POWER ON` 
 
@@ -25,7 +25,7 @@ It's important to keep in mind that the above are examples, and there is signifi
 ### How the MQTT plug-in handles External Devices
 The MQTT plug-in can track the state of and control external devices by _subscribing_ to STATE topics and _publishing_ command messages. Only external devices included in the MQTT plug-in's "Ext Devices" configuration screen are monitored.
 
-When an external device changes state, it typicaly produces one or two (depending on device settings) MQTT messages:
+When an external device changes state, it typically produces one or two (depending on device settings) MQTT messages:
 
 `stat/topic/POWER ON` 
 
@@ -52,7 +52,7 @@ homeassistant/{entity type}/{id}/config {payload}
 </pre>
 {entity type} is a HA defined entity.
 <br>
-{id} is a unique id constructed from the MQTT plug-in's client ID and the objects's ID.
+{id} is a unique id constructed from the MQTT plug-in's client ID and the object's ID.
 <br>
 {payload} is the required HA definition of elements for the entity.
 
@@ -173,7 +173,7 @@ Defined as "switch" entity. Number of repeats is set to 1.
 Because IR objects have no real "on/off" state, IR switches will show as off, and when clicked to On, will shortly return back to the Off position, since the state message payload will not match.
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_IR_152/config
-14:52:32.273 mqttx: {
+{
         "unique_id": "HVXLb1d0d912ed315aad_IR_152",
         "name": "IR_152 Candles_on",
         "state_topic": "stat/Candleson/RESULT",
@@ -308,7 +308,7 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 </pre>
 ## Other Tips
 ### Variables
-A way to handle variables is to create a slider that takes its value from a State message from HVXL and transmites back a new value if the slider is manually changed.
+A way to handle variables is to create a slider that takes its value from a State message from HVXL and transmits back a new value if the slider is manually changed.
 This can be done by creating an "input number" object (to create the slider) along with two automations. You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
 <pre>
 # Example configuration.yaml entry using 'input_number' in an action in an automation
@@ -349,10 +349,10 @@ automation myvars:
         payload: "{{ states('input_number.var_145') | int }}"
 </pre>
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
-The handling of external devices has significant capabilites for executing actions within HVXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
-We can use these capabilites to enable HA to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically. Instead we will program HA to be that "device".
+The handling of external devices has significant capabilities for executing actions within HVXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
+We can use these capabilities to enable HA to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically. Instead we will program HA to be that "device".
 
-Example to run differnt macros when "on' and when "off". Useful for a HA UI switch.
+Example to run different macros when "on' and when "off". Useful for a HA UI switch.
 
 First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and OFf macro fields.
 
@@ -380,7 +380,7 @@ Lastly, add in a switch to your UI.
 
 Using the same basic switch design as above, here are two other ways to do things in HVXL:
 
-This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the _action plug-in_ to run the macros, then a serial command to _custom plug-in_ to control a candles object.
+This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the _action_ plug-in to run the macros, then a serial command to _custom_ plug-in to control a candles object.
 
 ![](https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png)
 
