@@ -308,8 +308,8 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 </pre>
 ## Other Tips
 ### Variables
-A way to handle variables is to creat a slider that takes its value from a State message from HVXL and trasmitss back a new value if the slider is manually changed.
-This can be done by creating an "input number" object (to creat the slider) along with two automations. You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
+A way to handle variables is to create a slider that takes its value from a State message from HVXL and transmites back a new value if the slider is manually changed.
+This can be done by creating an "input number" object (to create the slider) along with two automations. You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
 <pre>
 # Example configuration.yaml entry using 'input_number' in an action in an automation
 input_number:
@@ -323,7 +323,7 @@ input_number:
 The automations should be in _automation.yaml_ or after the `automation: !include automations.yaml` line in _configuration.yaml_.
 <pre>
 # This automation script runs when a value is received via MQTT on retained topic
-# It sets the value slider on the GUI.
+# It sets the value slider on the GUI. Note: the next line may be different if contained in the _automation.yaml_
 automation myvars:
   - alias: Set var 145
     trigger:
