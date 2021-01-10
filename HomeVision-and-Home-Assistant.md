@@ -40,6 +40,8 @@ An external device can be controlled by sending an MQTT message like this:
 
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
 ## MQTT Auto Discovery
+_Prototype only. Not available in official releases yet._
+
 For system where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your _configuration.yaml_.
 Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
 Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for an example.
@@ -373,10 +375,10 @@ Next set up a switch in Home Assistant's _configuration.yaml_:
 <pre>
 - switch:
   - platform: mqtt
-    unique_id: "Home Assistant_Outside_Deco"
-    name: "Home Assistant_Outside_Deco"
-    state_topic: "stat/Home Assistant_Outside_Deco/POWER"
-    command_topic: "stat/Home Assistant_Outside_Deco/POWER"
+    unique_id: "HA_Outside_Deco"
+    name: "HA_Outside_Deco"
+    state_topic: "stat/HA_Outside_Deco/POWER"
+    command_topic: "stat/HA_Outside_Deco/POWER"
     payload_on: "ON 1"
     payload_off: "OFF"
     state_on: "ON 1"
