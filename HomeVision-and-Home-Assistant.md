@@ -57,6 +57,7 @@ homeassistant/{entity type}/{id}/config {payload}
 {payload} is the required Home Assistant definition of elements for the entity.
 
 In these examples, it is assumed that the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
+The JSON formatted payload is expanded for readability.
 ### X-10, Light Objects
 Defined as "light" entities. 
 <pre>
