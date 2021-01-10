@@ -6,43 +6,43 @@ Emphasis is primarily on using MQTT as the connecting method and assumes you hav
 ## Basics of the HomeVisionXL MQTT plug-in
 First let's go over the basics. The MQTT plug-in provides support for monitoring and controlling of both HomeVision "internal" objects like x10, lights, flags, etc. via MQTT, and "External" devices such as ESP8266 based products running [[Tasmota|https://tasmota.github.io/docs/]] software.
 This Help doesn't go into all the details of the MQTT plug-in. See [[MQTT Help|Help]] for that.
-### How the MQTT plug-in handles internal objects
-The MQTT plug-in exposes internal objects to the MQTT system by _publishing _ STATE topics to report an object's state and by _subscribing_ to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
+### How the MQTT plug-in Handles Internal Objects
+The MQTT plug-in exposes internal objects to the MQTT system by _publishing_ STATE topics to report an object's state and by _subscribing_ to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
 
-When an exposed internal object changes state, it typically produces one or two (depending on options chosen in "Settings") MQTT messages:
+When an exposed internal object changes state, it typically produces one or two MQTT messages, depending on options chosen in "Settings":
 
 `stat/topic/POWER ON` 
 
-or
+and/or
 
-`stat/topic/RESULT {"POWER":"on","Dimming":"100}`
+`stat/topic/RESULT {"POWER":"ON","Dimming":"100}`
 
 An internal object can be controlled by sending an MQTT message like this:
 
 `cmnd/topic/POWER ON 50`
 
-It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant.
-### How the MQTT plug-in handles External Devices
+### How the MQTT plug-in Handles External Devices
 The MQTT plug-in can track the state of and control external devices by _subscribing_ to STATE topics and _publishing_ command messages. Only external devices included in the MQTT plug-in's "Ext Devices" configuration screen are monitored.
 
-When an external device changes state, it typically produces one or two (depending on device settings) MQTT messages:
+When an external device changes state, it typically produces one or two MQTT messages, depending on device settings:
 
 `stat/topic/POWER ON` 
 
 or
 
-`stat/topic/RESULT {"POWER":"on","Dimming":"100}`
+`stat/topic/RESULT {"POWER":"ON","Dimming":"100}`
 
-The MQTT plug-in can respond to these STATE messages in a number of ways such as changing flags or variables, running macros, executing procedures, or any combination of these. 
+The MQTT plug-in can respond to these STATE messages in a number of ways, such as changing flags or variables, running macros, executing procedures, or any combination of these. 
 
 An external device can be controlled by sending an MQTT message like this:
+
 `cmnd/topic/POWER ON 50`
 
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
 ## MQTT Auto Discovery
 The MQTT plug-in provide an Auto Discovery feature that pushes discovery messages to Home Assistant for internal objects.
 Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
-Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See **Variables** in the **Other Tips** section of an example.
+Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](other-tips) section for an example.
 
 Internal Objects are classified in the following ways.
 Notes for common elements:
