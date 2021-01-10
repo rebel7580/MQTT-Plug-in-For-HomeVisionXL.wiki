@@ -52,11 +52,12 @@ homeassistant/{entity type}/{id}/config {payload}
 </pre>
 {entity type} is a Home Assistant defined entity.
 <br>
-{id} is a unique id constructed from the MQTT plug-in's client ID and the object's ID.
+{id} is a unique id constructed from the MQTT plug-in's client ID and the object's ID. This assures a unique ID even if for some (probably very unlikely) reason another HomeVisionXL MQTT is running in your system.
 <br>
 {payload} is the required Home Assistant definition of elements for the entity.
 
-In these examples, it is assumed that the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
+In these examples, it is assumed that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
+
 The JSON formatted payload is expanded for readability.
 ### X-10, Light Objects
 Defined as "light" entities. 
@@ -90,7 +91,7 @@ homeassistant/light/HVXLb1d0d912ed315aad_C_9/config
 </pre>
 
 ### Flags
-Defined as "switch" entity. In this case, the STATE RESULT payload uses "STATE" instead if "POWER" 
+Defined as "switch" entities. In this case, the STATE RESULT payload uses "STATE" instead if "POWER" 
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
 {
@@ -117,7 +118,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
 }
 </pre>
 ### Inputs
-Defined as "binary Sensor" entity. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
+Defined as "binary Sensor" entities. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
 Note: binary sensors do not have "retain" set.
 <pre>
 homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
@@ -142,7 +143,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
 }
 </pre>
 ### Outputs
-Defined as "switch" entity. "state_on" and "state_off" are defined as the text in HomeVisionXL's _Output Port Summary's_ "High State Label" and "Low State Label", respectively. Note: this is opposite of inputs!
+Defined as "switch" entities. "state_on" and "state_off" are defined as the text in HomeVisionXL's _Output Port Summary's_ "High State Label" and "Low State Label", respectively. Note: this is opposite of inputs!
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
 {
@@ -170,7 +171,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
 }
 </pre>
 ### IR
-Defined as "switch" entity. Number of repeats is set to 1. 
+Defined as "switch" entities. Number of repeats is set to 1. 
 Because IR objects have no real "on/off" state, IR switches will show as off, and when clicked to On, will shortly return back to the Off position, since the state message payload will not match.
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_IR_152/config
@@ -212,7 +213,7 @@ These IR entities can also be used in Buttons, which makes a little more sense U
           action: none
 </pre>
 ### Digital Temperature Sensors
-Defined as a "sensor" entity. Device_class is "temperature". Assumes F.
+Defined as "sensor" entities. Device_class is "temperature". Assumes F.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_TE_0/config
 {
@@ -235,7 +236,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_TE_0/config
 }
 </pre>
 ### Analog Inputs
-Defined as a "sensor" entity. 
+Defined as "sensor" entities. 
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_AN_0/config
 {
@@ -256,7 +257,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN_0/config
  }
 </pre>
 ### HVAC
-Defined as a "climate" entity. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
+Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
 <pre>
 homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 {
@@ -309,7 +310,7 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 </pre>
 ## Other Tips
 ### Variables
-Direct control of variables fro the UI is not supported via MQTT Discovery.
+Straightforward, direct control of variables from the UI is not supported via MQTT Discovery.
 It is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
 
 For a simple application of a variable, 
@@ -398,5 +399,23 @@ This one shows using a single trigger (independent of ON/OFF) to send a series o
 <p align="center">
   <img src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
 </p>
+
+In this example, IR is used, but with a virtual external device to allow for more complex command execution. Consequently, a switch should be added manually to your _configuration.yaml_ as a discovered on only applies to internal objects. Here is what the switch code would look like:
+<pre>
+switch:
+  - platform: mqtt
+    unique_id: IR_HA_NBC
+    name: "IR_HA_NBC"
+    state_topic: "cmnd/HA_NBC/POWER"
+    command_topic: "stat/HA_NBC/POWER"
+    payload_on: "ON 1"
+    payload_off: "Off 1"
+    state_on: "ON"
+    state_off: "Unknown"
+    device: {"identifiers":["IR_HA_NBC"],"name":"IR_HA_NBC","model":"HomeVision","manufacturer":"CustomSolutions","via_device":"HomeVisionXL"}
+    qos: 1
+</pre>
+
+Note that the only real difference compared to the discovered IR is the state and command topics are essentially reversed.
 
 
