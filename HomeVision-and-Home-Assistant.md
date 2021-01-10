@@ -40,9 +40,9 @@ An external device can be controlled by sending an MQTT message like this:
 
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
 ## MQTT Auto Discovery
-The MQTT plug-in provide an Auto Discovery feature that pushes discovery messages to Home Assistant for internal objects.
+For system where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your _configuration.yaml_.
 Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
-Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](other-tips) section for an example.
+Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for an example.
 
 Internal Objects are classified in the following ways.
 Notes for common elements:
@@ -309,6 +309,7 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 }
 </pre>
 ## Other Tips
+
 ### Variables
 Straightforward, direct control of variables from the UI is not supported via MQTT Discovery.
 It is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
@@ -401,6 +402,7 @@ This one shows using a single trigger (independent of ON/OFF) to send a series o
 </p>
 
 In this example, IR is used, but with a virtual external device to allow for more complex command execution. Consequently, a switch should be added manually to your _configuration.yaml_ as a discovered on only applies to internal objects. Here is what the switch code would look like:
+
 <pre>
 switch:
   - platform: mqtt
@@ -417,5 +419,20 @@ switch:
 </pre>
 
 Note that the only real difference compared to the discovered IR is the state and command topics are essentially reversed.
+ _**[needs verification/correction wrt state_topic]**_
 
+### Running Scheduled and Periodic Events
+You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
+This could be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
+They can also be simply used as additinal macro space, _especially if put in the "Disabled" state_, where they normally won't run via a schedule or period.
+
+To do this, in a virtual external device's "Configure Device" screen, select "Trigger" and set the "Trigger:" field to something like this:
+
+`action: se run 3;`
+
+which will run Scheduled Event #3.
+### Running Other Objects
+The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
+However the idea can be extended to virtually all items in HomeVisonXL. You can set triggers for anything the Action plug-in can do, and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to do different things based on the payload sent.
+In an extreme case, the trigger could be just "%M", in which case Home Assitant would put in the payload the complete trigger string to execute.
 
