@@ -433,6 +433,6 @@ To do this, in a virtual external device's "Configure Device" screen, select "Tr
 which will run Scheduled Event #3.
 ### Running Other Objects
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
-However the idea can be extended to virtually all items in HomeVisonXL. You can set triggers for anything the Action plug-in can do, and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to do different things based on the payload sent.
-In an extreme case, the trigger could be just "%M", in which case Home Assitant would put in the payload the complete trigger string to execute.
+However the idea can be extended to virtually all items in HomeVisonXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
+In an extreme case, the trigger could be just "%M", in which case Home Assitant would put in the payload the complete trigger string to execute. See [Triggers](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help#triggers) in [MQTT Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help) for more details.
 
