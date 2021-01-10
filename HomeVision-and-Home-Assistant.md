@@ -38,9 +38,9 @@ The MQTT plug-in can respond to these STATE messages in a number of ways such as
 An external device can be controlled by sending an MQTT message like this:
 `cmnd/topic/POWER ON 50`
 
-It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For HA, this means that **virtual** external devices can be created and used to cause actions in HV.
+It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
 ## MQTT Auto Discovery
-The MQTT plug-in provide an Auto Discovery feature that pushes discovery messages to HA for internal objects.
+The MQTT plug-in provide an Auto Discovery feature that pushes discovery messages to Home Assistant for internal objects.
 Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
 Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See **Variables** in the **Other Tips** section of an example.
 
@@ -50,11 +50,11 @@ An MQTT message is sent in the form:
 <pre>
 homeassistant/{entity type}/{id}/config {payload}
 </pre>
-{entity type} is a HA defined entity.
+{entity type} is a Home Assistant defined entity.
 <br>
 {id} is a unique id constructed from the MQTT plug-in's client ID and the object's ID.
 <br>
-{payload} is the required HA definition of elements for the entity.
+{payload} is the required Home Assistant definition of elements for the entity.
 
 In these examples, it is assumed that the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
 ### X-10, Light Objects
@@ -116,7 +116,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
 }
 </pre>
 ### Inputs
-Defined as "binary Sensor" entity. "payload_on" and "payload_off" are defined as the text in HVXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
+Defined as "binary Sensor" entity. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
 Note: binary sensors do not have "retain" set.
 <pre>
 homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
@@ -141,7 +141,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
 }
 </pre>
 ### Outputs
-Defined as "switch" entity. "state_on" and "state_off" are defined as the text in HVXL's _Output Port Summary's_ "High State Label" and "Low State Label", respectively. Note: this is opposite of inputs!
+Defined as "switch" entity. "state_on" and "state_off" are defined as the text in HomeVisionXL's _Output Port Summary's_ "High State Label" and "Low State Label", respectively. Note: this is opposite of inputs!
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
 {
@@ -308,7 +308,11 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 </pre>
 ## Other Tips
 ### Variables
-A way to handle variables is to create a slider that takes its value from a State message from HVXL and transmits back a new value if the slider is manually changed.
+Direct control of variables fro the UI is not supported via MQTT Discovery.
+It is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
+
+For a simple application of a variable, 
+create a slider that takes its value from a State message from HomeVisionXL and transmits back a new value if the slider is manually changed.
 This can be done by creating an "input number" object (to create the slider) along with two automations. You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
 <pre>
 # Example configuration.yaml entry using 'input_number' in an action in an automation
@@ -349,24 +353,25 @@ automation myvars:
         payload: "{{ states('input_number.var_145') | int }}"
 </pre>
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
-The handling of external devices has significant capabilities for executing actions within HVXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
-We can use these capabilities to enable HA to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically. Instead we will program HA to be that "device".
+The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
+We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically. Instead we will program Home Assistant to be that "device".
 
-Example to run different macros when "on' and when "off". Useful for a HA UI switch.
+Example to run different macros when "on' and when "off". Useful for a Home Assistant UI switch.
 
 First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and OFf macro fields.
 
-![](https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png)
+<p align="center">
+  <img src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
+</p>
 
-
-Next set up a switch in HA's _configuration.yaml_:
+Next set up a switch in Home Assistant's _configuration.yaml_:
 <pre>
 - switch:
   - platform: mqtt
-    unique_id: "HA_Outside_Deco"
-    name: "HA_Outside_Deco"
-    state_topic: "stat/HA_Outside_Deco/POWER"
-    command_topic: "stat/HA_Outside_Deco/POWER"
+    unique_id: "Home Assistant_Outside_Deco"
+    name: "Home Assistant_Outside_Deco"
+    state_topic: "stat/Home Assistant_Outside_Deco/POWER"
+    command_topic: "stat/Home Assistant_Outside_Deco/POWER"
     payload_on: "ON 1"
     payload_off: "OFF"
     state_on: "ON 1"
@@ -374,23 +379,23 @@ Next set up a switch in HA's _configuration.yaml_:
     device: {"identifiers":
     qos: 1
 </pre>
-Note that _command_topic_ and the _state_topic_ are the same. Since HVXL responds to state messages to execute actions, HA must send a "stat" message to the MQTT plug-in. HA also will listen to the state_topic, so will hear its own message an assure that the switch is in the correct state.
+Note that _command_topic_ and the _state_topic_ are the same. Since HomeVisionXL responds to state messages to execute actions, Home Assistant must send a "stat" message to the MQTT plug-in. Home Assistant also will listen to the state_topic, so will hear its own message an assure that the switch is in the correct state.
 
 Lastly, add in a switch to your UI.
 
-Using the same basic switch design as above, here are two other ways to do things in HVXL:
+Using the same basic switch design as above, here are two other ways to do things in HomeVisionXL:
 
-This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the _action_ plug-in to run the macros, then a serial command to _custom_ plug-in to control a candles object.
-
-![](https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png)
-
+This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the _action plug-in_ to run the macros, then a serial command to _custom plug-in_ to control a candles object.
+<p align="center">
+  <img src="https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png?raw=true"/>
+</p>
 
 This one shows using a single trigger (independent of ON/OFF) to send a series of IR commands. The actual trigger command is:
 
 `action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;`
 
-
-![](https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png)
-
+<p align="center">
+  <img src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
+</p>
 
 
