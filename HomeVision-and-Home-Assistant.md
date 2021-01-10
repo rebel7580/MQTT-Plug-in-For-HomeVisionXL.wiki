@@ -258,6 +258,8 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN_0/config
 </pre>
 ### HVAC
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
+While this configuration creats a thermostat card in the Overview desktop, it does not populate correctly the control modes, so they can't be changed from the UI. Not sure yet what the issue is.
+
 <pre>
 homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
 {
