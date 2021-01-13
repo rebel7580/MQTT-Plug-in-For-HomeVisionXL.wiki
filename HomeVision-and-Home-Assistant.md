@@ -64,10 +64,10 @@ The JSON formatted payload is expanded for readability.
 ### X-10, Light Objects
 Defined as "light" entities. 
 <pre>
-homeassistant/light/HVXLb1d0d912ed315aad_C_9/config
+homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_C_9",
-        "name": "C_9 Kitchen_Sink",
+        "unique_id": "HVXLb1d0d912ed315aad_C-9",
+        "name": "C-9 Kitchen_Sink",
         "state_topic": "stat/KitchenSink/RESULT",
         "command_topic": "cmnd/KitchenSink/POWER",
         "payload_on": "ON",
@@ -82,9 +82,9 @@ homeassistant/light/HVXLb1d0d912ed315aad_C_9/config
         "retain": true,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_C_9"
+                        "HVXLb1d0d912ed315aad_C-9"
                 ],
-                "name": "C_9",
+                "name": "C-9",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
@@ -95,10 +95,10 @@ homeassistant/light/HVXLb1d0d912ed315aad_C_9/config
 ### Flags
 Defined as "switch" entities. In this case, the STATE RESULT payload uses "STATE" instead if "POWER" 
 <pre>
-homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
+homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_FL_18",
-        "name": "FL_18 Trace_1",
+        "unique_id": "HVXLb1d0d912ed315aad_FL-18",
+        "name": "FL-18 Trace_1",
         "state_topic": "stat/Trace1/RESULT",
         "value_template": "{{ value_json.STATE }}",
         "command_topic": "cmnd/Trace1/POWER",
@@ -110,9 +110,9 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
         "retain": true,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_FL_18"
+                        "HVXLb1d0d912ed315aad_FL-18"
                 ],
-                "name": "FL_18",
+                "name": "FL-18",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
@@ -121,10 +121,10 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
 </pre>
 Or as a binary _sensor:
 <pre>
-homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL_26b/config
+homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_FL_26b",
-        "name": "FL_26b Gar_Dr_Report_OnTime",
+        "unique_id": "HVXLb1d0d912ed315aad_FL-26b",
+        "name": "FL-26b Gar_Dr_Report_OnTime",
         "state_topic": "stat/GarDrReportOnTime/RESULT",
         "value_template": "{{ value_json.STATE }}",
         "payload_on": "Set",
@@ -133,9 +133,9 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL_26b/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_FL_26b"
+                        "HVXLb1d0d912ed315aad_FL-26b"
                 ],
-                "name": "FL_26b",
+                "name": "FL-26b",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
@@ -199,9 +199,9 @@ homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
 Defined as "switch" entities. Number of repeats is set to 1. 
 Because IR objects have no real "on/off" state, IR switches will show as off, and when clicked to On, will shortly return back to the Off position, since the state message payload will not match.
 <pre>
-homeassistant/switch/HVXLb1d0d912ed315aad_IR_152/config
+homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_IR_152",
+        "unique_id": "HVXLb1d0d912ed315aad_IR-152",
         "name": "IR_152 Candles_on",
         "state_topic": "stat/Candleson/RESULT",
         "value_template": "{{ value_json.STATE }}",
@@ -214,9 +214,9 @@ homeassistant/switch/HVXLb1d0d912ed315aad_IR_152/config
         "retain": true,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_IR_152"
+                        "HVXLb1d0d912ed315aad_IR-152"
                 ],
-                "name": "IR_152",
+                "name": "IR-152",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
@@ -240,10 +240,10 @@ These IR entities can also be used in Buttons, which makes a little more sense U
 ### Digital Temperature Sensors
 Defined as "sensor" entities. Device_class is "temperature". Assumes F.
 <pre>
-homeassistant/sensor/HVXLb1d0d912ed315aad_TE_0/config
+homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_TE_0",
-        "name": "TE_0 Digital_temp_sensor_0",
+        "unique_id": "HVXLb1d0d912ed315aad_TE-0",
+        "name": "TE-0 Digital_temp_sensor_0",
         "state_topic": "stat/Digitaltempsensor0/RESULT",
         "value_template": "{{ value_json.STATE }}",
         "unit_of_measurement": "F",
@@ -251,9 +251,9 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_TE_0/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_TE_0"
+                        "HVXLb1d0d912ed315aad_TE-0"
                 ],
-                "name": "TE_0",
+                "name": "TE-0",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
@@ -263,16 +263,16 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_TE_0/config
 ### Analog Inputs
 Defined as "sensor" entities. 
 <pre>
-homeassistant/sensor/HVXLb1d0d912ed315aad_AN_0/config
+homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_AN_0",
-        "name": "AN_0 Analog_Input_0",
+        "unique_id": "HVXLb1d0d912ed315aad_AN-0",
+        "name": "AN-0 Analog_Input_0",
         "state_topic": "stat/AnalogInput0/RESULT",
         "value_template": "{{ value_json.STATE }}",
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_AN_0"
+                        "HVXLb1d0d912ed315aad_AN-0"
                 ],
                 "name": "AN_0",
                 "model": "HomeVision",
@@ -286,21 +286,10 @@ Defined as "climate" entities. This is for HVAC native support for RCS TX-15 typ
 While this configuration creats a thermostat card in the Overview desktop, it does not populate correctly the control modes, so they can't be changed from the UI. Not sure yet what the issue is.
 
 <pre>
-homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
+homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
 {
-        "unique_id": "HVXLb1d0d912ed315aad_HV_1",
-        "name": "HV_1 Zone1",
-        "qos": 1,
-        "retain": true,
-        "device": {
-                "identifiers": [
-                        "HVXLb1d0d912ed315aad_HV_1"
-                ],
-                "name": "HV_1",
-                "model": "TX-15",
-                "manufacturer": "RCS",
-                "via_device": "HomeVisionXL"
-        },
+        "unique_id": "HVXLb1d0d912ed315aad_HV-1",
+        "name": "HV-1 Zone1",
         "modes": [
                 "Off",
                 "Cool",
@@ -332,7 +321,18 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV_1/config
         "temperature_unit": "F",
         "precision": 1.0,
         "max_temp": 99,
-        "min_temp": 55
+        "min_temp": 55,
+        "qos": 1,
+        "retain": true,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_HV-1"
+                ],
+                "name": "HV-1",
+                "model": "TX-15",
+                "manufacturer": "RCS",
+                "via_device": "HomeVisionXL"
+        }
 }
 </pre>
 ## Other Tips
@@ -384,9 +384,9 @@ automation myvars:
 </pre>
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
 The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
-We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically. Instead we will program Home Assistant to be that "device".
+We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
 
-Example to run different macros when "on' and when "off". Useful for a Home Assistant UI switch.
+_Example to run different macros when "on' and when "off". Useful for a Home Assistant UI switch._
 
 First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and OFf macro fields.
 
@@ -394,7 +394,7 @@ First, in MQTT Configuration Ext Devices, set up an virtual external device with
   <img src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
 </p>
 
-Next set up a switch in Home Assistant's _configuration.yaml_:
+Next set up a switch in Home Assistant's _configuration.yaml_ (Since this is an external device, you can't use MQTT discovery):
 <pre>
 - switch:
   - platform: mqtt
@@ -413,22 +413,28 @@ Note that _command_topic_ and the _state_topic_ are the same. Since HomeVisionXL
 
 Lastly, add in a switch to your UI.
 
-Using the same basic switch design as above, here are two other ways to do things in HomeVisionXL:
+Using the same basic switch design as above, here are two other ways to do things in HomeVisionXL.
+
+_Using triggers for different on/off complex actions:_
 
 This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the _action plug-in_ to run the macros, then a serial command to _custom plug-in_ to control a candles object.
 <p align="center">
   <img src="https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png?raw=true"/>
 </p>
 
-This one shows using a single trigger (independent of ON/OFF) to send a series of IR commands. The actual trigger command is:
+_Using a single trigger for complex actions:_
 
-`action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;`
+This one shows using a single trigger (independent of ON/OFF) to send a series of IR commands. 
 
 <p align="center">
   <img src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
 </p>
 
-In this example, IR is used, but with a virtual external device to allow for more complex command execution. Consequently, a switch should be added manually to your _configuration.yaml_ as a discovered on only applies to internal objects. Here is what the switch code would look like:
+The compete trigger command (obsured in the screenshot) is:
+
+`action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;`
+
+In this example, IR is used, but with a virtual external device to allow for more complex command execution. Consequently, a switch should be added manually to your _configuration.yaml_. Here is what the switch code would look like:
 
 <pre>
 switch:
@@ -445,13 +451,13 @@ switch:
     qos: 1
 </pre>
 
-Note that the only real difference compared to the discovered IR is the state and command topics are essentially reversed.
+Note that the only real difference compared to the discovered IR is the state and command topics are essentially reversed, to reflect the stat/cmnd reversal between internal objects and external devices.
  _**[needs verification/correction wrt state_topic]**_
 
 ### Running Scheduled and Periodic Events
 You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
-This could be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
-They can also be simply used as additinal macro space, _especially if put in the "Disabled" state_, where they normally won't run via a schedule or period.
+It may be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
+They also can be used simply as additinal macro space, _especially if put in the "Disabled" state_, where they normally won't run via a schedule or period.
 
 To do this, in a virtual external device's "Configure Device" screen, select "Trigger" and set the "Trigger:" field to something like this:
 
