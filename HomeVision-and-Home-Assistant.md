@@ -119,6 +119,29 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL_18/config
         }
 }
 </pre>
+Or as a binary _sensor:
+<pre>
+homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL_26b/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_FL_26b",
+        "name": "FL_26b Gar_Dr_Report_OnTime",
+        "state_topic": "stat/GarDrReportOnTime/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "payload_on": "Set",
+        "payload_off": "Clear"
+        "device_class: "garage_door",
+        "qos": 1,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_FL_26b"
+                ],
+                "name": "FL_26b",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
 ### Inputs
 Defined as "binary Sensor" entities. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
 Note: binary sensors do not have "retain" set.
