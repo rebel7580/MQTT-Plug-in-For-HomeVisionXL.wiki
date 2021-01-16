@@ -1,11 +1,13 @@
 # Manual Method
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
-   hvObjectDiscovery _add_ {_object_type_ {_id1 id2 ..._}}
+   hvObjectDiscovery {-noid} <i>add</i> {<i>object_type</i> {<i>id1 id2 ...</i>}}
 </pre>
 
+_-noid_ is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the object name. Default: include the id.
+<br><br>
 _add_ is required:
- 1 - for discovery.
+ 1 - for discovery,
  0 - for device removal (sends a message asking for the device to be removed from the entity list.)
  Any other number results in creating the message(s) and just displaying them in Debug, but NOT publishing.
  Good for testing that the procedure generates what you expect without actually sending anything.
@@ -62,7 +64,8 @@ Examples:
 </pre>
 # Built-in Method
 The MQTT plug-in supports a User Interface for Discovery.
-To Activate the Discovery feature, open the MQTT configuration screen, hover yor mouse anywhere on the screen, then press F4. You should see a new "Discovery" tab appear. Alternately pressing F4 will cause the Discovery tab to appear/disappear.
+Because this is a feature that most users won't need, and for those who do use it, it is likely a one-time or seldom used feature, it is accessed by a normally "hidden" tab.
+To Activate the Discovery feature, open the MQTT configuration screen, hover your mouse anywhere on the screen, then press F4. You should see a new "Discovery" tab appear. Alternately pressing F4 will cause the Discovery tab to appear/disappear.
 ## Using the Built-in Method
 Comments about object types, etc. in the above section also apply here.
 
@@ -70,3 +73,5 @@ Comments about object types, etc. in the above section also apply here.
 * If you selected an object type and want to further limit discovery to a subset of those objects, click on each one you want (ctrl-click for selecting more than one.) Otherwise, select "All". If you click on "ALL" AND also select other objects, only the selected objects will be discovered, not "ALL".
 * Select the discovery type.
 * Click "Run" when all selections are complete. If you have the Debug plug-in running, you will see messages for each object selected.
+
+Discovery tab visibility as well as the selection of settings on the Discovery screen are **volitile**; they are not saved when the plug-in is shut down, unlike other plug-in settings.
