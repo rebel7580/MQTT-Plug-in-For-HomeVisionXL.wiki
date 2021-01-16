@@ -42,6 +42,8 @@ It's important to keep in mind that the above are examples, and there is signifi
 ## MQTT Auto Discovery
 _Prototype only. Not available in official releases yet._
 
+(You can find out more about how to run Discovery here: [How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery).)
+
 For system where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your _configuration.yaml_.
 Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
 Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for an example.
