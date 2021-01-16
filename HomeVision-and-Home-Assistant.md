@@ -44,7 +44,7 @@ _Prototype only. Not available in official releases yet._
 
 (You can find out more about how to run Discovery here: [How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery).)
 
-For system where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your _configuration.yaml_.
+For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your _configuration.yaml_.
 Valid object types are x10, light, flag, input, output, analog, temp, ir, and hvac.
 Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for an example.
 
@@ -81,7 +81,7 @@ homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
         "brightness_value_template": "{{ value_json.Dimmer }}",
         "on_command_type": "brightness",
         "qos": 1,
-        "retain": true,
+        "retain": false,
         "device": {
                 "identifiers": [
                         "HVXLb1d0d912ed315aad_C-9"
@@ -109,7 +109,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
         "state_on": "Set",
         "state_off": "Clear",
         "qos": 1,
-        "retain": true,
+        "retain": false,
         "device": {
                 "identifiers": [
                         "HVXLb1d0d912ed315aad_FL-18"
@@ -146,7 +146,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 </pre>
 ### Inputs
 Defined as "binary Sensor" entities. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's _Input Port Summary's_ "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
-Note: binary sensors do not have "retain" set.
+Note: binary sensors do not have a "retain" option.
 <pre>
 homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
 {
@@ -185,7 +185,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
         "state_on": "Enabled",
         "state_off": "Disabled",
         "qos": 1,
-        "retain": true,
+        "retain": false,
         "device": {
                 "identifiers": [
                         "HVXLb1d0d912ed315aad_OA-3"
@@ -204,7 +204,7 @@ Because IR objects have no real "on/off" state, IR switches will show as off, an
 homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
 {
         "unique_id": "HVXLb1d0d912ed315aad_IR-152",
-        "name": "IR_152 Candles_on",
+        "name": "IR-152 Candles_on",
         "state_topic": "stat/Candleson/RESULT",
         "value_template": "{{ value_json.STATE }}",
         "command_topic": "cmnd/Candleson/POWER",
@@ -213,7 +213,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
         "state_on": "ON",
         "state_off": "Unknown",
         "qos": 1,
-        "retain": true,
+        "retain": false,
         "device": {
                 "identifiers": [
                         "HVXLb1d0d912ed315aad_IR-152"
@@ -241,6 +241,7 @@ These IR entities can also be used in Buttons, which makes a little more sense U
 </pre>
 ### Digital Temperature Sensors
 Defined as "sensor" entities. Device_class is "temperature". Assumes F.
+Note: sensors do not have a "retain" option.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
 {
@@ -276,7 +277,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
                 "identifiers": [
                         "HVXLb1d0d912ed315aad_AN-0"
                 ],
-                "name": "AN_0",
+                "name": "AN-0",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
                 "via_device": "HomeVisionXL"
@@ -285,7 +286,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
 </pre>
 ### HVAC
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
-While this configuration creats a thermostat card in the Overview desktop, it does not populate correctly the control modes, so they can't be changed from the UI. Not sure yet what the issue is.
+While this configuration creates a thermostat card in the Overview desktop, it does not populate correctly the control modes, so they can't be changed from the UI. Not sure yet what the issue is.
 
 <pre>
 homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
@@ -325,7 +326,7 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         "max_temp": 99,
         "min_temp": 55,
         "qos": 1,
-        "retain": true,
+        "retain": false,
         "device": {
                 "identifiers": [
                         "HVXLb1d0d912ed315aad_HV-1"
@@ -432,7 +433,7 @@ This one shows using a single trigger (independent of ON/OFF) to send a series o
   <img src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
 </p>
 
-The compete trigger command (obsured in the screenshot) is:
+The compete trigger command (obscured in the screen shot) is:
 
 `action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;`
 
@@ -459,7 +460,7 @@ Note that the only real difference compared to the discovered IR is the state an
 ### Running Scheduled and Periodic Events
 You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
 It may be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
-They also can be used simply as additinal macro space, _especially if put in the "Disabled" state_, where they normally won't run via a schedule or period.
+They also can be used simply as additional macro space, _especially if put in the "Disabled" state_, where they normally won't run via a schedule or period.
 
 To do this, in a virtual external device's "Configure Device" screen, select "Trigger" and set the "Trigger:" field to something like this:
 
@@ -469,5 +470,5 @@ which will run Scheduled Event #3.
 ### Running Other Objects
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
 However the idea can be extended to virtually all items in HomeVisonXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
-In an extreme case, the trigger could be just "%M", in which case Home Assitant would put in the payload the complete trigger string to execute. See [Triggers](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help#triggers) in [MQTT Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help) for more details.
+In an extreme case, the trigger could be just "%M", in which case Home Assistant would put in the payload the complete trigger string to execute. See [Triggers](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help#triggers) in [MQTT Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help) for more details.
 
