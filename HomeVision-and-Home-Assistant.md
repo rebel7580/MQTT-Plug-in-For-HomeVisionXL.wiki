@@ -382,7 +382,6 @@ automation myvars:
       service: mqtt.publish
       data:
         topic: 'cmnd/Var145/POWER'
-        retain: true
         payload: "{{ states('input_number.var_145') | int }}"
 </pre>
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
@@ -444,7 +443,7 @@ switch:
   - platform: mqtt
     unique_id: IR_HA_NBC
     name: "IR_HA_NBC"
-    state_topic: "cmnd/HA_NBC/POWER"
+    state_topic: "stat/HA_NBC/POWER"
     command_topic: "stat/HA_NBC/POWER"
     payload_on: "ON 1"
     payload_off: "Off 1"
@@ -453,9 +452,6 @@ switch:
     device: {"identifiers":["IR_HA_NBC"],"name":"IR_HA_NBC","model":"HomeVision","manufacturer":"CustomSolutions","via_device":"HomeVisionXL"}
     qos: 1
 </pre>
-
-Note that the only real difference compared to the discovered IR is the state and command topics are essentially reversed, to reflect the stat/cmnd reversal between internal objects and external devices.
- _**[needs verification/correction wrt state_topic]**_
 
 ### Running Scheduled and Periodic Events
 You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
