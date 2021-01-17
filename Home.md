@@ -1,4 +1,4 @@
-Welcome to the MQTT-Plug-in-For-HomeVisionXL wiki!
+Welcome to the MQTT Plug-in For HomeVisionXL wiki!
 
 * [Using the MQTT Plug-in](Help)
 * [Change Log](Change-Log)
