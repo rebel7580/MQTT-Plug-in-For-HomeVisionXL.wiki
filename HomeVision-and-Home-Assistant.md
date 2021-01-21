@@ -467,4 +467,16 @@ which will run Scheduled Event #3.
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
 However the idea can be extended to virtually all items in HomeVisonXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
 In an extreme case, the trigger could be just "%M", in which case Home Assistant would put in the payload the complete trigger string to execute. See [Triggers](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help#triggers) in [MQTT Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help) for more details.
-
+### Refreshing HomeVision Objects
+There may be instances (like restarting Home Assistant) where the current status of HomeVision objects is not reflected by Home Assistant. The MQTT plug-in provides a special topic to force all listed objects to report their status: 
+<pre>
+        Full Topic                        Payload
+    cmnd/homevision/<i>object_type</i>/POWER    empty or "?"
+or
+    cmnd/homevision/POWER               empty or "?"
+</pre>
+If you have this issue, you may want to consider adding a button to send this message, or create an automation to issue the command at an appropriate time.
+### Retain Option for Objects
+You may also want to consider, as a possible alternative to the previous, whether to enable "retain" for objects that are tracked by Home Assistant.
+This should allow Home Assistant to automatically pick up status via the MQTT broker's retained messages feature.
+"Retain" is an option in the MQTT plug-in's <i>Configure Object<i> screen.
