@@ -286,7 +286,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
 </pre>
 ### HVAC
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
-While this configuration creates a thermostat card in the Overview desktop, it does not populate correctly the control modes, so they can't be changed from the UI. Not sure yet what the issue is.
+While the HVAC returns modes in Title case, the climate entity requires them in lower case. The mode_, hold_, and fan_ state_templates convert them to lower case. When Home Assistant sends commands to the HVAC, it sends in lower case, but the MQTT plug-in is case-insensitive on receive.
 
 <pre>
 homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
@@ -294,18 +294,18 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         "unique_id": "HVXLb1d0d912ed315aad_HV-1",
         "name": "HV-1 Zone1",
         "modes": [
-                "Off",
-                "Cool",
-                "Heat",
-                "Auto"
+                "auto",
+                "off",
+                "cool",
+                "heat"
         ],
         "fan_modes": [
-                "Auto",
-                "On"
+                "auto",
+                "on"
         ],
         "hold_modes": [
-                "Run",
-                "Hold"
+                "run",
+                "hold"
         ],
         "mode_command_topic": "cmnd/Zone1/POWER",
         "hold_command_topic": "cmnd/Zone1/POWER",
@@ -314,13 +314,13 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         "current_temperature_topic": "stat/Zone1/RESULT",
         "current_temperature_template": "{{ value_json.Temperature }}",
         "mode_state_topic": "stat/Zone1/RESULT",
-        "mode_state_template": "{{ value_json.HVAC }}",
+        "mode_state_template": "{{ value_json.HVAC|lower }}",
         "hold_state_topic": "stat/Zone1/RESULT",
-        "hold_state_template": "{{ value_json.Control }}",
+        "hold_state_template": "{{ value_json.Control|lower }}",
         "temperature_state_topic": "stat/Zone1/RESULT",
         "temperature_state_template": "{{ value_json.Setpoint }}",
         "fan_mode_state_topic": "stat/Zone1/RESULT",
-        "fan_mode_state_template": "{{ value_json.Fan }}",
+        "fan_mode_state_template": "{{ value_json.Fan|lower }}",
         "temperature_unit": "F",
         "precision": 1.0,
         "max_temp": 99,
