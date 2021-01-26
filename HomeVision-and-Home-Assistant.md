@@ -63,8 +63,9 @@ homeassistant/{entity type}/{id}/config {payload}
 In these examples, it is assumed that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
 
 The JSON formatted payload is expanded for readability.
-### X-10, Light Objects
-Defined as "light" entities. 
+### X-10, Light Objects, Caseta
+Defined as "light" entities.
+For Caseta, the Caseta plug-in must be enabled. 
 <pre>
 homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
 {
@@ -93,7 +94,30 @@ homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
         }
 }
 </pre>
-
+If a device is defined as a appliance or switch module, it will be set up as a switch entity instead.
+<pre>
+homeassistant/switch/HVXLb1d0d912ed315aad_C-11/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_C-11",
+        "name": "C-9 Kitchen_Sink",
+        "state_topic": "stat/Coffee/RESULT",
+        "command_topic": "cmnd/Coffee/POWER",
+        "payload_on": "ON",
+        "payload_off": "OFF",
+        "value_template": "{{ value_json.POWER }}",
+        "qos": 1,
+        "retain": false,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_C-11"
+                ],
+                "name": "C-11",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+}
+</pre>
 ### Flags
 Defined as "switch" entities. In this case, the STATE RESULT payload uses "STATE" instead if "POWER" 
 <pre>
@@ -121,7 +145,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
         }
 }
 </pre>
-Or as a binary _sensor:
+Or as a binary _sensor (use "flag_b" as the object type):
 <pre>
 homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 {
