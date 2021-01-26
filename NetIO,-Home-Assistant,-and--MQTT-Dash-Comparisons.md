@@ -5,8 +5,8 @@ See the this document for screen shots: [NetIO HA Dash Comparison](https://githu
 
 Notes:
 * The NetIO screens were the model for creating the other screens.
-* The Home Assistant screens could be made better looking with more effort, but they are functionally equivalant (or better) than the NetIO ones.
-* The MQTT Dash screens have less capability for customizing the 'look and feel' but, even so, these examples may not take advntage of possible customizations.
+* The Home Assistant screens could be made better looking with some more effort, but they are functionally equivalant (or better) than the NetIO ones.
+* The MQTT Dash screens have less capability for customizing the 'look and feel' but, even so, these examples may not take advantage of possible customizations.
 
 ## General Comparisons
 
