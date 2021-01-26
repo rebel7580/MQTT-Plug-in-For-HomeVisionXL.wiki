@@ -1,14 +1,14 @@
 
-## Quick comparision of selected screen shots showing similar functionallity for NetIO, Home Assistant and MQTT Dash:
+## Quick comparision of selected screen shots showing similar functionallity for NetIO, Home Assistant and MQTT Dash
 
-[NetIO HA Dash Comparison](https://github.com/rebel7580/img/blob/master/NetIO%20HA%20Dash%20Comparison.pdf)
+See the this document for screen shots: [NetIO HA Dash Comparison](https://github.com/rebel7580/img/blob/master/NetIO%20HA%20Dash%20Comparison.pdf)
 
 Notes:
 * The NetIO screens were the model for creating the other screens.
 * The Home Assistant screens could be made better looking with more effort, but they are functionally equivalant (or better) than the NetIO ones.
 * The MQTT Dash screens have less capability for customizing the 'look and feel' but, even so, these examples may not take advntage of possible customizations.
 
-## Comparisons
+## General Comparisons
 
 <table border="1" cellspacing="0">
 
@@ -33,14 +33,22 @@ Notes:
  <tr>
   <td align="center">Ease of screen design</td>
   <td align="center">Easy to Moderate</td>
-  <td align="center">Large learning curve</td>
+  <td align="center">Large Learning Curve</td>
   <td align="center">Easy</td>
  </tr>
+ <tr>
+
  <tr>
   <td align="center">Flexibility/Features</td>
   <td align="center">Medium</td>
   <td align="center">Very flexible and feature rich</td>
   <td align="center">Low</td>
+ </tr>
+ <tr>
+  <td align="center">Configuration Method</td>
+  <td align="center">Browser-based GUI Designer<br>Manual JSON editing</td>
+  <td align="center">Browser or in-App</td>
+  <td align="center">in-App only</td>
  </tr>
  <tr>
   <td align="center">Browser Access</td>
@@ -49,16 +57,16 @@ Notes:
   <td align="center">No</td>
  </tr>
  <tr>
-  <td align="center">iPhone App</td>
-  <td align="center">Yes (but going away!)</td>
-  <td align="center">Yes</td>
-  <td align="center">No</td>
- </tr>
- <tr>
   <td align="center">Android App</td>
   <td align="center">Yes (but going away!)</td>
   <td align="center">Yes</td>
   <td align="center">Yes</td>
+ </tr>
+ <tr>
+  <td align="center">iPhone App</td>
+  <td align="center">Yes (but going away!)</td>
+  <td align="center">Yes</td>
+  <td align="center">No</td>
  </tr>
  <tr>
   <td align="center">Smartphone widgets</td>
