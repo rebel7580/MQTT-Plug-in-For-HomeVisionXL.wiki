@@ -10,3 +10,67 @@ Notes:
 
 ## Comparisons
 
+<table border="1" cellspacing="0">
+
+ <tr>
+  <th width="10%">Feature/Function</th>
+  <th width="30%">NetIO</th>
+  <th width="30%">Home Assistant</th>
+  <th width="30%">MQTT Dash</th>
+ </tr>
+ <tr>
+  <td align="center">Connection to HomeVisionXL</td>
+  <td align="center">TCP (Via NetIO plug-in)</td>
+  <td align="center">MQTT (Via MQTT plug-in)</td>
+  <td align="center">MQTT (Via MQTT plug-in)</td>
+ </tr>
+ <tr>
+  <td align="center">Remote Connectivity</td>
+  <td align="center">Port Obfuscation & uuencoded Username/Password</td>
+  <td align="center">Various methods, varying from low security to high security</td>
+  <td align="center">Must expose MQTT broker. However, supports SSL connections to broker. (MQTT broker configuration should enable SSL AND non-encrypted listners. The MQTT plug-in doesn't support SSL connections. Neither do most local IOT devices (e.g., Tasmota, unless using a custom-built binary).</td>
+ </tr>
+ <tr>
+  <td align="center">Ease of screen design</td>
+  <td align="center">Easy to Moderate</td>
+  <td align="center">Large learning curve</td>
+  <td align="center">Easy</td>
+ </tr>
+ <tr>
+  <td align="center">Flexibility/Features</td>
+  <td align="center">Medium</td>
+  <td align="center">Very flexible and feature rich</td>
+  <td align="center">Low</td>
+ </tr>
+ <tr>
+  <td align="center">Browser Access</td>
+  <td align="center">No</td>
+  <td align="center">Yes</td>
+  <td align="center">No</td>
+ </tr>
+ <tr>
+  <td align="center">iPhone App</td>
+  <td align="center">Yes (but going away!)</td>
+  <td align="center">Yes</td>
+  <td align="center">No</td>
+ </tr>
+ <tr>
+  <td align="center">Android App</td>
+  <td align="center">Yes (but going away!)</td>
+  <td align="center">Yes</td>
+  <td align="center">Yes</td>
+ </tr>
+ <tr>
+  <td align="center">Smartphone widgets</td>
+  <td align="center">No</td>
+  <td align="center">No</td>
+  <td align="center">Yes</td>
+ </tr>
+ <tr>
+  <td align="center">Hardware Requirements</td>
+  <td align="center">Basic HomeVisionXL HW</td>
+  <td align="center">Raspberry Pi or Docker on Linux computer. Several possibilities with varying complexity.</td>
+  <td align="center">HW to support MQTT broker, which could be run on same HW as HomeVisionXL.</td>
+ </tr>
+
+</table>
