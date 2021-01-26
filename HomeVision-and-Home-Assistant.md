@@ -176,7 +176,6 @@ homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
 {
         "unique_id": "HVXLb1d0d912ed315aad_OA-3",
         "name": "OA-3 Sprinkler_Enable",
-
         "state_topic": "stat/SprinklerEnable/RESULT",
         "value_template": "{{ value_json.STATE }}",
         "command_topic": "cmnd/SprinklerEnable/POWER",
@@ -288,6 +287,8 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
 While the HVAC returns modes in Title case, the climate entity requires them in lower case. The mode_, hold_, and fan_ state_templates convert them to lower case. When Home Assistant sends commands to the HVAC, it sends in lower case, but the MQTT plug-in is case-insensitive on receive.
 
+When HVAC status is sent from HomeVisionXL, "Fan" reports either "Auto" or "On". The "Auto" here conflicts with the mode ("HVAC") of "Auto". Since the fan keywords used to set the fan mode are "fanauto" and "fanon", these are defined as the <i>Fan_modes</i> items, and the <i>fan_mode_state_template</i> prepends "fan" to what it receives (either "Auto" or "On").
+
 <pre>
 homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
 {
@@ -300,8 +301,8 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
                 "heat"
         ],
         "fan_modes": [
-                "auto",
-                "on"
+                "fanauto",
+                "fanon"
         ],
         "hold_modes": [
                 "run",
@@ -320,7 +321,7 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         "temperature_state_topic": "stat/Zone1/RESULT",
         "temperature_state_template": "{{ value_json.Setpoint }}",
         "fan_mode_state_topic": "stat/Zone1/RESULT",
-        "fan_mode_state_template": "{{ value_json.Fan|lower }}",
+        "fan_mode_state_template": "{{ \\\"fan\\\" + value_json.Fan|lower }}",
         "temperature_unit": "F",
         "precision": 1.0,
         "max_temp": 99,
