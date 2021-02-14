@@ -370,7 +370,26 @@ It is possible to include HomeVision variables as part of automations, so applic
 
 For a simple application of a variable, 
 create a slider that takes its value from a State message from HomeVisionXL and transmits back a new value if the slider is manually changed.
-This can be done by creating an "input number" object (to create the slider) along with two automations. You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
+This can be done by creating an "input number" entity (to create the slider) along with two automations. 
+
+The easiest way to create the input_number entity in Home Assistant is Configuration->Helpers->Add Helper->Number.
+<br>
+There are blueprints for the two automations. You can get them into Home Assistant by Configuration->Blueprints->Import Blueprints and use the following URIs:
+<br><br>
+https://github.com/rebel7580/Home-Assistant/blob/master/get_variable.yaml
+<br>
+https://github.com/rebel7580/Home-Assistant/blob/master/set_variable.yaml
+<br><br>
+For each variable you want to expose in Home Assistant:
+<ul>
+<li>First create the input_number entity for the variable you want to set/read.
+<li>Create an automation from the "Get Variable" blueprint to read the value of the HomeVision variable.
+<li>Create an automation from the "Set Variable" blueprint to set the value of the HomeVision variable.
+</ul>
+You do not need to create both automations if you only want to either just read or just set the variable.
+<br><br>
+If you wish to enter directly in YAML, here is an example.
+You will need to replicate these three sets of code for each variable you want to support, making sure you change the Var names and topics.
 <pre>
 # Example configuration.yaml entry using 'input_number' in an action in an automation
 input_number:
@@ -395,7 +414,8 @@ automation myvars:
       data:
         entity_id: input_number.var_145
         value: "{{ trigger.payload_json.STATE }}"
-
+</pre>
+<pre>
 # This second automation script runs when the slider is moved.
 # It publishes its value to the same MQTT topic as myvars.
   - alias: slider moved
@@ -407,6 +427,7 @@ automation myvars:
       data:
         topic: 'cmnd/Var145/POWER'
         payload: "{{ states('input_number.var_145') | int }}"
+
 </pre>
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
 The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
