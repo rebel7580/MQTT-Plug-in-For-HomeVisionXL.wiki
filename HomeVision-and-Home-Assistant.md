@@ -429,6 +429,7 @@ automation myvars:
         payload: "{{ states('input_number.var_145') | int }}"
 
 </pre>
+
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
 The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
 We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
