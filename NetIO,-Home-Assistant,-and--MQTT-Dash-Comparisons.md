@@ -28,7 +28,7 @@ Notes:
   <td align="center">Remote Connectivity</td>
   <td align="center">Port Obfuscation & uuencoded Username/Password</td>
   <td align="center">Various methods, varying from low security to high security</td>
-  <td align="center">Must expose MQTT broker. However, supports SSL connections to broker. (MQTT broker configuration should enable SSL AND non-encrypted listners. The MQTT plug-in doesn't support SSL connections. Neither do most local IOT devices (e.g., Tasmota, unless using a custom-built binary).</td>
+  <td align="center">Must expose MQTT broker. However, supports SSL connections to broker. (MQTT broker configuration should enable SSL AND non-encrypted listners. The MQTT plug-in doesn't support SSL connections. Neither do most local IOT devices (e.g., Tasmota, unless using a custom-built binary). However, the Mosquitto broker can be set up to be SSL to the outside world, and not to local network (I think!).</td>
  </tr>
  <tr>
   <td align="center">Ease of screen design</td>
