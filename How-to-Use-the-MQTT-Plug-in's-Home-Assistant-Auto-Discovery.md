@@ -1,12 +1,13 @@
 # Manual Method
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
-   hvObjectDiscovery {-noid} <i>add</i> {<i>object_type</i> {<i>id1 id2 ...</i>}}
+   hvObjectDiscovery {-noid} {-nous} <i>add</i> {<i>object_type</i> {<i>id1 id2 ...</i>}}
 </pre>
 
 _-noid_ is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the entity name. Default: include the id. The object ID is still used in for <i>unique_id</i> and other identifiers to ensure unique entries there.
 <br><br>
-_add_ is required:
+_-nous_ is optional. If present, replace underscores with spaces in the entity name. Default: include any underscores as-is.
+<br><br>_add_ is required:
  1 - for discovery,
  0 - for device removal (sends a message asking for the device to be removed from the entity list.)
  Any other number results in creating the message(s) and just displaying them in Debug, but NOT publishing.
@@ -73,6 +74,7 @@ Comments about object types, etc. in the above section also apply here.
 * If you selected an object type and want to further limit discovery to a subset of those objects, click on each one you want (ctrl-click for selecting more than one.) Otherwise, select "All". If you click on "ALL" AND also select other objects, only the selected objects will be discovered, not "ALL".
 * Select the discovery type.
 * Check "NO ID in Name?" to not include the object ID in the entity name. Same as the "-noid" option in the manual method.
+* Check "Underscore to space in Name?" to replace underscores with spaces in the entity name. Same as the "-nous" option in the manual method.
 * Click "Run" when all selections are complete. If you have the Debug plug-in running, you will see messages for each object selected.
 
 Discovery tab visibility as well as the selection of settings on the Discovery screen are **volitile**; they are not saved when the plug-in is shut down, unlike other plug-in settings.
