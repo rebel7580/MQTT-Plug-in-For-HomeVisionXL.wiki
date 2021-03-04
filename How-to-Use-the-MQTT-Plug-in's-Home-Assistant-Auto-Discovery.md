@@ -4,7 +4,7 @@ The MQTT Plug-in contains a public procedure to do discovery:
    hvObjectDiscovery {-noid} {-nous} <i>add</i> {<i>object_type</i> {<i>id1 id2 ...</i>}}
 </pre>
 
-_-noid_ is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the entity name. Default: include the id. The object ID is still used in for <i>unique_id</i> and other identifiers to ensure unique entries there.
+_-noid_ is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the entity name. Default: include the id. The object ID is still used in <i>unique_id</i> and other identifiers to ensure unique entries there.
 <br><br>
 _-nous_ is optional. If present, replace underscores with spaces in the entity name. Default: include any underscores as-is.
 <br><br>_add_ is required:
@@ -72,6 +72,7 @@ Comments about object types, etc. in the above section also apply here.
 
 * Select "Object Type". Select "All" to discover all objects (those that are in the "Int Objects" list, NOT all of your HomeVisionXL defined objects!)
 * If you selected an object type and want to further limit discovery to a subset of those objects, click on each one you want (ctrl-click for selecting more than one.) Otherwise, select "All". If you click on "ALL" AND also select other objects, only the selected objects will be discovered, not "ALL".
+Note: you can't select specific Caseta objects. All objects will be discovered. 
 * Select the discovery type.
 * Check "NO ID in Name?" to not include the object ID in the entity name. Same as the "-noid" option in the manual method.
 * Check "Underscore to space in Name?" to replace underscores with spaces in the entity name. Same as the "-nous" option in the manual method.
