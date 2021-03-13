@@ -45,8 +45,8 @@ _Prototype only. Not available in official releases yet._
 (You can find out more about how to run Discovery here: [How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery).)
 
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
-Valid object types are x10, light, flag, flag_b input, output, analog, temp, ir, hvac and caseta.
-Due to the complexities of proper handling of variables, they are not included in discovery. Variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for an example.
+Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir, hvac and caseta.
+Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for more information.
 <br>
 <br>
 An MQTT message is sent in the form:
@@ -118,7 +118,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_C-11/config
 }
 </pre>
 ### Flags
-Defined as "switch" entities. In this case, the STATE RESULT payload uses "STATE" instead if "POWER" 
+Defined as "switch" entities. In this case, the STATE RESULT payload uses "STATE" instead if "POWER". 
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
 {
@@ -144,7 +144,8 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
         }
 }
 </pre>
-Or as a binary_sensor (use "flag_b" as the object type):
+Alternatively, a flag can be defined as a binary_sensor (use "flag_b" as the object type). The flag would be read-only from the perspective of Home Assistant.
+"device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
 <pre>
 homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 {
@@ -167,9 +168,33 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
         }
 }
 </pre>
+### Variables
+Defined as "sensor" entities. 
+"device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
+See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for other uses of variables.
+<pre>
+homeassistant/sensor/HVXLb1d0d912ed315aad_VA-145/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_VA-145",
+        "name": "VA-145 Battery Level",
+        "state_topic": "stat/BatteryLevel/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "device_class": "battery",
+        "qos": 1,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_VA-145"
+                ],
+                "name": "VA-145 Battery Level",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+                "via_device": "HomeVisionXL"
+        }
+ }
+</pre>
 ### Inputs
-Defined as "binary Sensor" entities. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's <i>Input Port Summary's</i> "Low State Label" and "High State Label", respectively.  "device_class" is set to the first word in the input's "Description" field.
-Note: binary sensors do not have a "retain" option.
+Defined as "binary Sensor" entities. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's <i>Input Port Summary's</i> "Low State Label" and "High State Label", respectively.  "device_class" is set if found in the input's "Description" field. Must be a valid binary_sensor device class. See Note.
+Binary sensors do not have a "retain" option.
 <pre>
 homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
 {
@@ -262,8 +287,9 @@ These IR entities can also be used in Buttons, which makes a little more sense U
           action: none
 </pre>
 ### Digital Temperature Sensors
-Defined as "sensor" entities. Device_class is "temperature". Assumes F.
-Note: sensors do not have a "retain" option.
+Defined as "sensor" entities.  "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note. If the "device_class" word is followed by a "-F" or "-C", "unit_of_measurement" is set to "F" or "C" accordingly. Otherwise it is set to "F".
+If no device class is found in the Description, then "device_class" is set to "temperature" and "unit_of_measurement" is set to F.
+Sensors do not have a "retain" option.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
 {
@@ -287,6 +313,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
 </pre>
 ### Analog Inputs
 Defined as "sensor" entities. 
+"device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
 {
@@ -294,6 +321,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
         "name": "AN-0 Analog_Input_0",
         "state_topic": "stat/AnalogInput0/RESULT",
         "value_template": "{{ value_json.STATE }}",
+        "device_class": "battery",
         "qos": 1,
         "device": {
                 "identifiers": [
@@ -362,11 +390,17 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         }
 }
 </pre>
+Note: For sensors and binary sensors, "device_class" can be set by placing the following in the Object's Description field in HomeVisionXL.
+(Other text is allowed in the Description as well.)
+<pre>
+   dc:<i>device_class</i>
+</pre>
+where <i>device_class</i> is a valid device class name for the sensor or binary sensor. No checking is done to make sure the string is a valid device class. 
 ## Other Tips
 
 ### Variables
-Straightforward, direct control of variables from the UI is not supported via MQTT Discovery.
-It is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
+Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
+For applications other than sensors, it is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
 
 For a simple application of a variable, 
 create a slider that takes its value from a State message from HomeVisionXL and transmits back a new value if the slider is manually changed.
@@ -429,7 +463,6 @@ automation myvars:
         payload: "{{ states('input_number.var_145') | int }}"
 
 </pre>
-
 ### Running Macros, Setting Flags and Variables and Executing Other Actions.
 The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
 We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
@@ -526,3 +559,6 @@ If you have this issue, you may want to consider adding a button to send this me
 You may also want to consider, as a possible alternative to the previous, whether to enable "retain" for objects that are tracked by Home Assistant.
 This should allow Home Assistant to automatically pick up status via the MQTT broker's retained messages feature.
 "Retain" is an option in the MQTT plug-in's <i>Configure Object</i> screen.
+<br><br>
+<b>DO NOT confuse</b> the above "retain" with the retain attribute in the Home Assistant discovery payload.
+The retain in the Home Assistant discovery payload governs the retain setting of messages sent OUT by HomeAssistant, and is valid only for objects defined as switch, light or climate.
