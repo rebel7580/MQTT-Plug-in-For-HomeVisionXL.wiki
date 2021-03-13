@@ -46,7 +46,7 @@ _Prototype only. Not available in official releases yet._
 
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
 Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir, hvac and caseta.
-Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for more information.
+Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See [**Variable Options**](#variable-options) in the [**Other Tips**](#other-tips) section for more information.
 <br>
 <br>
 An MQTT message is sent in the form:
@@ -171,7 +171,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 ### Variables
 Defined as "sensor" entities. 
 "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
-See [**Variables**](#variables) in the [**Other Tips**](#other-tips) section for other uses of variables.
+See [**Variable Options**](#variable-options) in the [**Other Tips**](#other-tips) section for other uses of variables.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_VA-145/config
 {
@@ -398,7 +398,7 @@ Note: For sensors and binary sensors, "device_class" can be set by placing the f
 where <i>device_class</i> is a valid device class name for the sensor or binary sensor. No checking is done to make sure the string is a valid device class. 
 ## Other Tips
 
-### Variables
+### Variable Options
 Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
 For applications other than sensors, it is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
 
