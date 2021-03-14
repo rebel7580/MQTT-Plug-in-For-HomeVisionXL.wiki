@@ -1,3 +1,6 @@
+<!--
+<title>MQTT How to Use Home Assistant Auto Discovery</title>
+-->
 <h1>Manual Method</h1>
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
@@ -10,7 +13,7 @@ The MQTT Plug-in contains a public procedure to do discovery:
 <br><br>
 <i>-retain</i> is optional. If present, Home Assistant will publish command_topic messages with the retain flag set. Default: retain flag is not set.
 <br><br>
-<i>add<i> is required:
+<i>add</i> is required:
  1 - for discovery,
  0 - for device removal (sends a message asking for the device to be removed from the entity list.)
  Any other number results in creating the message(s) and just displaying them in Debug, but NOT publishing.
