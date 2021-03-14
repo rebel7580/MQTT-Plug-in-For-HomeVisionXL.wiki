@@ -59,6 +59,9 @@ homeassistant/{entity type}/{id}/config {payload}
 <br>
 {payload} is the required Home Assistant definition of elements for the entity.
 
+For each object type, MQTT Discovery creates a separate "device" that groups all entities created for that type.
+ Device names will be "HomeVision {Object_type}"
+
 In these examples, it is assumed that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
 
 The JSON formatted payload is expanded for readability.
@@ -84,12 +87,11 @@ homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
         "retain": false,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_C-9"
+                        "HVXLb1d0d912ed315aad_X10"
                 ],
-                "name": "C-9",
+                "name": "HomeVision X10",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -108,12 +110,11 @@ homeassistant/switch/HVXLb1d0d912ed315aad_C-11/config
         "retain": false,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_C-11"
+                        "HVXLb1d0d912ed315aad_X10"
                 ],
-                "name": "C-11",
+                "name": "HomeVision X10",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -135,12 +136,11 @@ homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
         "retain": false,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_FL-18"
+                        "HVXLb1d0d912ed315aad_Flag"
                 ],
-                "name": "FL-18",
+                "name": "HomeVision Flag",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -159,12 +159,11 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_FL-26b"
+                        "HVXLb1d0d912ed315aad_Flag_b"
                 ],
-                "name": "FL-26b",
+                "name": "HomeVision Flag_b",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -183,12 +182,11 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_VA-145/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_VA-145"
+                        "HVXLb1d0d912ed315aad_Var"
                 ],
-                "name": "VA-145 Battery Level",
+                "name": "HomeVision Var,
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
  }
 </pre>
@@ -208,12 +206,11 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_IB-5"
+                        "HVXLb1d0d912ed315aad_Input"
                 ],
-                "name": "IB-5",
+                "name": "HomeVision Input",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -235,12 +232,11 @@ homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
         "retain": false,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_OA-3"
+                        "HVXLb1d0d912ed315aad_Output"
                 ],
-                "name": "OA-3",
+                "name": "HomeVision Output",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -263,12 +259,11 @@ homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
         "retain": false,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_IR-152"
+                        "HVXLb1d0d912ed315aad_Ir"
                 ],
-                "name": "IR-152",
+                "name": "HomeVision Ir",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -302,12 +297,11 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_TE-0"
+                        "HVXLb1d0d912ed315aad_Temp"
                 ],
-                "name": "TE-0",
+                "name": "HomeVision Temp",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -325,12 +319,11 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
         "qos": 1,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_AN-0"
+                        "HVXLb1d0d912ed315aad_Analog"
                 ],
-                "name": "AN-0",
+                "name": "HomeVision Analog",
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
-                "via_device": "HomeVisionXL"
         }
  }
 </pre>
@@ -381,12 +374,11 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         "retain": false,
         "device": {
                 "identifiers": [
-                        "HVXLb1d0d912ed315aad_HV-1"
+                        "HVXLb1d0d912ed315aad_Hvac"
                 ],
-                "name": "HV-1",
+                "name": "HomeVision Hvac",
                 "model": "TX-15",
                 "manufacturer": "RCS",
-                "via_device": "HomeVisionXL"
         }
 }
 </pre>
@@ -398,7 +390,7 @@ Note: For sensors and binary sensors, "device_class" can be set by placing the f
 where <i>device_class</i> is a valid device class name for the sensor or binary sensor. No checking is done to make sure the string is a valid device class. 
 ## Other Tips
 
-### Variable Options
+### Variables
 Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
 For applications other than sensors, it is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
 
@@ -487,7 +479,6 @@ Next set up a switch in Home Assistant's <i>configuration.yaml</i> (Since this i
     payload_off: "OFF"
     state_on: "ON 1"
     state_off: "OFF"
-    device: {"identifiers":
     qos: 1
 </pre>
 Note that <i>command_topic</i>and the <i>state_topic<i> are the same. Since HomeVisionXL responds to state messages to execute actions, Home Assistant must send a "stat" message to the MQTT plug-in. Home Assistant also will listen to the <i>state_topic<i>, so will hear its own message an assure that the switch is in the correct state.
@@ -528,7 +519,6 @@ switch:
     payload_off: "Off 1"
     state_on: "ON"
     state_off: "Unknown"
-    device: {"identifiers":["IR_HA_NBC"],"name":"IR_HA_NBC","model":"HomeVision","manufacturer":"CustomSolutions","via_device":"HomeVisionXL"}
     qos: 1
 </pre>
 
