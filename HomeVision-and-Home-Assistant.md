@@ -1,46 +1,46 @@
-# **This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**
+<h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 
-# Tips for Interfacing HomeVision with Home Assistant
+<h1>Tips for Interfacing HomeVision with Home Assistant</h1>
 This help discussing ways to connect Home Assistant to your HomeVision controller running HomeVisionXL.
 Emphasis is primarily on using MQTT as the connecting method and assumes you have an MQTT broker running in your system.
-## Basics of the HomeVisionXL MQTT plug-in
+<h2>Basics of the HomeVisionXL MQTT plug-in</h2>
 First let's go over the basics. The MQTT plug-in provides support for monitoring and controlling of both HomeVision "internal" objects like x10, lights, flags, etc. via MQTT, and "External" devices such as ESP8266 based products running [[Tasmota|https://tasmota.github.io/docs/]] software.
 This Help doesn't go into all the details of the MQTT plug-in. See [[MQTT Help|Help]] for that.
-### How the MQTT plug-in Handles Internal Objects
+<h3>How the MQTT plug-in Handles Internal Objects</h3>
 The MQTT plug-in exposes internal objects to the MQTT system by <i>publishing</i> STATE topics to report an object's state and by <i>subscribing</i> to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
 
 When an exposed internal object changes state, it typically produces one or two MQTT messages, depending on options chosen in "Settings":
 
-`stat/topic/POWER ON` 
+<pre>stat/topic/POWER ON</pre> 
 
 and/or
 
-`stat/topic/RESULT {"POWER":"ON","Dimming":"100}`
+<pre>stat/topic/RESULT {"POWER":"ON","Dimming":"100}</pre>
 
 An internal object can be controlled by sending an MQTT message like this:
 
-`cmnd/topic/POWER ON 50`
+<pre>cmnd/topic/POWER ON 50</pre>
 
-### How the MQTT plug-in Handles External Devices
+<h3>How the MQTT plug-in Handles External Devices</h3>
 The MQTT plug-in can track the state of and control external devices by <i>subscribing</i> to STATE topics and <i>publishing</i> command messages. Only external devices included in the MQTT plug-in's "Ext Devices" configuration screen are monitored.
 
 When an external device changes state, it typically produces one or two MQTT messages, depending on device settings:
 
-`stat/topic/POWER ON` 
+<pre>stat/topic/POWER ON</pre> 
 
 or
 
-`stat/topic/RESULT {"POWER":"ON","Dimming":"100}`
+<pre>stat/topic/RESULT {"POWER":"ON","Dimming":"100}</pre>
 
 The MQTT plug-in can respond to these STATE messages in a number of ways, such as changing flags or variables, running macros, executing procedures, or any combination of these. 
 
 An external device can be controlled by sending an MQTT message like this:
 
-`cmnd/topic/POWER ON 50`
+<pre>cmnd/topic/POWER ON 50</pre>
 
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
-## MQTT Auto Discovery
-_Prototype only. Not available in official releases yet._
+<h2>MQTT Auto Discovery</h2>
+<i>Prototype only. Not available in official releases yet.</i>
 
 (You can find out more about how to run Discovery here: [How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery).)
 
@@ -65,7 +65,62 @@ For each object type, MQTT Discovery creates a separate "device" that groups all
 In these examples, it is assumed that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
 
 The JSON formatted payload is expanded for readability.
-### X-10, Light Objects, Caseta
+
+The following entity types are created according to the Object type:
+<table border="1" cellspacing="0">
+ <tr>
+  <th>HomeVision Object</th>
+  <th>Entity type</th>
+ </tr>
+ <tr>
+  <td align="center">X-10, Light, Caseta:
+  Dimming capable</td>
+  <td align="center">light</td>
+ </tr>
+ <tr>
+  <td align="center">X-10, Caseta:
+  Appliance or switch module</td>
+  <td align="center">switch</td>
+ </tr>
+ <tr>
+  <td align="center">Flag</td>
+  <td align="center">switch</td>
+ </tr>
+ <tr>
+  <td align="center">Flag_b</td>
+  <td align="center">binary_sensor</td>
+ </tr>
+ <tr>
+  <td align="center">Variable</td>
+  <td align="center">sensor</td>
+ </tr>
+ <tr>
+  <td align="center">IR</td>
+  <td align="center">switch</td>
+ </tr>
+ <tr>
+  <td align="center">Input</td>
+  <td align="center">binary_sensor</td>
+ </tr>
+ <tr>
+  <td align="center">Output</td>
+  <td align="center">switch</td>
+ </tr>
+ <tr>
+  <td align="center">Analog Input</td>
+  <td align="center">sensor</td>
+ </tr>
+  <tr>
+  <td align="center">DTS (temp)</td>
+  <td align="center">sensor</td>
+ </tr>
+  <tr>
+  <td align="center">HVAC</td>
+  <td align="center">climate</td>
+ </tr>
+
+ </table>
+<h3>X-10, Light Objects, Caseta</h3>
 Defined as "light" entities.
 For Caseta, the Caseta plug-in must be enabled. 
 <pre>
@@ -118,7 +173,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_C-11/config
         }
 }
 </pre>
-### Flags
+<h3>Flags</h3>
 Defined as "switch" entities. In this case, the STATE RESULT payload uses "STATE" instead if "POWER". 
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_FL-18/config
@@ -167,7 +222,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
         }
 }
 </pre>
-### Variables
+<h3>Variables</h3>
 Defined as "sensor" entities. 
 "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
 See [**Variable Options**](#variable-options) in the [**Other Tips**](#other-tips) section for other uses of variables.
@@ -190,7 +245,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_VA-145/config
         }
  }
 </pre>
-### Inputs
+<h3>Inputs</h3>
 Defined as "binary Sensor" entities. "payload_on" and "payload_off" are defined as the text in HomeVisionXL's <i>Input Port Summary's</i> "Low State Label" and "High State Label", respectively.  "device_class" is set if found in the input's "Description" field. Must be a valid binary_sensor device class. See Note.
 Binary sensors do not have a "retain" option.
 <pre>
@@ -214,7 +269,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_IB-5/config
         }
 }
 </pre>
-### Outputs
+<h3>Outputs</h3>
 Defined as "switch" entities. "state_on" and "state_off" are defined as the text in HomeVisionXL's <i>Output Port Summary's</i>"High State Label" and "Low State Label", respectively. Note: this is opposite of inputs!
 <pre>
 homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
@@ -240,7 +295,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_OA-3/config
         }
 }
 </pre>
-### IR
+<h3>IR</h3>
 Defined as "switch" entities. Number of repeats is set to 1. 
 Because IR objects have no real "on/off" state, IR switches will show as off, and when clicked to On, will shortly return back to the Off position, since the state message payload will not match.
 <pre>
@@ -267,7 +322,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
         }
 }
 </pre>
-These IR entities can also be used in Buttons, which makes a little more sense UI-wise. This can be added in the UI, which will create a button object like this:
+These IR entities can also be used in Buttons, which makes a little more sense UI-wise. This can be added manually in the UI, which will create a button object like this:
 <pre>
       - type: button
         tap_action:
@@ -281,7 +336,7 @@ These IR entities can also be used in Buttons, which makes a little more sense U
         hold_action:
           action: none
 </pre>
-### Digital Temperature Sensors
+<h3>Digital Temperature Sensors</h3>
 Defined as "sensor" entities.  "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note. If the "device_class" word is followed by a "-F" or "-C", "unit_of_measurement" is set to "F" or "C" accordingly. Otherwise it is set to "F".
 If no device class is found in the Description, then "device_class" is set to "temperature" and "unit_of_measurement" is set to F.
 Sensors do not have a "retain" option.
@@ -327,7 +382,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
         }
  }
 </pre>
-### HVAC
+<h3>HVAC</h3>
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
 While the HVAC returns modes in Title case, the climate entity requires them in lower case. The mode_, hold_, and fan_ state_templates convert them to lower case. When Home Assistant sends commands to the HVAC, it sends in lower case, but the MQTT plug-in is case-insensitive on receive.
 
@@ -390,7 +445,7 @@ Note: For sensors and binary sensors, "device_class" can be set by placing the f
 where <i>device_class</i> is a valid device class name for the sensor or binary sensor. No checking is done to make sure the string is a valid device class. 
 ## Other Tips
 
-### Variables
+<h3>Variables</h3>
 Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
 For applications other than sensors, it is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
 
@@ -426,7 +481,7 @@ input_number:
     step: 1
     unit_of_measurement: step
 </pre>    
-The automations should be in <i>automation.yaml</i> or after the `automation: !include automations.yaml` line in <i>configuration.yaml</i>.
+The automations should be in <i>automation.yaml</i> or after the <code>automation: !include automations.yaml</code> line in <i>configuration.yaml</i>.
 <pre>
 # This automation script runs when a value is received via MQTT
 # It sets the value slider on the GUI. Note: the next line may be different if this automation is contained in <i>automation.yaml</i> instead of <i>configuration.yaml</i>.
@@ -455,14 +510,14 @@ automation myvars:
         payload: "{{ states('input_number.var_145') | int }}"
 
 </pre>
-### Running Macros, Setting Flags and Variables and Executing Other Actions.
+<h3>Running Macros, Setting Flags and Variables and Executing Other Actions.</h3>
 The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
 We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
-
-<i>Example to run different macros when "on' and when "off". Useful for a Home Assistant UI switch.</i>
-
-First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and OFf macro fields.
-
+<br><br>
+<b><i>Example to run different macros when "on' and when "off". Useful for a Home Assistant UI switch.</i></b>
+<br><br>
+First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and Off macro fields.
+<br><br>
 <p align="center">
   <img src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
 </p>
@@ -486,16 +541,16 @@ Note that <i>command_topic</i>and the <i>state_topic<i> are the same. Since Home
 Lastly, add in a switch to your UI.
 
 Using the same basic switch design as above, here are two other ways to do things in HomeVisionXL.
-
-<i>Using triggers for different on/off complex actions:</i>
-
+<br><br>
+<b><i>Using triggers for different on/off complex actions:</i></b>
+<br><br>
 This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the <i>action plug-in</i> to run the macros, then a serial command to <i>custom plug-in</i> to control a candles object.
 <p align="center">
   <img src="https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png?raw=true"/>
 </p>
-
-<i>Using a single trigger for complex actions:</i>
-
+<br><br>
+<b><i>Using a single trigger for complex actions:</i></b>
+<br><br>
 This one shows using a single trigger (independent of ON/OFF) to send a series of IR commands. 
 
 <p align="center">
@@ -503,9 +558,9 @@ This one shows using a single trigger (independent of ON/OFF) to send a series o
 </p>
 
 The compete trigger command (obscured in the screen shot) is:
-
-`action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;`
-
+<pre>
+action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;
+</pre>
 In this example, IR is used, but with a virtual external device to allow for more complex command execution. Consequently, a switch should be added manually to your <i>configuration.yaml</i>. Here is what the switch code would look like:
 
 <pre>
@@ -522,21 +577,21 @@ switch:
     qos: 1
 </pre>
 
-### Running Scheduled and Periodic Events
+<h3>Running Scheduled and Periodic Events</h3>
 You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
 It may be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
 They also can be used simply as additional macro space, <i>especially if put in the "Disabled" state</i>, where they normally won't run via a schedule or period.
 
 To do this, in a virtual external device's "Configure Device" screen, select "Trigger" and set the "Trigger:" field to something like this:
 
-`action: se run 3;`
+<pre>action: se run 3;</pre>
 
 which will run Scheduled Event #3.
-### Running Other Objects
+<h3>Running Other Objects</h3>
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
 However the idea can be extended to virtually all items in HomeVisonXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
 In an extreme case, the trigger could be just "%M", in which case Home Assistant would put in the payload the complete trigger string to execute. See [Triggers](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help#triggers) in [MQTT Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help) for more details.
-### Refreshing HomeVision Objects
+<h3>Refreshing HomeVision Objects</h3>
 There may be instances (like restarting Home Assistant) where the current status of HomeVision objects is not reflected by Home Assistant. The MQTT plug-in provides a special topic to force all listed objects to report their status: 
 <pre>
         Full Topic                        Payload
