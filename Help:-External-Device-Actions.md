@@ -1,5 +1,5 @@
-<!-- $Revision: 1.5 $ -->
-<!-- $Date: 2020/10/08 00:49:30 $ -->
+<!-- $Revision: 1.6 $ -->
+<!-- $Date: 2021/03/15 23:10:31 $ -->
 <html>
 
 <body>
@@ -9,7 +9,7 @@ The following Table describes the Action when External Devices send the followin
 </pre>
 <div align=center>
 <table border="1" cellspacing="0">
-
+<th colspan="6">Cmd/Trig = None</th>
  <tr>
   <th>Flag/Var</th>
   <th>Var as Flag</th>
@@ -17,7 +17,7 @@ The following Table describes the Action when External Devices send the followin
   <th>Macro</th>
   <th>Payload</th>
   <th>Action</th>
- </tr><th colspan="6">Cmd/Trig = None</th>
+ </tr>
  <tr>
   <td align="center">x</td>
   <td align="center">x</td>
@@ -27,52 +27,44 @@ The following Table describes the Action when External Devices send the followin
   <td>No Action</td>
  </tr>
  <tr>
-  <td align="center">Flag</td>
+  <td align="center">None</td>
   <td align="center">-</td>
   <td align="center">-</td>
-  <td align="center">-/-</td>
+  <td align="center">Macro A / Macro B</td>
   <td align="center">on</td>
-  <td>Set Flag</td>
+  <td>Run Macro A, if any</td>
  </tr>
  <tr>
-  <td align="center">Flag</td>
+  <td align="center">None</td>
   <td align="center">-</td>
   <td align="center">-</td>
-  <td align="center">-/-</td>
+  <td align="center">Macro A / Macro B</td>
   <td align="center">off</td>
-  <td>Clear Flag</td>
+  <td>Run Macro B, if any</td>
  </tr>
  <tr>
-  <td align="center">Flag</td>
+  <td align="center">None</td>
   <td align="center">-</td>
   <td align="center">-</td>
-  <td align="center">Macro A/-</td>
-  <td align="center">on</td>
-  <td>Set Flag, then Run Macro A</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">value</td>
+  <td>Run Macro A, if any</td>
  </tr>
  <tr>
-  <td align="center">Flag</td>
+  <td align="center">None</td>
   <td align="center">-</td>
   <td align="center">-</td>
-  <td align="center">Macro A/-</td>
-  <td align="center">off</td>
-  <td>Clear Flag</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">on value</td>
+  <td>Run Macro A, if any</td>
  </tr>
  <tr>
-  <td align="center">Flag</td>
+  <td align="center">None</td>
   <td align="center">-</td>
   <td align="center">-</td>
-  <td align="center">-/Macro B</td>
-  <td align="center">on</td>
-  <td>Set Flag</td>
- </tr>
- <tr>
-  <td align="center">Flag</td>
-  <td align="center">-</td>
-  <td align="center">-</td>
-  <td align="center">-/Macro B</td>
-  <td align="center">off</td>
-  <td>Clear Flag, then Run Macro B</td>
+  <td align="center">Macro A / Macro B</td>
+  <td align="center">{Count text}</td>
+  <td>No Action</td>
  </tr>
  <tr>
   <td align="center">Flag</td>
@@ -80,7 +72,7 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">-</td>
   <td align="center">Macro A / Macro B</td>
   <td align="center">on</td>
-  <td>Set Flag, then Run Macro A</td>
+  <td>Set Flag, then Run Macro A, if any</td>
  </tr>
  <tr>
   <td align="center">Flag</td>
@@ -88,7 +80,7 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">-</td>
   <td align="center">Macro A / Macro B</td>
   <td align="center">off</td>
-  <td>Clear Flag, then Run Macro B</td>
+  <td>Clear Flag, then Run Macro B, if any</td>
  </tr>
  <tr>
   <td align="center">Flag</td>
@@ -118,61 +110,13 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">{Count text}</td>
   <td>No Action</td>
  </tr>
-<tr>
-  <td align="center">Variable</td>
-  <td align="center">Yes</td>
-  <td align="center">x</td>
-  <td align="center">-/-</td>
-  <td align="center">on</td>
-  <td>Set Var to 1</td>
- </tr>
- <tr>
-  <td align="center">Variable</td>
-  <td align="center">Yes</td>
-  <td align="center">x</td>
-  <td align="center">-/-</td>
-  <td align="center">off</td>
-  <td>Set Var to 0</td>
- </tr>
- <tr>
-  <td align="center">Variable</td>
-  <td align="center">Yes</td>
-  <td align="center">x</td>
-  <td align="center">Macro A/-</td>
-  <td align="center">on</td>
-  <td>Set Var to 1, then Run Macro A</td>
- </tr>
- <tr>
-  <td align="center">Variable</td>
-  <td align="center">Yes</td>
-  <td align="center">x</td>
-  <td align="center">Macro A/-</td>
-  <td align="center">off</td>
-  <td>Set Var to 0</td>
- </tr>
- <tr>
-  <td align="center">Variable</td>
-  <td align="center">Yes</td>
-  <td align="center">x</td>
-  <td align="center">-/Macro B</td>
-  <td align="center">on</td>
-  <td>Set Var to 1</td>
- </tr>
- <tr>
-  <td align="center">Variable</td>
-  <td align="center">Yes</td>
-  <td align="center">x</td>
-  <td align="center">-/Macro B</td>
-  <td align="center">off</td>
-  <td>Set Var to 0, then Run Macro B</td>
- </tr>
  <tr>
   <td align="center">Variable</td>
   <td align="center">Yes</td>
   <td align="center">x</td>
   <td align="center">Macro A / Macro B</td>
   <td align="center">on</td>
-  <td>Set Var to 1, then Run Macro A</td>
+  <td>Set Var to 1, then Run Macro A, if any</td>
  </tr>
  <tr>
   <td align="center">Variable</td>
@@ -180,7 +124,7 @@ The following Table describes the Action when External Devices send the followin
   <td align="center">x</td>
   <td align="center">Macro A / Macro B</td>
   <td align="center">off</td>
-  <td>Set Var to 0, then Run Macro B</td>
+  <td>Set Var to 0, then Run Macro B, if any</td>
  </tr>
  <tr>
   <td align="center">Variable</td>
@@ -280,6 +224,14 @@ The following Table describes the Action when External Devices send the followin
  </tr>
 <th colspan="6">Cmd/Trig = Command</th>
  <tr>
+  <th>Flag/Var</th>
+  <th>Var as Flag</th>
+  <th>Use 2 Vars</th>
+  <th>Macro</th>
+  <th>Payload</th>
+  <th>Action</th>
+ </tr>
+ <tr>
   <td align="center">-</td>
   <td align="center">-</td>
   <td align="center">-</td>
@@ -288,6 +240,14 @@ The following Table describes the Action when External Devices send the followin
   <td>Run command in "Command" field, if any, with topic and payload as arguments.</td>
  </tr>
 <th colspan="6">Cmd/Trig = Trigger, Topic Type = Standard, All</th>
+ <tr>
+  <th>Flag/Var</th>
+  <th>Var as Flag</th>
+  <th>Use 2 Vars</th>
+  <th>Macro</th>
+  <th>Payload</th>
+  <th>Action</th>
+ </tr>
  <tr>
   <td align="center">-</td>
   <td align="center">-</td>
@@ -329,6 +289,14 @@ The following Table describes the Action when External Devices send the followin
   <td>Same Actions as <b>Cmd/Trig = None</b>.</td>
  </tr>
 <th colspan="6">Cmd/Trig = Trigger, Topic Type = Standard, On/Off</th>
+ <tr>
+  <th>Flag/Var</th>
+  <th>Var as Flag</th>
+  <th>Use 2 Vars</th>
+  <th>Macro</th>
+  <th>Payload</th>
+  <th>Action</th>
+ </tr>
  <tr>
   <td align="center">-</td>
   <td align="center">-</td>
@@ -372,6 +340,14 @@ The following Table describes the Action when External Devices send the followin
   <td>Same Actions as <b>Cmd/Trig = None</b>.</td>
  </tr>
 <th colspan="6">Cmd/Trig = Trigger, Topic Type = Custom</th>
+ <tr>
+  <th>Flag/Var</th>
+  <th>Var as Flag</th>
+  <th>Use 2 Vars</th>
+  <th>Macro</th>
+  <th>Payload</th>
+  <th>Action</th>
+ </tr>
  <tr>
   <td align="center">-</td>
   <td align="center">-</td>
