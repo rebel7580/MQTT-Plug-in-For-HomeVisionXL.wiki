@@ -14,7 +14,7 @@ MQTT - Tips for Interfacing HomeVision with Home Assistant
 This help discussing ways to connect Home Assistant to your HomeVision controller running HomeVisionXL.
 Emphasis is primarily on using MQTT as the connecting method and assumes you have an MQTT broker running in your system.
 <h2>Basics of the HomeVisionXL MQTT plug-in</h2>
-First let's go over the basics. The MQTT plug-in provides support for monitoring and controlling of both HomeVision "internal" objects like x10, lights, flags, etc. via MQTT, and "External" devices such as ESP8266 based products running [[Tasmota|https://tasmota.github.io/docs/]]
+First let's go over the basics. The MQTT plug-in provides support for monitoring and controlling of both HomeVision "internal" objects like x10, lights, flags, etc. via MQTT, and "External" devices such as ESP8266 based products running 
 <a href="https://tasmota.github.io/docs/">Tasmota</a>
 software.
 This Help doesn't go into all the details of the MQTT plug-in. See
