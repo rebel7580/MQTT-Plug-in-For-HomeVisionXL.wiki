@@ -1,20 +1,24 @@
+!<--
 <html><head><title>
 MQTT - How to Use Home Assistant Auto Discovery
-</title></head>
+</title>
+<link rel="prev" href="index">
+<link rel="next" href="HomeVision and Home Assistant">
+</head>
 <body>
+ -->
 <font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
 <br>
 <br>
-
 <h1>Manual Method</h1>
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
-   hvObjectDiscovery {-noid} {-nous} {-retain} <i>add</i> {<i>object_type</i> {<i>id1 id2 ...</i>}}
+ hvObjectDiscovery {-noid} {-nous} {-retain} <i>add</i> {<i>object_type</i> {<i>id1 id2 ...</i>}}
 </pre>
-
+<ul>
+<li>
 <i>-noid</i> is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the entity name. Default: include the id. The object ID is still used in <i>unique_id</i> and other identifiers to ensure unique entries there.
 <br><br>
-<ul>
 <li>
 <i>-nous</i> is optional. If present, replace underscores with spaces in the entity name. Default: include any underscores as-is.
 <li>
@@ -28,16 +32,16 @@ The MQTT Plug-in contains a public procedure to do discovery:
 </ul>
 If <i>object_type</i> is not present, then it will discover (or remove) all objects (those that are in the "Int Objects" list, NOT all of your defined objects!). If you want to limit discovery or removal to one object type, put that type here. Valid object_types are x10, light, var, flag, flag_b, input, output, analog, temp, ir, hvac.
 Also works for Caseta switches if you have the Caseta plug-in running. Use "caseta" as the object_type.
-
+<br><br>
 Note: "flag_b" generates a flag as a <i>binary_sensor</i>. "flag" does a <i>switch</i>. You can run discovery on a flag for both types (separately of course). Discovery in this case will generate different <i>unique_IDs</i> and <i>names</i> for each type. There may be a need to have the same flag appear as both (although I don't have a use case for it!)
-
+<br><br>
 If you want to further limit to only certain IDs within a type, list the IDs (the **numeric form**, NOT the letter/number form).
-
+<br><br>
 For sensor and binary_sensor, if "dc:<i>device_class</i>" is found in the HomeVisionXL Description field of the var, flag (flag_b), input, or temp (DTS),
 "device_class" attribute will be created with <i>device_class</i> as its value. No validation is made to make sure <i>device_class</i> is a valid "device_class" for the object, and may produce unknown behavior in Home Assistant if invalid.
-
+<br><br>
 Examples:
-
+<br><br>
    Discover all objects:
 <pre>
        hvObjectDiscovery 1
@@ -76,9 +80,8 @@ Examples:
 The MQTT plug-in supports a User Interface for Discovery.
 Because this is a feature that most users won't need, and for those who do use it, it is likely a one-time or seldom used feature, it is accessed by a normally "hidden" tab.
 To Activate the Discovery feature, open the MQTT configuration screen, hover your mouse anywhere on the screen, then press F4. You should see a new "Discovery" tab appear. Alternately pressing F4 will cause the Discovery tab to appear/disappear.
-## Using the Built-in Method
+<h2>Using the Built-in Method</h2>
 Comments about object types, etc. in the above section also apply here.
-
 <ul>
 <li>
 Select "Object Type". Select "All" to discover all objects (those that are in the "Int Objects" list, NOT all of your HomeVisionXL defined objects!)
@@ -97,7 +100,6 @@ Check "Retain Flag for HA published msgs?" to have Home Assistant set the retain
 Click "Run" when all selections are complete. If you have the Debug plug-in running, you will see messages for each object selected. This is particularly useful when "Test" is selected.
 </ul>
 Discovery tab visibility as well as the selection of settings on the Discovery screen are **volatile**; they are not saved when the plug-in is shut down, unlike other plug-in settings.
-
 <h1>Notes</h1>
 <ul>
 <li>
@@ -129,7 +131,7 @@ The entity id will be:
 </pre>
 <li>
 Other plug-ins that support devices that can be discovered (like the caseta plug-in) must create a "haObjectDiscovery" procedure that creates calls to the MQTT plug-in's "sendDiscovery" procedure for each device to be discovered.
-
+<br><br>
 Example: 
 <pre>
     hvImport sendDiscovery
@@ -142,6 +144,5 @@ Example:
 </pre>
 <li>
 For each object type, MQTT Discovery creates a separate "device" that groups all entities created for that type.
- Device names will be "HomeVision {Object_type}"
-
+Device names will be "HomeVision {Object_type}"
 </ul>
