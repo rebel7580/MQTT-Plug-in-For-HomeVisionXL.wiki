@@ -1,7 +1,10 @@
-<head><title>
+<html><head><title>
 MQTT Tips for Interfacing HomeVision with Home Assistant
 </title></head>
-
+<body>
+<font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
+<br>
+<br>
 <h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 
 <h1>Tips for Interfacing HomeVision with Home Assistant</h1>
