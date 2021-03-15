@@ -1,6 +1,11 @@
-<!--
-<title>MQTT How to Use Home Assistant Auto Discovery</title>
--->
+<html><head><title>
+MQTT - How to Use Home Assistant Auto Discovery
+</title></head>
+<body>
+<font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
+<br>
+<br>
+
 <h1>Manual Method</h1>
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
@@ -9,16 +14,18 @@ The MQTT Plug-in contains a public procedure to do discovery:
 
 <i>-noid</i> is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the entity name. Default: include the id. The object ID is still used in <i>unique_id</i> and other identifiers to ensure unique entries there.
 <br><br>
+<ul>
+<li>
 <i>-nous</i> is optional. If present, replace underscores with spaces in the entity name. Default: include any underscores as-is.
-<br><br>
+<li>
 <i>-retain</i> is optional. If present, Home Assistant will publish command_topic messages with the retain flag set. Default: retain flag is not set.
-<br><br>
+<li>
 <i>add</i> is required:
  1 - for discovery,
  0 - for device removal (sends a message asking for the device to be removed from the entity list.)
  Any other number results in creating the message(s) and just displaying them in Debug, but NOT publishing.
  Good for testing that the procedure generates what you expect without actually sending anything.
-
+</ul>
 If <i>object_type</i> is not present, then it will discover (or remove) all objects (those that are in the "Int Objects" list, NOT all of your defined objects!). If you want to limit discovery or removal to one object type, put that type here. Valid object_types are x10, light, var, flag, flag_b, input, output, analog, temp, ir, hvac.
 Also works for Caseta switches if you have the Caseta plug-in running. Use "caseta" as the object_type.
 
