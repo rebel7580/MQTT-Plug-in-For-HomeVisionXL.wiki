@@ -1,15 +1,5 @@
-!<--
-<html><head><title>
-MQTT - How to Use Home Assistant Auto Discovery
-</title>
-<link rel="prev" href="index">
-<link rel="next" href="HomeVision and Home Assistant">
-</head>
+<html>
 <body>
- -->
-<font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
-<br>
-<br>
 <h1>Manual Method</h1>
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
