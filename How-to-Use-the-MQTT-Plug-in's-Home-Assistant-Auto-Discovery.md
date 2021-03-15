@@ -8,7 +8,6 @@ The MQTT Plug-in contains a public procedure to do discovery:
 <ul>
 <li>
 <i>-noid</i> is optional. If present, don't include the object ID (i.e.: A-10) at the beginning of the entity name. Default: include the id. The object ID is still used in <i>unique_id</i> and other identifiers to ensure unique entries there.
-<br><br>
 <li>
 <i>-nous</i> is optional. If present, replace underscores with spaces in the entity name. Default: include any underscores as-is.
 <li>
