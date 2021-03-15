@@ -14,8 +14,13 @@ MQTT - Tips for Interfacing HomeVision with Home Assistant
 This help discussing ways to connect Home Assistant to your HomeVision controller running HomeVisionXL.
 Emphasis is primarily on using MQTT as the connecting method and assumes you have an MQTT broker running in your system.
 <h2>Basics of the HomeVisionXL MQTT plug-in</h2>
-First let's go over the basics. The MQTT plug-in provides support for monitoring and controlling of both HomeVision "internal" objects like x10, lights, flags, etc. via MQTT, and "External" devices such as ESP8266 based products running [[Tasmota|https://tasmota.github.io/docs/]] software.
-This Help doesn't go into all the details of the MQTT plug-in. See [[MQTT Help|Help]] for that.
+First let's go over the basics. The MQTT plug-in provides support for monitoring and controlling of both HomeVision "internal" objects like x10, lights, flags, etc. via MQTT, and "External" devices such as ESP8266 based products running [[Tasmota|https://tasmota.github.io/docs/]]
+<a href="https://tasmota.github.io/docs/">Tasmota</a>
+software.
+This Help doesn't go into all the details of the MQTT plug-in. See
+[[MQTT Help|Help]]
+<a href="index.html">MQTT Help</a>
+for that.
 <h3>How the MQTT plug-in Handles Internal Objects</h3>
 The MQTT plug-in exposes internal objects to the MQTT system by <i>publishing</i> STATE topics to report an object's state and by <i>subscribing</i> to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
 
@@ -43,7 +48,7 @@ or
 <pre>stat/topic/RESULT {"POWER":"ON","Dimming":"100}</pre>
 
 The MQTT plug-in can respond to these STATE messages in a number of ways, such as changing flags or variables, running macros, executing procedures, or any combination of these. 
-
+<br><br>
 An external device can be controlled by sending an MQTT message like this:
 
 <pre>cmnd/topic/POWER ON 50</pre>
@@ -52,12 +57,14 @@ It's important to keep in mind that the above are examples, and there is signifi
 <h2>MQTT Auto Discovery</h2>
 <i>Prototype only. Not available in official releases yet.</i>
 
-(You can find out more about how to run Discovery here: [How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery).)
-
+(You can find out more about how to run Discovery here:
+[How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery)
+.)
+<a href="HomeVision Discovery How-to.html">How to Use the MQTT Plug-in's Home Assistant Auto Discovery</a><br>
+<br><br>
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
 Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir, hvac and caseta.
 Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See <a href="#Variables">Variable Options</a> in the <a href="#Other">Other Tips</a> section for more information.
-
 <br>
 <br>
 An MQTT message is sent in the form:
@@ -69,16 +76,17 @@ homeassistant/{entity type}/{id}/config {payload}
 {id} is a unique id constructed from the MQTT plug-in's client ID and the object's ID. This assures a unique ID even if for some (probably very unlikely) reason another HomeVisionXL MQTT is running in your system.
 <br>
 {payload} is the required Home Assistant definition of elements for the entity.
-
+<br><br>
 For each object type, MQTT Discovery creates a separate "device" that groups all entities created for that type.
  Device names will be "HomeVision {Object_type}"
-
+<br><br>
 In these examples, it is assumed that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
-
+<br><br>
 The JSON formatted payload is expanded for readability.
-
+<br><br>
 The following entity types are created according to the Object type:
-<table border="1" cellspacing="0">
+<br><br>
+<table align="center" border="1" cellspacing="0">
  <tr>
   <th>HomeVision Object</th>
   <th>Entity type</th>
@@ -396,7 +404,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
 <h3>HVAC</h3>
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
 While the HVAC returns modes in Title case, the climate entity requires them in lower case. The mode_, hold_, and fan_ state_templates convert them to lower case. When Home Assistant sends commands to the HVAC, it sends in lower case, but the MQTT plug-in is case-insensitive on receive.
-
+<br><br>
 When HVAC status is sent from HomeVisionXL, "Fan" reports either "Auto" or "On". The "Auto" here conflicts with the mode ("HVAC") of "Auto". Since the fan keywords used to set the fan mode are "fanauto" and "fanon", these are defined as the <i>Fan_modes</i> items, and the <i>fan_mode_state_template</i> prepends "fan" to what it receives (either "Auto" or "On").
 
 <pre>
@@ -459,11 +467,11 @@ where <i>device_class</i> is a valid device class name for the sensor or binary 
 <h3 id="Variables">Variable Options</h3>
 Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
 For applications other than sensors, it is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
-
+<br><br>
 For a simple application of a variable, 
 create a slider that takes its value from a State message from HomeVisionXL and transmits back a new value if the slider is manually changed.
 This can be done by creating an "input number" entity (to create the slider) along with two automations. 
-
+<br><br>
 The easiest way to create the input_number entity in Home Assistant is Configuration->Helpers->Add Helper->Number.
 <br>
 There are blueprints for the two automations. You can get them into Home Assistant by Configuration->Blueprints->Import Blueprints and use the following URIs:
@@ -599,7 +607,7 @@ switch:
 You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
 It may be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
 They also can be used simply as additional macro space, <i>especially if put in the "Disabled" state</i>, where they normally won't run via a schedule or period.
-
+<br><br>
 To do this, in a virtual external device's "Configure Device" screen, select "Trigger" and set the "Trigger:" field to something like this:
 
 <pre>action: se run 3;</pre>
