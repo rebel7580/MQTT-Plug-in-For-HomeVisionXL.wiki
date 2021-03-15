@@ -1,6 +1,7 @@
-<!--
-<title>MQTT Tips for Interfacing HomeVision with Home Assistant</title>
--->
+<head><title>
+MQTT Tips for Interfacing HomeVision with Home Assistant
+</title></head>
+
 <h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 
 <h1>Tips for Interfacing HomeVision with Home Assistant</h1>
@@ -49,7 +50,8 @@ It's important to keep in mind that the above are examples, and there is signifi
 
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
 Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir, hvac and caseta.
-Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See <b>Variable Options</b>in the <b>Other Tips</b> section for more information.
+Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See <a href="#Variables">Variable Options</a> in the <a href="#Other">Other Tips</a> section for more information.
+
 <br>
 <br>
 An MQTT message is sent in the form:
@@ -228,10 +230,7 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 <h3>Variables</h3>
 Defined as "sensor" entities. 
 "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
-See <b>Variable Options</b>
-in the 
-<b>Other Tips</b>
-section for other uses of variables.
+See <a href="#Variables">Variable Options</a> in the <a href="#Other">Other Tips</a> section for other uses of variables.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_VA-145/config
 {
@@ -449,9 +448,9 @@ Note: For sensors and binary sensors, "device_class" can be set by placing the f
    dc:<i>device_class</i>
 </pre>
 where <i>device_class</i> is a valid device class name for the sensor or binary sensor. No checking is done to make sure the string is a valid device class. 
-<h2 id="#Other">Other Tips</h2>
+<h2 id="Other">Other Tips</h2>
 
-<h3 id="#Variable">Variable Options</h3>
+<h3 id="Variables">Variable Options</h3>
 Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
 For applications other than sensors, it is possible to include HomeVision variables as part of automations, so application-specific configurations could be done.
 
@@ -525,9 +524,11 @@ We can use these capabilities to enable Home Assistant to do these actions. The 
 First, in MQTT Configuration Ext Devices, set up an virtual external device with an appropriate descriptive topic and the ON and Off macros you want to run defined in the On and Off macro fields.
 <br><br>
 <p align="center">
-  <img src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
+  <img alt="HA_Outside_Deco_Config" src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
+<br>
+  <img alt="HA_Outside_Deco_Config" src="HA_Outside_Deco_Config.png">
 </p>
-
+<br><br>
 Next set up a switch in Home Assistant's <i>configuration.yaml</i> (Since this is an external device, you can't use MQTT discovery):
 <pre>
 - switch:
@@ -551,18 +552,23 @@ Using the same basic switch design as above, here are two other ways to do thing
 <b><i>Using triggers for different on/off complex actions:</i></b>
 <br><br>
 This one shows how to use standard ON/OFF triggers to execute actions more complex than just one macro each for ON and OFF. It uses a serial command to the <i>action plug-in</i> to run the macros, then a serial command to <i>custom plug-in</i> to control a candles object.
+<br><br>
 <p align="center">
-  <img src="https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png?raw=true"/>
+  <img alt="HA_Indoor_Deco_Config" src="https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png?raw=true"/>
+<br>
+  <img alt="HA_Indoor_Deco_Config" src="HA_Indoor_Deco_Config.png">
 </p>
 <br><br>
 <b><i>Using a single trigger for complex actions:</i></b>
 <br><br>
 This one shows using a single trigger (independent of ON/OFF) to send a series of IR commands. 
-
+<br><br>
 <p align="center">
-  <img src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
+  <img alt="HA_NBC_Config" src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
+<br>
+  <img alt="HA_NBC_Config" src="HA_NBC_Config.png">
 </p>
-
+<br><br>
 The compete trigger command (obscured in the screen shot) is:
 <pre>
 action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;
