@@ -1,3 +1,4 @@
+!<-- -->
 <html><head><title>
 MQTT - Tips for Interfacing HomeVision with Home Assistant
 </title>
@@ -18,7 +19,8 @@ First let's go over the basics. The MQTT plug-in provides support for monitoring
 <a href="https://tasmota.github.io/docs/">Tasmota</a>
 software.
 This Help doesn't go into all the details of the MQTT plug-in. See
-[[MQTT Help|Help]]
+!<-- [[MQTT Help|Help]]
+-->
 <a href="index.html">MQTT Help</a>
 for that.
 <h3>How the MQTT plug-in Handles Internal Objects</h3>
@@ -476,9 +478,9 @@ The easiest way to create the input_number entity in Home Assistant is Configura
 <br>
 There are blueprints for the two automations. You can get them into Home Assistant by Configuration->Blueprints->Import Blueprints and use the following URIs:
 <br><br>
-https://github.com/rebel7580/Home-Assistant/blob/master/get_variable.yaml
+<a href="https://github.com/rebel7580/Home-Assistant/blob/master/get_variable.yaml">https://github.com/rebel7580/Home-Assistant/blob/master/get_variable.yaml</a>
 <br>
-https://github.com/rebel7580/Home-Assistant/blob/master/set_variable.yaml
+<a href="https://github.com/rebel7580/Home-Assistant/blob/master/set_variable.yaml">https://github.com/rebel7580/Home-Assistant/blob/master/set_variable.yaml</a>
 <br><br>
 For each variable you want to expose in Home Assistant:
 <ul>
