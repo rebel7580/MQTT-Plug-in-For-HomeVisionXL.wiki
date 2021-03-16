@@ -390,7 +390,7 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
         }
 }
 </pre>
-### Analog Inputs
+<h3>Analog Inputs</h3>
 Defined as "sensor" entities. 
 "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
 <pre>
