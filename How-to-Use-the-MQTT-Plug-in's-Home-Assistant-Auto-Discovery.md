@@ -1,5 +1,18 @@
-<html>
+<!-- $Revision: 1.1 $ -->
+<!-- $Date: 2021/03/15 22:57:28 $ -->
+<!-- 
+<html><head><title>
+MQTT - How to Use Home Assistant Auto Discovery
+</title>
+<link rel="prev" href="index">
+<link rel="next" href="HomeVision and Home Assistant">
+</head>
+
 <body>
+<font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
+<br>
+<br>
+-->
 <h1>Manual Method</h1>
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
@@ -21,16 +34,21 @@ The MQTT Plug-in contains a public procedure to do discovery:
 </ul>
 If <i>object_type</i> is not present, then it will discover (or remove) all objects (those that are in the "Int Objects" list, NOT all of your defined objects!). If you want to limit discovery or removal to one object type, put that type here. Valid object_types are x10, light, var, flag, flag_b, input, output, analog, temp, ir, hvac.
 Also works for Caseta switches if you have the Caseta plug-in running. Use "caseta" as the object_type.
-<br><br>
+<br>
+<br>
 Note: "flag_b" generates a flag as a <i>binary_sensor</i>. "flag" does a <i>switch</i>. You can run discovery on a flag for both types (separately of course). Discovery in this case will generate different <i>unique_IDs</i> and <i>names</i> for each type. There may be a need to have the same flag appear as both (although I don't have a use case for it!)
-<br><br>
+<br>
+<br>
 If you want to further limit to only certain IDs within a type, list the IDs (the **numeric form**, NOT the letter/number form).
-<br><br>
+<br>
+<br>
 For sensor and binary_sensor, if "dc:<i>device_class</i>" is found in the HomeVisionXL Description field of the var, flag (flag_b), input, or temp (DTS),
 "device_class" attribute will be created with <i>device_class</i> as its value. No validation is made to make sure <i>device_class</i> is a valid "device_class" for the object, and may produce unknown behavior in Home Assistant if invalid.
-<br><br>
+<br>
+<br>
 Examples:
-<br><br>
+<br>
+<br>
    Discover all objects:
 <pre>
        hvObjectDiscovery 1
@@ -120,7 +138,8 @@ The entity id will be:
 </pre>
 <li>
 Other plug-ins that support devices that can be discovered (like the caseta plug-in) must create a "haObjectDiscovery" procedure that creates calls to the MQTT plug-in's "sendDiscovery" procedure for each device to be discovered.
-<br><br>
+<br>
+<br>
 Example: 
 <pre>
     hvImport sendDiscovery
