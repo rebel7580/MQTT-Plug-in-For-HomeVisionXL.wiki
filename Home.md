@@ -5,7 +5,7 @@
 
 ***
 ## Migration from NetIO
-[NetIO, Home-Assistant, and MQTT Dash Comparison](MQTT-Plug-in-For-HomeVisionXL/wiki/NetIO,-Home-Assistant,-and--MQTT-Dash-Comparisons)
+[[NetIO, Home-Assistant, and MQTT Dash Comparison|NetIO,-Home-Assistant,-and-MQTT-Dash-Comparisons]]
 ### Home Assistant
 * [[Tips for Interfacing HomeVision with Home Assistant|https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Tips-for-Interfacing-HomeVision-with-Home-Assistant]]
 * [How to Use the MQTT Plug-in's Home Assistant Auto Discovery](How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery)
