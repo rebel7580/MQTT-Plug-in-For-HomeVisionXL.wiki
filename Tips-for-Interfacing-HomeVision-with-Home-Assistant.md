@@ -1,5 +1,5 @@
-<!-- $Revision: 1.17 $ -->
-<!-- $Date: 2015/02/08 22:35:01 $ -->
+<!-- $Revision: 1.2 $ -->
+<!-- $Date: 2021/03/15 23:58:55 $ -->
 <!-- 
 <html><head><title>
 MQTT - Tips for Interfacing HomeVision with Home Assistant
