@@ -1,3 +1,14 @@
+
+## Revision : 1.99
+Date : 2021/3/14 22:2:33
+
+Description :
+- Add -exactstat option to mqttComm to always send a POWER stat regardless of power/result settings.
+- Add -nodim option to mqttComm to force no Dimming key in RESULTS.
+- Fix issues with running macros for external devices under various conditions.
+- Fix "off" problem for HVAC objects (did not respond to an "off" cpmmand.)
+- Add MQTT Home Assistant discovery
+
 ## Revision : 1.91
 Date : 2020/12/28 17:44:25
 
