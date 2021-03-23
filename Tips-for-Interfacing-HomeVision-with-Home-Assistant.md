@@ -153,6 +153,11 @@ The following entity types are created according to the Object type:
 <h3>X-10, Light Objects, Caseta</h3>
 Defined as "light" entities.
 For Caseta, the Caseta plug-in must be enabled. 
+<br>
+<br>
+Note: Actual discovery payloads for all of the following object examples may use abbreviated configuration variable names.
+<br>
+<br>
 <pre>
 homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
 {
