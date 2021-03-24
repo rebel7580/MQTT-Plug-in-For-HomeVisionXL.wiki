@@ -1,18 +1,37 @@
 <!-- $Revision: 1.1 $ -->
 <!-- $Date: 2021/03/15 22:57:28 $ -->
-<!-- 
-<html><head><title>
-MQTT - How to Use Home Assistant Auto Discovery
-</title>
+<!-- -->
+<html><head>
 <link rel="prev" href="index">
 <link rel="next" href="HomeVision and Home Assistant">
 </head>
-
 <body>
-<font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
-<br>
-<br>
--->
+
+<h1>Built-in Method</h1>
+The MQTT plug-in supports a User Interface for Discovery.
+Because this is a feature that most users won't need, and for those who do use it, it is likely a one-time or seldom used feature, it is accessed by a normally "hidden" tab.
+To activate the Discovery feature, open the MQTT configuration screen, hover your mouse anywhere on the screen, then press F4. You should see a new "Discovery" tab appear. Alternately pressing F4 will cause the Discovery tab to appear/disappear.
+<h2>Using the Built-in Method</h2>
+Comments about object types, etc. in the above section also apply here.
+<ul>
+<li>
+Select "Object Type". Select "All" to discover all objects (those that are in the "Int Objects" list, NOT all of your HomeVisionXL defined objects!)
+The "Choose Object(s)" list is NOT populated if you select "All" here.
+<li>
+If you selected an object type and want to further limit discovery to a subset of those objects, click on each one you want (ctrl-click for selecting more than one.) Otherwise, select "All". If you click on "All" AND also select other objects, only the selected objects will be discovered, not "All".
+Note: you can't select specific Caseta objects. All objects will be discovered. 
+<li>
+Select the discovery type: "Test", "Discover", UnDiscover".
+<li>
+Check "NO ID in Name?" to not include the object ID in the entity name. Same as the "-noid" option in the manual method.
+<li>
+Check "Underscore to space in Name?" to replace underscores with spaces in the entity name. Same as the "-nous" option in the manual method.
+<li>
+Check "Retain Flag for HA published msgs?" to have Home Assistant set the retain flag for "command_topic" messages it sends. Same as the "-retain" option in the manual method.
+<li>
+Click "Run" when all selections are complete. If you have the Debug plug-in running, you will see messages for each object selected. This is particularly useful when "Test" is selected.
+</ul>
+Discovery tab visibility as well as the selection of settings on the Discovery screen are **volatile**; they are not saved when the plug-in is shut down, unlike other plug-in settings.
 <h1>Manual Method</h1>
 The MQTT Plug-in contains a public procedure to do discovery:
 <pre>
@@ -77,42 +96,18 @@ Examples:
 <pre>
        hvObjectDiscovery 1 flag_b
 </pre>
-   Discover more than one but less than your total object types.
+   Discover more than one but less than your total object types. No ID or underscores in Name. 
    Add a new line for each type:
 <pre>
-      hvObjectDiscovery 1 flag
-      hvObjectDiscovery 1 x10
+      hvObjectDiscovery -noid -nous 1 flag 10
+      hvObjectDiscovery -noid -nous 1 x10 1 21 46
 </pre>
-<h1>Built-in Method</h1>
-The MQTT plug-in supports a User Interface for Discovery.
-Because this is a feature that most users won't need, and for those who do use it, it is likely a one-time or seldom used feature, it is accessed by a normally "hidden" tab.
-To Activate the Discovery feature, open the MQTT configuration screen, hover your mouse anywhere on the screen, then press F4. You should see a new "Discovery" tab appear. Alternately pressing F4 will cause the Discovery tab to appear/disappear.
-<h2>Using the Built-in Method</h2>
-Comments about object types, etc. in the above section also apply here.
-<ul>
-<li>
-Select "Object Type". Select "All" to discover all objects (those that are in the "Int Objects" list, NOT all of your HomeVisionXL defined objects!)
-<li>
-If you selected an object type and want to further limit discovery to a subset of those objects, click on each one you want (ctrl-click for selecting more than one.) Otherwise, select "All". If you click on "All" AND also select other objects, only the selected objects will be discovered, not "All".
-Note: you can't select specific Caseta objects. All objects will be discovered. 
-<li>
-Select the discovery type: "Test", "Discover", UnDiscover".
-<li>
-Check "NO ID in Name?" to not include the object ID in the entity name. Same as the "-noid" option in the manual method.
-<li>
-Check "Underscore to space in Name?" to replace underscores with spaces in the entity name. Same as the "-nous" option in the manual method.
-<li>
-Check "Retain Flag for HA published msgs?" to have Home Assistant set the retain flag for "command_topic" messages it sends. Same as the "-retain" option in the manual method.
-<li>
-Click "Run" when all selections are complete. If you have the Debug plug-in running, you will see messages for each object selected. This is particularly useful when "Test" is selected.
-</ul>
-Discovery tab visibility as well as the selection of settings on the Discovery screen are **volatile**; they are not saved when the plug-in is shut down, unlike other plug-in settings.
 <h1>Notes</h1>
 <ul>
 <li>
 Entities are created using the object's "Object Name", not its "topic".
 <li>
-If neither "NO ID in Name?" nor "Underscore to space in Name?" are checked, the entity "name" is constructed from the object's "ID" and "Object Name".
+If neither "NO ID in Name?" (or <i>-noid</i>) nor "Underscore to space in Name?" (or <i>-nous</i>) are checked, the entity "name" is constructed from the object's "ID" and "Object Name".
 <br>
 Example: 
 <pre>
@@ -128,7 +123,7 @@ If "NO ID in Name?" is checked, the entity "name" and id are constructed from th
 If "Underscore to space in Name?" is checked, underscores are replaced by spaces in the entity "name".
 Entity ids always replace spaces in the name with underscores, regardless of this setting.
 <br>
-Example: 
+Example ("NO ID in Name?"and "Underscore to space in Name?" both selected): 
 <pre>
     Garage Back Door
 </pre>
@@ -136,6 +131,9 @@ The entity id will be:
 <pre>
     light.garage_back_door
 </pre>
+<li>
+For each object type, MQTT Discovery creates a separate "device" that groups all entities created for that type.
+Device names will be "HomeVision {Object_type}"
 <li>
 Other plug-ins that support devices that can be discovered (like the caseta plug-in) must create a "haObjectDiscovery" procedure that creates calls to the MQTT plug-in's "sendDiscovery" procedure for each device to be discovered.
 <br>
@@ -150,7 +148,4 @@ Example:
         ...
     }
 </pre>
-<li>
-For each object type, MQTT Discovery creates a separate "device" that groups all entities created for that type.
-Device names will be "HomeVision {Object_type}"
 </ul>
