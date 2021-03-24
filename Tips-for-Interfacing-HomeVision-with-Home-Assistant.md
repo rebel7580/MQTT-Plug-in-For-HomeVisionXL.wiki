@@ -1,6 +1,6 @@
 <!-- $Revision: 1.2 $ -->
 <!-- $Date: 2021/03/15 23:58:55 $ -->
-<!-- 
+<!-- -->
 <html><head><title>
 MQTT - Tips for Interfacing HomeVision with Home Assistant
 </title>
@@ -9,7 +9,7 @@ MQTT - Tips for Interfacing HomeVision with Home Assistant
 </head>
 <body>
 <font size=12 color=#0000FF><b>Tips for Interfacing HomeVision with Home Assistant</b></font>
--->
+
 <!-- <h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 -->
 <h1>Overview</h1>
@@ -30,33 +30,45 @@ The MQTT plug-in exposes internal objects to the MQTT system by <i>publishing</i
 
 When an exposed internal object changes state, it typically produces one or two MQTT messages, depending on options chosen in "Settings":
 
-<pre>stat/topic/POWER ON</pre> 
+<pre>
+    stat/topic/POWER ON
+</pre> 
 
 and/or
 
-<pre>stat/topic/RESULT {"POWER":"ON","Dimming":"100}</pre>
+<pre>
+    stat/topic/RESULT {"POWER":"ON","Dimming":"100}
+</pre>
 
 An internal object can be controlled by sending an MQTT message like this:
 
-<pre>cmnd/topic/POWER ON 50</pre>
+<pre>
+    cmnd/topic/POWER ON 50
+</pre>
 
 <h3>How the MQTT plug-in Handles External Devices</h3>
 The MQTT plug-in can track the state of and control external devices by <i>subscribing</i> to STATE topics and <i>publishing</i> command messages. Only external devices included in the MQTT plug-in's "Ext Devices" configuration screen are monitored.
 
 When an external device changes state, it typically produces one or two MQTT messages, depending on device settings:
 
-<pre>stat/topic/POWER ON</pre> 
+<pre>
+    stat/topic/POWER ON
+</pre> 
 
 or
 
-<pre>stat/topic/RESULT {"POWER":"ON","Dimming":"100}</pre>
+<pre>
+    stat/topic/RESULT {"POWER":"ON","Dimming":"100}
+</pre>
 
 The MQTT plug-in can respond to these STATE messages in a number of ways, such as changing flags or variables, running macros, executing procedures, or any combination of these. 
 <br>
 <br>
 An external device can be controlled by sending an MQTT message like this:
 
-<pre>cmnd/topic/POWER ON 50</pre>
+<pre>
+    cmnd/topic/POWER ON 50
+</pre>
 
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
 <h2>MQTT Auto Discovery</h2>
@@ -72,9 +84,9 @@ Valid object types are x10, light, var, flag, flag_b input, output, analog, temp
 Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See <a href="#Variables">Variable Options</a> in the <a href="#Other">Other Tips</a> section for more information.
 <br>
 <br>
-An MQTT message is sent in the form:
+An MQTT discovery message is sent in the form:
 <pre>
-homeassistant/{entity type}/{id}/config {payload}
+    homeassistant/{entity type}/{id}/config {payload}
 </pre>
 {entity type} is a Home Assistant defined entity.
 <br>
@@ -87,12 +99,6 @@ For each object type, MQTT Discovery creates a separate "device" that groups all
  Device names will be "HomeVision {Object_type}"
 <br>
 <br>
-In these examples, it is assumed that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
-<br>
-<br>
-The JSON formatted payload is expanded for readability.
-<br>
-<br>
 The following entity types are created according to the Object type:
 <br>
 <br>
@@ -100,64 +106,89 @@ The following entity types are created according to the Object type:
 <table border="3" cellspacing="0">
  <tr>
   <th>HomeVision Object</th>
-  <th>Entity type</th>
+  <th>Entity Type</th>
+  <th>Device Name</th>
  </tr>
  <tr>
   <td align="center">X-10, Light, Caseta:
   Dimming capable</td>
   <td align="center">light</td>
+  <td>HomeVisionXL X10
+  <br>HomeVisionXL Light
+  <br>HomeVisionXL Caseta</td>
  </tr>
  <tr>
   <td align="center">X-10, Caseta:
   Appliance or switch module</td>
   <td align="center">switch</td>
+  <td>HomeVisionXL X10
+  <br>HomeVisionXL Caseta</td>
  </tr>
  <tr>
   <td align="center">Flag</td>
   <td align="center">switch</td>
+  <td>HomeVisionXL Flag</td>
  </tr>
  <tr>
   <td align="center">Flag_b</td>
   <td align="center">binary_sensor</td>
+  <td>HomeVisionXL Flag_b</td>
  </tr>
  <tr>
   <td align="center">Variable</td>
   <td align="center">sensor</td>
+  <td>HomeVisionXL Var</td>
  </tr>
  <tr>
   <td align="center">IR</td>
   <td align="center">switch</td>
+  <td>HomeVisionXL Ir</td>
  </tr>
  <tr>
   <td align="center">Input</td>
   <td align="center">binary_sensor</td>
+  <td>HomeVisionXL Input</td>
  </tr>
  <tr>
   <td align="center">Output</td>
   <td align="center">switch</td>
+  <td>HomeVisionXL Output</td>
  </tr>
  <tr>
   <td align="center">Analog Input</td>
   <td align="center">sensor</td>
+  <td>HomeVisionXL Analog</td>
  </tr>
   <tr>
   <td align="center">DTS (temp)</td>
   <td align="center">sensor</td>
+  <td>HomeVisionXL Temp</td>
  </tr>
   <tr>
   <td align="center">HVAC</td>
   <td align="center">climate</td>
+  <td>HomeVisionXL Hvac</td>
  </tr>
  </table>
  </div>
+<br>
+<br>
+Auto Discovery assumes that in MQTT Configuration "Settings", the "State Response" settings are all checked, and "Response uses OFF/ON" are all checked.
+<i>Changing these settings will likely result in Discovered entities not working as expected.</i>
+<br>
+<br>
+Auto Discovery does use the "Command Prefix", "State Prefix" and "Power Postfix" settings, and works with Object topics in any of the six standard topic templates: &lt;T&gt;, &gt;T&lt;, &lt;&gt;T, T&lt;&gt;, &gt;&lt;T, T&gt;&lt;. [revision 1.100 or later.]
+<br>
+<br>
+The JSON formatted payload is expanded for readability.
+<br>
+<br>
+Note: Actual discovery payloads may use abbreviated configuration variables.
+<br>
+<br>
 <h3>X-10, Light Objects, Caseta</h3>
 Defined as "light" entities.
 For Caseta, the Caseta plug-in must be enabled. 
-<br>
-<br>
-Note: Actual discovery payloads for all of the following object examples may use abbreviated configuration variable names.
-<br>
-<br>
 <pre>
 homeassistant/light/HVXLb1d0d912ed315aad_C-9/config
 {
@@ -357,7 +388,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
         }
 }
 </pre>
-These IR entities can also be used in Buttons, which makes a little more sense UI-wise. This can be added manually in the UI, which will create a button object like this:
+IR entities can also be used in Buttons, which makes a little more sense UI-wise. These can be added manually in the UI, which will create a button object like this:
 <pre>
       - type: button
         tap_action:
@@ -423,7 +454,6 @@ While the HVAC returns modes in Title case, the climate entity requires them in 
 <br>
 <br>
 When HVAC status is sent from HomeVisionXL, "Fan" reports either "Auto" or "On". The "Auto" here conflicts with the mode ("HVAC") of "Auto". Since the fan keywords used to set the fan mode are "fanauto" and "fanon", these are defined as the <i>Fan_modes</i> items, and the <i>fan_mode_state_template</i> prepends "fan" to what it receives (either "Auto" or "On").
-
 <pre>
 homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
 {
@@ -618,7 +648,8 @@ This one shows using a single trigger (independent of ON/OFF) to send a series o
 <br>
 The compete trigger command (obscured in the screen shot) is:
 <pre>
-action: ir transmit 28 1,ir transmit 114 1,wait for 500,ir transmit 116 1,wait for 500,ir transmit 110 1;
+    action: ir transmit 28 1,ir transmit 114 1,wait for 500,
+            ir transmit 116 1,wait for 500,ir transmit 110 1;
 </pre>
 In this example, IR is used, but with a virtual external device to allow for more complex command execution. Consequently, a switch should be added manually to your <i>configuration.yaml</i>. Here is what the switch code would look like:
 
@@ -644,7 +675,9 @@ They also can be used simply as additional macro space, <i>especially if put in 
 <br>
 To do this, in a virtual external device's "Configure Device" screen, select "Trigger" and set the "Trigger:" field to something like this:
 
-<pre>action: se run 3;</pre>
+<pre>
+    action: se run 3;
+</pre>
 
 which will run Scheduled Event #3.
 <h3>Running Other Objects</h3>
