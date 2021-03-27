@@ -15,10 +15,10 @@ First let's go over the basics. The MQTT plug-in provides support for monitoring
 <a href="https://tasmota.github.io/docs/">Tasmota</a>
 software.
 This Help doesn't go into all the details of the MQTT plug-in. See
-<!--
 [[MQTT Help|Help]]
--->
+<!--
 <a href="index.html">MQTT Help</a>
+-->
 for that.
 <h3>How the MQTT plug-in Handles Internal Objects</h3>
 The MQTT plug-in exposes internal objects to the MQTT system by <i>publishing</i> STATE topics to report an object's state and by <i>subscribing</i> to COMMAND topics that can control the internal object. Only internal objects included in the MQTT plug-in's "Int Objects" configuration screen are exposed.
@@ -68,10 +68,7 @@ An external device can be controlled by sending an MQTT message like this:
 It's important to keep in mind that the above are examples, and there is significant variation in how all this is done, which can be taken advantage of when interfacing with Home Assistant. For Home Assistant, this means that **virtual** external devices can be created and used to cause actions in HomeVision.
 <h2>MQTT Auto Discovery</h2>
 You can find out more about how to run Discovery here:
-<!--
 [[How to Use the MQTT Plug-in's Home Assistant Auto Discovery.|How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery]]
--->
-<a href="HomeVision Discovery How-to.html">How to Use the MQTT Plug-in's Home Assistant Auto Discovery.</a><br>
 <br>
 <br>
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
@@ -679,10 +676,7 @@ which will run Scheduled Event #3.
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
 However the idea can be extended to virtually all items in HomeVisionXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
 In an extreme case, the trigger could be just "%M", in which case Home Assistant would put in the payload the complete trigger string to execute. See
-<!--
 [[Triggers|Help#triggers]] in [[MQTT Help|Help]]
--->
-Triggers in <a href="index.html">MQTT Help</a>
 for more details.
 <h3>Refreshing HomeVision Objects</h3>
 There may be instances (like restarting Home Assistant) where the current status of HomeVision objects is not reflected by Home Assistant. The MQTT plug-in provides a special topic to force all listed objects to report their status: 
