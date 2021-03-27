@@ -1,14 +1,9 @@
-<!-- $Revision: 1.2 $ -->
-<!-- $Date: 2021/03/15 23:58:55 $ -->
+<!-- $Revision: 1.3 $ -->
+<!-- $Date: 2021/03/27 20:35:37 $ -->
 <!-- -->
-<html><head><title>
-MQTT - Tips for Interfacing HomeVision with Home Assistant
-</title>
-<link rel="prev" href="index">
-<link rel="next" href="HomeVision Discovery How-to">
+<html><head>
 </head>
 <body>
-<font size=12 color=#0000FF><b>Tips for Interfacing HomeVision with Home Assistant</b></font>
 
 <!-- <h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 -->
@@ -80,7 +75,8 @@ You can find out more about how to run Discovery here:
 <br>
 <br>
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
-Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir, hvac and caseta.
+Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir and hvac.
+Other plug-ins that support objects that can be discovered can add object types.
 Due to the complexities of proper handling of variables, they are included in discovery as sensors (read-only). More complex variable handling must be done manually. See <a href="#Variables">Variable Options</a> in the <a href="#Other">Other Tips</a> section for more information.
 <br>
 <br>
@@ -95,7 +91,7 @@ An MQTT discovery message is sent in the form:
 {payload} is the required Home Assistant definition of elements for the entity.
 <br>
 <br>
-For each object type, MQTT Discovery creates a separate "device" that groups all entities created for that type.
+For each object type, MQTT Discovery can create a separate "device" that groups all entities created for that type.
  Device names will be "HomeVision {Object_type}"
 <br>
 <br>
@@ -177,13 +173,13 @@ Auto Discovery assumes that in MQTT Configuration "Settings", the "State Respons
 <i>Changing these settings will likely result in Discovered entities not working as expected.</i>
 <br>
 <br>
-Auto Discovery does use the "Command Prefix", "State Prefix" and "Power Postfix" settings, and works with Object topics in any of the six standard topic templates: &lt;T&gt;, &gt;T&lt;, &lt;&gt;T, T&lt;&gt;, &gt;&lt;T, T&gt;&lt;. [revision 1.100 or later.]
+Auto Discovery does use the "Command Prefix", "State Prefix" and "Power Postfix" settings, and works with Object topics in any of the six standard topic templates: &lt;T&gt;, &gt;T&lt;, &lt;&gt;T, T&lt;&gt;, &gt;&lt;T, T&gt;&lt;.
 <br>
 <br>
 The JSON formatted payload is expanded for readability.
 <br>
 <br>
-Note: Actual discovery payloads may use abbreviated configuration variables.
+Note: Actual discovery payloads may use abbreviated configuration variable names.
 <br>
 <br>
 <h3>X-10, Light Objects, Caseta</h3>
@@ -403,8 +399,7 @@ IR entities can also be used in Buttons, which makes a little more sense UI-wise
           action: none
 </pre>
 <h3>Digital Temperature Sensors</h3>
-Defined as "sensor" entities.  "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note. If the "device_class" word is followed by a "-F" or "-C", "unit_of_measurement" is set to "F" or "C" accordingly. Otherwise it is set to "F".
-If no device class is found in the Description, then "device_class" is set to "temperature" and "unit_of_measurement" is set to F.
+Defined as "sensor" entities. "device_class" is set if found in the input's "Description" field. If no device class is found in the Description, then "device_class" is set to "temperature". Must be a valid sensor device class. See Note. If the "device_class" word is followed by a "-F" or "-C", "unit_of_measurement" is set to "F" or "C" accordingly. Otherwise it is set to the value specified in HomeVisionXL's Settings->Temperature Scale.
 Sensors do not have a "retain" option.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_TE-0/config
@@ -503,7 +498,7 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         }
 }
 </pre>
-Note: For sensors and binary sensors, "device_class" can be set by placing the following in the Object's Description field in HomeVisionXL.
+Note: For sensors and binary sensors, "device_class" can be set by placing the following somewhere in the Object's Description field in HomeVisionXL.
 (Other text is allowed in the Description as well.)
 <pre>
    dc:<i>device_class</i>
@@ -582,7 +577,7 @@ automation myvars:
 
 </pre>
 <h3>Running Macros, Setting Flags and Variables and Executing Other Actions.</h3>
-The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, an number of actions can be done.
+The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, a number of actions can be done.
 We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
 <br>
 <br>
@@ -613,7 +608,7 @@ Next set up a switch in Home Assistant's <i>configuration.yaml</i> (Since this i
     state_off: "OFF"
     qos: 1
 </pre>
-Note that <i>command_topic</i>and the <i>state_topic</i> are the same. Since HomeVisionXL responds to state messages to execute actions, Home Assistant must send a "stat" message to the MQTT plug-in. Home Assistant also will listen to the <i>state_topic</i>, so will hear its own message an assure that the switch is in the correct state.
+Note that <i>command_topic</i> and the <i>state_topic</i> are the same. Since HomeVisionXL responds to state messages to execute actions, Home Assistant must send a "stat" message to the MQTT plug-in. Home Assistant also will listen to the <i>state_topic</i>, so will hear its own message an assure that the switch is in the correct state.
 
 Lastly, add in a switch to your UI.
 
@@ -682,7 +677,7 @@ To do this, in a virtual external device's "Configure Device" screen, select "Tr
 which will run Scheduled Event #3.
 <h3>Running Other Objects</h3>
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
-However the idea can be extended to virtually all items in HomeVisonXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
+However the idea can be extended to virtually all items in HomeVisionXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
 In an extreme case, the trigger could be just "%M", in which case Home Assistant would put in the payload the complete trigger string to execute. See
 <!--
 [[Triggers|Help#triggers]] in [[MQTT Help|Help]]
