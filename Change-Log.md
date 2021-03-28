@@ -3,7 +3,7 @@ Date : 2021/3/27 19:36:59
 
 Description :
 - Discovery now uses "Command Prefix", "State Prefix" and "Power Postfix" from "Settings" to build topics instead of hard-coding these values.
-- Discovery now detects all versions of standard topic templates, not just <T>.
+- Discovery now detects all versions of standard topic templates, not just &lt;T&gt;.
 - Added checkbox to control whether an object's entity is included in a object type device in Home Assistant.
 - Use abbreviations for discovery variables to minimize size of discovery payloads.
 - Other plug-ins that have discoverable devices (like Caseta) are no longer hard-coded in the Object Type list.
