@@ -687,7 +687,7 @@ or
     cmnd/homevision/POWER                empty or "?"
 </pre>
 If you have this issue, you may want to consider adding a button to send this message, or create an automation to issue the command at an appropriate time.
-### Retain Option for Objects
+<h3>Retain Option for Objects</h3>
 You may also want to consider, as a possible alternative to the previous, whether to enable "retain" for objects that are tracked by Home Assistant.
 This should allow Home Assistant to automatically pick up status via the MQTT broker's retained messages feature.
 "Retain" is an option in the MQTT plug-in's <i>Configure Object</i> screen.
