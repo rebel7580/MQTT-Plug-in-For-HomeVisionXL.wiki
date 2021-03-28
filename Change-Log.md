@@ -1,4 +1,18 @@
+## Revision : 1.102
+Date : 2021/3/27 19:36:59
 
+Description :
+- Discovery now uses "Command Prefix", "State Prefix" and "Power Postfix" from "Settings" to build topics instead of hard-coding these values.
+- Discovery now detects all versions of standard topic templates, not just <T>.
+- Added checkbox to control whether an object's entity is included in a object type device in Home Assistant.
+- Use abbreviations for discovery variables to minimize size of discovery payloads.
+- Other plug-ins that have discoverable devices (like Caseta) are no longer hard-coded in the Object Type list.
+  Each such plug-in can now communicate its Object Type and corresponding device list to the MQTT plug-in,
+  allowing for partial discovery selection of that type's devices.
+- Use HomeVisionXL's "Temperature Scale" for unit_of_measurement for temp(DTS) objects.
+- Fix bug where wrong object assigned to the DTS/temp update hook, causing DTS updates to be missed.
+- Fix bug when copying HVAC name to topic.
+- mqttReady proc now sends Normal Disconnect when plug-in disconnects from MQTT server.
 ## Revision : 1.99
 Date : 2021/3/14 22:2:33
 
