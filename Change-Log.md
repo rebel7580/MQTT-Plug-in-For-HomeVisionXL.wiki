@@ -1,3 +1,11 @@
+## Revision : 1.103
+Date : 2021/4/6 17:54:9
+
+Description :
+- Fix error in Config screen if no external discoverable devices present.
+- Safeguard against LWT flag being null.
+- Don't show MQTT PINGREQ and RINGRESP in debug.
+
 ## Revision : 1.102
 Date : 2021/3/27 19:36:59
 
@@ -13,6 +21,7 @@ Description :
 - Fix bug where wrong object assigned to the DTS/temp update hook, causing DTS updates to be missed.
 - Fix bug when copying HVAC name to topic.
 - mqttReady proc now sends Normal Disconnect when plug-in disconnects from MQTT server.
+
 ## Revision : 1.99
 Date : 2021/3/14 22:2:33
 
