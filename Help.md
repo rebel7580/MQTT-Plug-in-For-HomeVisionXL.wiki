@@ -120,9 +120,11 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 <br>
 HomeVision objects <i>subscribe</i> to command topics so that external entities can control them.
-For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_int.html">Object Actions</a>
-<!-- [[Help: Object Actions|Help:-Object-Actions]]
+For a full list of Actions based on the received topic and payload, see 
+<!-- <a href="MQTT_Actions_int.html">Object Actions</a>
 -->
+[[Help: Object Actions|Help:-Object-Actions]]
+
 <h3>Standard State Topic</h3>
 For each external device, the plug-in <i>subscribes</i> to the following topic (assuming "&lt;<i>topic</i>&gt; in the "Topic" field):
 <pre>
@@ -131,9 +133,9 @@ For each external device, the plug-in <i>subscribes</i> to the following topic (
 </pre>
 When a POWER topic is received, the plug-in looks for a message of "on" or "off" and takes action according to the device's settings in the <b>Ext Devices Tab</b>.
 For a full list of Actions based on the received topic and payload, see
-<a href="MQTT_Actions_ext.html">External Device Actions</a>.
-<!-- [[Help: External Device Actions|Help:-External-Device-Actions]]
--->
+<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a> -->
+[[Help: External Device Actions|Help:-External-Device-Actions]]
+.
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the object's new state.
@@ -466,7 +468,8 @@ However, responses to this command are determined by the affected objects' setti
 </ul>
 <h2>Responding to External Device State Changes</h2>
 Refer to 
-<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a>-->
+<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a>
+-->
 [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 for responses to received messages.
 <br>
