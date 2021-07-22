@@ -1168,7 +1168,7 @@ Typical use:
     }
 </pre>
 <h3>MQTT Discovery for Home Assistant</h3>
-<--!
+<!--
 <a href="HomeVision and Home Assistant.html">Tips for Interfacing HomeVision with Home Assistant</a>
 <br>
 <a href="HomeVision Discovery How-to.html">How to Use Home Assistant Auto Discovery</a>
