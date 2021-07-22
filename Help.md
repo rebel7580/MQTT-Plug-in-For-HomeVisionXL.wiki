@@ -1,8 +1,13 @@
-<!-- $Revision: 1.25 $ -->
-<!-- $Date: 2020/10/23 19:54:39 $ -->
+<!-- $Revision: 1.29 $ -->
+<!-- $Date: 2021/07/22 21:55:08 $ -->
 <html>
-<h1>MQTT Client Plug-in</h1>
+<head>
+<title>
+MQTT Client Plug-in
+</title>
+</head>
 <body>
+<font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
@@ -115,12 +120,9 @@ An empty payload requests the device to publish its state without changing the s
 <br>
 <br>
 HomeVision objects <i>subscribe</i> to command topics so that external entities can control them.
-For a full list of Actions based on the received topic and payload, see 
-<!--
-<a href="MQTT_Actions_int.html">Object Actions</a>
+For a full list of Actions based on the received topic and payload, see <a href="MQTT_Actions_int.html">Object Actions</a>
+<!-- [[Help: Object Actions|Help:-Object-Actions]]
 -->
-[[Help: Object Actions|Help:-Object-Actions]]
-
 <h3>Standard State Topic</h3>
 For each external device, the plug-in <i>subscribes</i> to the following topic (assuming "&lt;<i>topic</i>&gt; in the "Topic" field):
 <pre>
@@ -129,16 +131,14 @@ For each external device, the plug-in <i>subscribes</i> to the following topic (
 </pre>
 When a POWER topic is received, the plug-in looks for a message of "on" or "off" and takes action according to the device's settings in the <b>Ext Devices Tab</b>.
 For a full list of Actions based on the received topic and payload, see
-<!-- 
 <a href="MQTT_Actions_ext.html">External Device Actions</a>.
+<!-- [[Help: External Device Actions|Help:-External-Device-Actions]]
 -->
-[[Help: External Device Actions|Help:-External-Device-Actions]]
-
 <br>
 <br>
 When an internal object changes state, the plug-in will <i>publish</i> a state message to indicate the object's new state.
 <h3>RESULT State Topic</h3>
-Certain devices, i.e., those running Tasmota software, usually produce both at POWER state messsage and a RESULT state message with the POWER info in a JSON formatted payload.
+Certain devices, i.e., those running Tasmota software, usually produce both at POWER state message and a RESULT state message with the POWER info in a JSON formatted payload.
 In fact, RESULT state messages can be sent from the device when many other actions occur.
 <br>
 <br>
@@ -466,9 +466,8 @@ However, responses to this command are determined by the affected objects' setti
 </ul>
 <h2>Responding to External Device State Changes</h2>
 Refer to 
-<a href="MQTT_Actions_ext.html">External Device Actions</a>
-<!-- [Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
--->
+<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a>-->
+[Help: External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 for responses to received messages.
 <br>
 <br>
@@ -532,11 +531,11 @@ X-10 and Custom Lights can be set to a level by using "on <i>level</i>". E.g.,
     mqtt: den on 50;
 </pre>
 The device <i>name</i> is case-insensitive when matching a device <i>name</i> in the Device list.
-The <i>command</i> portion is converted to lower case before being sent.
+The <i>command</i> portion is sent as-is, case-wise.
 <br>
 <br>
 Note: Device <i>names</i> are limited to alphas, numbers and the underscore.
-<br>Note: While serial commands from the schedule work for internal objects as well as external devices, it may make more sense to just set the internal object directly in the schedule.
+<br>Note: While serial commands in the schedule can change the state of internal objects as well as external devices, it may make more sense to just set the internal object directly in the schedule.
 In either case, the plug-in will publish a state change topic if the state actually changed.
 <h3>NetIO</h3>
 MQTT devices can be controlled via NetIO using a "netioaction" command in the NetIO application.
@@ -550,7 +549,7 @@ the button's <i>sends</i> attribute would be set to:
 <br>
 <br>
 The device <i>name</i> is case-insensitive when matching a device <i>name</i> in the Device list.
-The <i>command</i> portion is converted to lower case before being sent.
+The <i>command</i> portion is sent as-is, case-wise.
 <br>
 <br>
 The state of the device can get retrieved by:
@@ -803,6 +802,8 @@ The following special character strings will cause substitutions for every occur
 <dd>Substitute the t<b>O</b>pic.</dd>
 <dt>%M</dt>
 <dd>Substitute the entire payload  (<b>M</b>essage) unmodified.
+<dt>%m</dt>
+<dd>Substitute the entire payload  (<b>m</b>essage), substituting single quotes for double quotes.
 <dt>%D</dt>
 <dd>Substitute the current <b>D</b>ate in the form YYYYMMDD.</dd>
 <dt>%T</dt>
@@ -829,6 +830,16 @@ Options: Standard, All.
  
 Trigger:
     write to file "filename%D" "%T: %O:%M"
+</pre>
+<br>
+<br>
+Write a daily log file, where the payload may have double quotes in it (i.e., a JSON string).
+In that case, the double quotes must be converted to single quotes to avoid confusing the "write to file" processing.
+<pre>
+Options: Standard, All.
+ 
+Trigger:
+    write to file "filename%D" "%T: %O:%m"
 </pre>
 <br>
 <i>The following examples require action plug-in version 1.3 or greater.</i>
@@ -888,7 +899,7 @@ The calling plug-in should import the command via:
 The <i>mqttComm</i> command has the following formats:
 <pre>
     mqttComm {-log} sub|unsub &lt;<i>topic</i>&gt;|<i>topic</i> <i>callback</i> 
-    mqttComm {-log -retain} stat|cmnd &lt;<i>topic</i>&gt;|<i>topic</i> {<i>payload</i>}
+    mqttComm {-exactstat -nodim -log -retain} stat|cmnd &lt;<i>topic</i>&gt;|<i>topic</i> {<i>payload</i>}
     mqttComm {-log -retain} pub <i>topic</i> {<i>payload</i>}
 </pre>
 <ul>
@@ -900,6 +911,8 @@ new versions of the command will allow (and ignore) a "type" argument.
 This argument is optional.
 <li>-retain: The sent message is retained by the broker.
 This argument is optional.
+<li>-exactstat: Sends a POWER stat response regardless of power/result settings.
+<li>-nodim: Don't include Dimming in a RESULT response.
 <li><i>topic</i>: Can either be enclosed in "&lt;&gt;" (or any of the other standard forms) or not. If a standard form is used, MQTT's standard prefixes and the Power post-fix will be added to create a full topic.
 Otherwise, a topic with neither "&lt;" nor "&gt;" is used as-is, without adding the standard pre- and post-fixes, essentially creating generic MQTT messages.
 If the topic contains spaces, the topic along with any "&lt;" or "&gt;",
@@ -958,9 +971,13 @@ The mqttComm proc returns 1 for a successful operation.
 Examples:
 <pre>
     mqttComm sub &lt;utilityroom&gt; cascallback       subscribes to cmnd/utilityroom/POWER with callback cascallback
+    mqttComm unsub stat/utilityroom/power mycallback  unsubscribes to stat/utilityroom/power with callback mycalback
     mqttComm cmnd &lt;utilityroom&gt; on               publishes cmnd/utilityroom/POWER on
-    mqttComm stat &lt;utilityroom&gt; on               publishes stat/utilityroom/POWER on
-    mqttComm unsub stat/utilityroom/power        unsubscribes to stat/utilityroom/power
+    mqttComm stat &lt;utilityroom&gt; on               publishes stat/utilityroom/POWER on and/or
+                                                           stat/utilityroom/RESULT {"POWER":"ON","Dimming":100}
+    mqttComm -nodim stat &lt;utilityroom&gt; on        publishes stat/utilityroom/POWER on and/or
+                                                           stat/utilityroom/RESULT {"POWER":"ON"}
+    mqttComm -exactstat stat &lt;utilityroom&gt; on    publishes stat/utilityroom/POWER on 
     mqttComm stat "cmnd/living room/state" on    publishes cmnd/living room/state on
     mqttComm pub "cmnd/living room/state" on     publishes cmnd/living room/state on
 </pre>
@@ -1008,8 +1025,7 @@ If it needs to handle a number of very similar fulltopics, one callback that par
 <br>
 Either approach will work.
 <h3>Other Public Procedures Supplied/Called by the MQTT Plug-in</h3>
-<br>
-<br>
+
 <b>topicTemplate</b>
 <br>
 <br>
@@ -1122,8 +1138,8 @@ When the MQTT connection changes, the MQTT plug-in calls <i>mqttReady</i> like t
 </pre>
 <ul>
 <li>
-<i>status</i> is a list of either {connected} or {disconnected <i>reason</i>}.
-Possible values for reason are:
+<i>status</i> is a dict  of either {state connected} or {state disconnected reason <i>reason</i>}.
+Possible values for <i>reason</i> are:
 <pre>
     0 Normal disconnect
     1 Unacceptable protocol version
@@ -1132,7 +1148,7 @@ Possible values for reason are:
     4 Bad user name or password
 </pre>
 </ul>
-Using this proc is only necessary to make sure the plug-in's subscriptions are re-done automatically in the case the connection to the broker going down (likely reason "3") and then recovers.
+Using this proc is only necessary to make sure the plug-in's subscriptions are re-done automatically in the case the connection to the broker going down and then recovers (with a {state connected} return).
 <br>
 <br>
 Reasons "1", "2", and "4" are fatal and need to be corrected before a connection can be made.
@@ -1144,13 +1160,18 @@ Typical use:
     hvPublic mqttReady
     proc mqttReady {status} {
     
-        if {[lindex $status 0] eq "connected"} {
+        if {[dict get $status state] eq "connected"} {
             #code to run when MQTT is ready.
         } else {
             #code to run when MQTT is not ready.
         }
     }
 </pre>
+<h3>MQTT Discovery for Home Assistant</h3>
+<a href="HomeVision and Home Assistant.html">Tips for Interfacing HomeVision with Home Assistant</a><br>
+<a href="HomeVision Discovery How-to.html">How to Use Home Assistant Auto Discovery</a><br>
+[How to Use Home Assistant Auto Discovery](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+[Tips for Interfacing HomeVision with Home Assistant](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 </body>
 </html>
 
