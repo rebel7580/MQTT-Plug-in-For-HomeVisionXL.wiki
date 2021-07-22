@@ -467,10 +467,7 @@ However, responses to this command are determined by the affected objects' setti
 "Netio string", "Serial string prefix string", and "Serial string terminator character(s)" are set to reasonable defaults and probably don't need to be changed, except in the rare case that they conflict with other plug-ins.
 </ul>
 <h2>Responding to External Device State Changes</h2>
-Refer to 
-<!-- <a href="MQTT_Actions_ext.html">External Device Actions</a> -->
-[[Help: External Device Actions|Help:-External-Device-Actions]]
-
+Refer to <!-- <a href="MQTT_Actions_ext.html">External Device Actions</a> --> [[Help: External Device Actions|Help:-External-Device-Actions]]
 for responses to received messages.
 <br>
 <br>
