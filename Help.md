@@ -1,13 +1,7 @@
 <!-- $Revision: 1.29 $ -->
 <!-- $Date: 2021/07/22 21:55:08 $ -->
-<html>
-<head>
-<title>
-MQTT Client Plug-in
-</title>
-</head>
 <body>
-<font size=12><font color=#0000FF><b>MQTT Client Plug-in</b></font></font>
+<h1>MQTT Client Plug-in<h1>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
