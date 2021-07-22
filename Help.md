@@ -1172,6 +1172,8 @@ Typical use:
 <a href="HomeVision Discovery How-to.html">How to Use Home Assistant Auto Discovery</a><br>
 [How to Use Home Assistant Auto Discovery](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
 [Tips for Interfacing HomeVision with Home Assistant](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+[[Tips for Interfacing HomeVision with Home Assistant|https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Tips-for-Interfacing-HomeVision-with-Home-Assistant]]
+> * [[How to Use the MQTT Plug-in's Home-Assistant Auto Discovery|How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery]]
 </body>
 </html>
 
