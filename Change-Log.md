@@ -1,3 +1,12 @@
+## Revision : 1.104
+Date : 2021/6/9 1:22:13
+
+Description :
+- Fix mqttReady return values.
+- Remove Caseta objects from built-in discovery (Caseta plug-in now provides).
+- Add Public getDiscovery proc.
+- Fix discovery object lists when some objects aren't defined.
+- For triggers, add %m to map double quotes to single quotes in payload.
 ## Revision : 1.103
 Date : 2021/4/6 17:54:9
 
