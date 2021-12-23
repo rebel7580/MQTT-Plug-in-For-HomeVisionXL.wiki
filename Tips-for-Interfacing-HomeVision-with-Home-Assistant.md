@@ -1,9 +1,15 @@
-<!-- $Revision: 1.3 $ -->
-<!-- $Date: 2021/03/27 20:35:37 $ -->
+<!-- $Revision: 1.9 $ -->
+<!-- $Date: 2021/12/23 01:21:51 $ -->
 <!-- -->
 <html><head>
+<title>
+MQTT - Tips for Interfacing HomeVision with Home Assistant
+</title>
+<link rel="prev" href="index">
+<link rel="next" href="HomeVision Discovery How-to">
 </head>
 <body>
+<font size=12 color=#0000FF><b>Tips for Interfacing HomeVision with Home Assistant</b></font>
 
 <!-- <h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 -->
@@ -71,7 +77,7 @@ It's important to keep in mind that the above are examples, and there is signifi
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
 <br>
 <br>
-Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir and hvac.
+Valid object types are x10, light, var, flag, flag_b input, output, analog, temp, ir, macro, se, pe and hvac.
 Other plug-ins that support objects that can be discovered can add object types.
 <br>
 <br>
@@ -79,7 +85,11 @@ Due to the complexities of proper handling of variables, they are included in di
 <br>
 <br>
 You can find out more about how to run Discovery here:
+
 [[How to Use the MQTT Plug-in's Home Assistant Auto Discovery.|How-to-Use-the-MQTT-Plug-in's-Home-Assistant-Auto-Discovery]]
+<!--
+<a href="HomeVision Discovery How-to.html">How to Use the MQTT Plug-in's Home Assistant Auto Discovery.</a>
+-->
 <h2 id="Tips">Tips</h2>
 <h3 id="Variables">Variable Options</h3>
 Straightforward, direct control of variables from the Home Assistant UI is not supported via MQTT Discovery.
@@ -153,8 +163,14 @@ automation myvars:
 
 </pre>
 <h3>Running Macros, Setting Flags and Variables and Executing Other Actions.</h3>
-The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT State messages is received by the MQTT plug-in, a number of actions can be done.
-We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device., i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
+While macros can be run directly by configuring them in the Internal Object screen,
+there may be situations where more flexibility is needed.
+For example,
+you want to run different macros when sending an "on" or "off" from the same topic.
+<br>
+<br>
+The handling of external devices has significant capabilities for executing actions within HomeVisionXL. When a MQTT <i>State</i> message is received by the MQTT plug-in, a number of actions can be done.
+We can use these capabilities to enable Home Assistant to do these actions. The way to do this is to create a "virtual" external device, i.e., one defined in the "Ext Devices" MQTT configuration screen, but does not actually physically exist. Instead, we will program Home Assistant to be that "device".
 <br>
 <br>
 <b><i>Example to run different macros when "on" and when "off". Useful for a Home Assistant UI switch.</i></b>
@@ -164,9 +180,11 @@ First, in MQTT Configuration Ext Devices, set up an virtual external device with
 <br>
 <br>
 <p align="center">
-  <img alt="HA_Outside_Deco_Config" src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
-<br>
-  <img alt="HA_Outside_Deco_Config" src="HA_Outside_Deco_Config.png">
+
+<img alt="HA_Outside_Deco_Config" src="https://github.com/rebel7580/img/blob/master/HA_Outside_Deco_Config.png?raw=true"/>
+<!-- 
+<img alt="HA_Outside_Deco_Config" src="HA_Outside_Deco_Config.png">
+-->  
 </p>
 <br>
 <br>
@@ -198,9 +216,11 @@ This one shows how to use standard ON/OFF triggers to execute actions more compl
 <br>
 <br>
 <p align="center">
+
   <img alt="HA_Indoor_Deco_Config" src="https://github.com/rebel7580/img/blob/master/HA_Indoor_Deco_Config.png?raw=true"/>
-<br>
+<!-- 
   <img alt="HA_Indoor_Deco_Config" src="HA_Indoor_Deco_Config.png">
+-->
 </p>
 <br>
 <br>
@@ -211,9 +231,11 @@ This one shows using a single trigger (independent of ON/OFF) to send a series o
 <br>
 <br>
 <p align="center">
-  <img alt="HA_NBC_Config" src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
-<br>
-  <img alt="HA_NBC_Config" src="HA_NBC_Config.png">
+
+<img alt="HA_NBC_Config" src="https://github.com/rebel7580/img/blob/master/HA_NBC_Config.png?raw=true"/>
+<!-- 
+<img alt="HA_NBC_Config" src="HA_NBC_Config.png">
+-->
 </p>
 <br>
 <br>
@@ -239,7 +261,9 @@ switch:
 </pre>
 
 <h3>Running Scheduled and Periodic Events</h3>
-You can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
+The MQTT plug-in provides for direct execution of Scheduled and Periodic Events via defining them in Internal Object configuration.
+
+You also can execute a Scheduled Event or Periodic Event by using the trigger option in a virtual external device.
 It may be useful to run these after being triggered by some Home Assistant event, in addition to what HomeVision's schedule is doing.
 They also can be used simply as additional macro space, <i>especially if put in the "Disabled" state</i>, where they normally won't run via a schedule or period.
 <br>
@@ -255,7 +279,11 @@ which will run Scheduled Event #3.
 The previous Tip was called out specifically because it can be used to add in macro capability for those who have run out of macro space.
 However the idea can be extended to virtually all items in HomeVisionXL. Since the trigger simply sends whatever is there to HomeVisionXL's serial command processor, you can set triggers for anything the Action plug-in can do (or any other plug-in with its own defined serial commands), and, along with the trigger's capability to make run-time substitutions in a trigger string, Home Assistant may be able to trigger different things based on the payload sent.
 In an extreme case, the trigger could be just "%M", in which case Home Assistant would put in the payload the complete trigger string to execute. See
+
 [[Triggers|Help#triggers]] in [[MQTT Help|Help]]
+<!--
+Triggers in <a href="index.html">MQTT Help</a>
+-->
 for more details.
 <h3>Refreshing HomeVision Objects</h3>
 There may be instances (like restarting Home Assistant) where the current status of HomeVision objects is not reflected by Home Assistant. The MQTT plug-in provides a special topic to force all listed objects to report their status: 
@@ -266,6 +294,116 @@ or
     cmnd/homevision/POWER                empty or "?"
 </pre>
 If you have this issue, you may want to consider adding a button to send this message, or create an automation to issue the command at an appropriate time.
+<h3>Timers</h3>
+HomeVision timers can be controlled via MQTT.
+There is no simple "MQTT Discovery" defined in Home Assistant that is appropriate for Timers,
+so the MQTT Plug-in's Discovery sets up <i>two</i> "sensor" entities,
+one for the timer's state (Running, Stopped, Ringing)
+and one for the current time (See Note below).
+Time is reported in "HHH:MM:SS.hh" format.
+<br>
+<br>
+The text "state" is appended to the name of the timer for the state entity,
+and "time" is appended to the name of the timer for the time entity.
+These allow tracking of Timer state and current time, but must be triggered by an MQTT stat message.
+<br>
+<br>
+A Demonstration on how to implement a Timer GUI is as follows.
+<ul>
+<li>
+Run MQTT Discovery for the desired timer.
+This creates two sensor entities.
+Use these in the GUI to show the Timer state and "current" timer value.
+<li>Create the input_select helper for the timer's control states.
+(Configuration->Helpers->Add Helper->Select).
+This is used to specify what timer command to send.
+Use the following values:
+<pre>
+    Options:
+        Load
+        Start
+        Stop
+        Clear
+</pre>
+
+<li>Create the input_text helper for the timer's set time. (Configuration->Helpers->Add Helper->Text).
+This is used to specify what timer value to send.
+Use the following values:
+<pre>
+    Max: 12
+    Min: 10
+    Regex pattern: ^(?:(?:([01]?\\d|2[0-3]):)?([0-5]?\\d):)?([0-5]?\\d\\.)?([0-9][0-9]$
+</pre>
+</ul>
+Once these are available, 
+create a GUI using them.
+There are probably many different ways to do this, but here is one.
+<br>
+<br>
+<p align="center">
+  <img alt="HA_Outside_Deco_Config" src="https://github.com/rebel7580/img/blob/master/HA Timer GUI.gif?raw=true"/>
+<!--
+  <img alt="HA_Outside_Deco_Config" src="HA Timer GUI.gif">
+-->
+</p>
+<br>
+<br>
+This GUI uses a grid card,
+with the two timer entities, the two helpers and two buttons
+(to get timer status and send commands to the timer).
+
+Here is the yaml for the above implementation.
+This was created using the GUI editor, which is a lot easier than writing in yaml, but is shown here to see the details.
+
+<pre>
+type: grid
+cards:
+  - type: entity
+    name: Wash Timer State
+    entity: sensor.wash_timer_state
+  - type: entity
+    entity: sensor.wash_timer_time
+    name: Wash Timer Status
+  - type: entity
+    entity: input_select.wash_timer_set
+  - type: entity
+    entity: input_text.wash_timer_time
+    name: Wash Timer Time Set
+  - type: button
+    tap_action:
+      action: call-service
+      service: mqtt.publish
+      service_data:
+        topic: cmnd/WashTimer/POWER
+        payload_template: |
+          {% if is_state("input_select.wash_timer_set", "Load") %}
+              load {{ states('input_text.wash_timer_time') }}
+          {%-else %}
+             {{ states("input_select.wash_timer_set") }}
+          {% endif %}
+      target: {}
+    hold_action:
+      action: none
+    name: Update Timer
+    show_icon: false
+  - type: button
+    tap_action:
+      action: call-service
+      service: mqtt.publish
+      service_data:
+        topic: cmnd/WashTimer/POWER
+        payload: '?'
+      target: {}
+    hold_action:
+      action: none
+    show_icon: false
+    name: Get Timer Status
+columns: 2
+square: false
+</pre>
+<b>Note:</b> The timer's current time in the GUI does <i>not</i> update automatically, but only when receiving a "stat" update.
+"stat" updates occur whenever a timer command (load, start,stop,clear or query - i.e., "?") is sent to the timer.
+
 <h3>Retain Option for Objects</h3>
 You may also want to consider, as a possible alternative to the previous, whether to enable "retain" for objects that are tracked by Home Assistant.
 This should allow Home Assistant to automatically pick up status via the MQTT broker's retained messages feature.
