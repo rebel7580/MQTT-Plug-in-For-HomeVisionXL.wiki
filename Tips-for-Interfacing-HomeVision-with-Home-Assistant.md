@@ -1,15 +1,8 @@
 <!-- $Revision: 1.9 $ -->
 <!-- $Date: 2021/12/23 01:21:51 $ -->
 <!-- -->
-<html><head>
-<title>
-MQTT - Tips for Interfacing HomeVision with Home Assistant
-</title>
-<link rel="prev" href="index">
-<link rel="next" href="HomeVision Discovery How-to">
-</head>
+<html>
 <body>
-<font size=12 color=#0000FF><b>Tips for Interfacing HomeVision with Home Assistant</b></font>
 
 <!-- <h1>**This is a draft work-in-progress and may have significant errors and/or discuss features not yet made public!**</h1>
 -->
