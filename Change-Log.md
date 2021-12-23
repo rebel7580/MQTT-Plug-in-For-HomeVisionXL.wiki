@@ -1,3 +1,8 @@
+## Revision : 1.107
+Date : 2021/12/22 23:0:37
+- Add support for macro, se, pe and timer objects.
+- Fix bug where Dimming was reported for appliance modules via special "homevision" topic.
+
 ## Revision : 1.104
 Date : 2021/6/9 1:22:13
 
