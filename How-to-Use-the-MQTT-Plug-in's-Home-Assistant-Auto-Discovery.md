@@ -1,8 +1,14 @@
-<!-- $Revision: 1.2 $ -->
-<!-- $Date: 2021/03/27 20:35:38 $ -->
+<!-- $Revision: 1.9 $ -->
+<!-- $Date: 2021/12/23 02:06:55 $ -->
 <!-- -->
-<html>
+<html><head><title>
+MQTT - How to Use Home Assistant Auto Discovery
+</title>
+<link rel="prev" href="index">
+<link rel="next" href="HomeVision and Home Assistant">
+</head>
 <body>
+<font size=12 color=#0000FF><b>How to Use Home Assistant Auto Discovery</b></font>
 <h1>Overview</h1>
 For systems where you want to expose a significant number of internal objects to Home Assistant, the MQTT plug-in provides an Auto Discovery feature that pushes discovery messages to Home Assistant, negating the need to enter each object's code into your <i>configuration.yaml</i>.
 <h2>Built-in Method</h2>
@@ -14,6 +20,7 @@ To activate the Discovery feature, open the MQTT configuration screen, hover you
 <li>
 Select "Object Type". Select "All" to discover all objects (those that are in the "Int Objects" list, NOT all of your HomeVisionXL defined objects!)
 The "Choose Object(s)" list is NOT populated if you select "All" here.
+Note: If "All" is selected, only "flag" is included; "flag_b" is not.
 <li>
 If you selected an object type and want to further limit discovery to a subset of those objects, click on each one you want (ctrl-click for selecting more than one.) Otherwise, select "All". If you click on "All" AND also select other objects, only the selected objects will be discovered, not "All".
 <li>
@@ -55,7 +62,9 @@ The MQTT Plug-in contains a public procedure to do discovery:
  Any other number results in creating the message(s) and just displaying them in the debug plug-in, but NOT publishing.
  Good for testing that the procedure generates what you expect without actually sending anything.
 <li>
-If <i>object_type</i> is not present, then it will discover (or remove) all objects (those that are in the "Int Objects" list, NOT all of your defined objects!). If you want to limit discovery or removal to one object type, put that type here. Valid built-in object_types are x10, light, var, flag, flag_b, input, output, analog, temp, ir, hvac.
+If <i>object_type</i> is not present, then it will discover (or remove) all objects (those that are in the "Int Objects" list, NOT all of your defined objects!).
+Note: If "All" is selected, only "flag" is included; "flag_b" is not.
+If you want to limit discovery or removal to one object type, put that type here. Valid built-in object_types are x10, light, var, flag, flag_b, input, output, analog, temp, ir, hvac, macro, se and pe.
 Also works for other plug-ins that have discoverable devices and provide the proper interface to the Discovery procedures. (Caseta is one such plug-in.)
 <li>
 If you want to further limit to only certain IDs within a type, list the IDs (the <b><i>numeric form</i></b>, NOT the letter/number form).
@@ -141,19 +150,28 @@ If "Exclude from Device?" is NOT checked (or -nodevice is not present), for each
 Device names will be "HomeVision {Object_type}". 
 If "Exclude from Device?" is checked (or -nodevice is present), then the the entity is not included.
 <li>
-Other plug-ins that support objects that can be discovered (like the caseta plug-in) must create two procedures: a "haObjectDiscovery" procedure that creates calls to the MQTT plug-in's "sendDiscovery" procedure for each object to be discovered, and a "getDiscovDevices" procedure that returns a dict with a list of devices used to populate the "Object Type" and "Choose Objects" lists.
+Other plug-ins that support objects that can be discovered (like the caseta plug-in) can be accessed from the MQTT "Discovery" tab.
+The plug-in must create two procedures: a "getDiscovDevices" procedure that returns a dict with a list of devices used to populate the "Object Type" and "Choose Objects" lists in the MQTT "Discovery" tab,
+and a "haObjectDiscovery" procedure which is called when "Run Discovery" is clicked and creates the discovery message to Home Assistant for each object to be discovered.
+The "haObjectDiscovery" procedure typically will call another procedure to process each individual object.
+<br>
+<br>
+If a plug-in needs to use configuration values from the MQTT plug-in, use the "getDiscovConfig" procedure.
+"getDiscovConfig" returns a dict with the following:
+<pre>
+    clientID
+    cmndPrefix 
+    statPrefix
+    telePrefix
+    pwrPostfix
+    rstPostfix
+    LWTPostfix 
+</pre>
+"clientID" can be used to create unique ids if necessary.
 <br>
 <br>
 Example (as provided by the Caseta Plug-in): 
 <pre>
-    hvImport sendDiscovery
-    hvPublic haObjectDiscovery
-    proc haObjectDiscovery {args} {
-        ...
-        sendDiscovery $noid $nous $retain $nodevice $add $id $name $topic $obj_type $dev_type $model $manuf
-        ...
-    }
-    
     hvPublic getDiscovDevices
     proc getDiscovDevices {} {
 
@@ -163,9 +181,30 @@ Example (as provided by the Caseta Plug-in):
         }
         return $caseta
     }
+    
+    hvPublic haObjectDiscovery
+    proc haObjectDiscovery {args} {
+        ...
+        sendDiscovery $noid $nous $retain $nodevice $add $id $name $topic $obj_type $dev_type $model $manuf
+        ...
+    }
+    
+    hvImport getDiscovConfig
+    hvImport mqttComm
+    proc sendDiscovery {args} {
+        ...
+        # get prefix/postfix, etc. info from MQTT, if needed.
+        set mqttcfg {*}[getDiscovConfig]
+        ...
+        # create HA discovery topic and message
+        ...
+        # send discovery
+        mqttComm -retain pub $hadiscoverytopic $message
+        ...
+    }
 </pre>
-If you wish to develop a plug-in that provides discovery, contact the author for details.
 </ul>
+        
 <h2>HomeVision Object Discovery Details</h2>
 An MQTT discovery message is sent in the form:
 <pre>
@@ -182,7 +221,7 @@ For each object type, MQTT Discovery can create a separate "device" that groups 
  Device names will be "HomeVision {Object_type}"
 <br>
 <br>
-The following entity types are created according to the Object type:
+The following entity types and devices are created according to the Object type:
 <br>
 <br>
 <div align="center">
@@ -249,6 +288,25 @@ The following entity types are created according to the Object type:
   <td align="center">HVAC</td>
   <td align="center">climate</td>
   <td>HomeVisionXL Hvac</td>
+ <tr>
+  <td align="center">Macro</td>
+  <td align="center">switch</td>
+  <td>HomeVisionXL Macro</td>
+ </tr>
+ <tr>
+  <td align="center">Scheduled Event</td>
+  <td align="center">switch</td>
+  <td>HomeVisionXL Se</td>
+ </tr>
+ <tr>
+  <td align="center">Periodic Event</td>
+  <td align="center">switch</td>
+  <td>HomeVisionXL Pe</td>
+ </tr>
+ <tr>
+  <td align="center">Timer</td>
+  <td align="center">sensor</td>
+  <td>HomeVisionXL Timer</td>
  </tr>
  </table>
  </div>
@@ -261,7 +319,10 @@ Auto Discovery assumes that in MQTT Configuration "Settings", the "State Respons
 Auto Discovery does use the "Command Prefix", "State Prefix" and "Power Postfix" settings, and works with Object topics in any of the six standard topic templates: &lt;T&gt;, &gt;T&lt;, &lt;&gt;T, T&lt;&gt;, &gt;&lt;T, T&gt;&lt;.
 <br>
 <br>
-The JSON formatted payload is expanded for readability.
+Here are examples of what is sent to Home Assistant during discovery.
+<br>
+<br>
+The JSON formatted payloads are expanded for readability.
 <br>
 <br>
 Note: Actual discovery payloads may use abbreviated configuration variable names.
@@ -371,7 +432,11 @@ homeassistant/binary_sensor/HVXLb1d0d912ed315aad_FL-26b/config
 <h4>Variables</h4>
 Defined as "sensor" entities. 
 "device_class" is set if found in the input's "Description" field. Must be a valid sensor device class. See Note.
-See <i>"Variable Options"</i> in the <i>"Tips"</i> section of [[Tips for interfacing HomeVision with Home Assistant.|Tips-for-Interfacing-HomeVision-with-Home-Assistant]]
+See <i>"Variable Options"</i> in the <i>"Tips"</i> section of
+<!--
+[[Tips for interfacing HomeVision with Home Assistant.|Tips-for-Interfacing-HomeVision-with-Home-Assistant]]
+-->
+<a href="HomeVision and Home Assistant.html">Tips for interfacing HomeVision with Home Assistant.</a>
 for other uses of variables.
 <pre>
 homeassistant/sensor/HVXLb1d0d912ed315aad_VA-145/config
@@ -469,7 +534,7 @@ homeassistant/switch/HVXLb1d0d912ed315aad_IR-152/config
         }
 }
 </pre>
-IR entities can also be used in Buttons, which makes a little more sense UI-wise. These can be added manually in the UI, which will create a button object like this:
+IR entities can also be used as Buttons, which makes a little more sense UI-wise. These can be added manually in the UI, which will create a button object like this:
 <pre>
       - type: button
         tap_action:
@@ -483,6 +548,34 @@ IR entities can also be used in Buttons, which makes a little more sense UI-wise
         hold_action:
           action: none
 </pre>
+<h4>Macros, Scheduled Events, Periodic Events</h4>
+Defined as "switch" entities. 
+Because these objects have no real "on/off" state, switches will show as Off, and when clicked to On, will shortly return back to the Off position, since the state message payload will not match.
+<pre>
+homeassistant/switch/HVXLb1d0d912ed315aad_MA-10/config
+{
+        "unique_id": "HVXLb1d0d912ed315aad_MA-10",
+        "name": "MA-10 Good Night",
+        "state_topic": "stat/GoodNight/RESULT",
+        "value_template": "{{ value_json.STATE }}",
+        "command_topic": "cmnd/GoodNight/POWER",
+        "payload_on": "Run",
+        "payload_off": "Off",
+        "state_on": "ON",
+        "state_off": "Unknown",
+        "qos": 1,
+        "retain": false,
+        "device": {
+                "identifiers": [
+                        "HVXLb1d0d912ed315aad_Macro"
+                ],
+                "name": "HomeVision Macro",
+                "model": "HomeVision",
+                "manufacturer": "CustomSolutions",
+        }
+}
+</pre>
+Like IR entities, Macros, Scheduled Events and Periodic Events can also be used as Buttons. See IR above for details.
 <h4>Digital Temperature Sensors</h4>
 Defined as "sensor" entities. "device_class" is set if found in the input's "Description" field. If no device class is found in the Description, then "device_class" is set to "temperature". Must be a valid sensor device class. See Note. If the "device_class" word is followed by a "-F" or "-C", "unit_of_measurement" is set to "F" or "C" accordingly. Otherwise it is set to the value specified in HomeVisionXL's Settings->Temperature Scale.
 Sensors do not have a "retain" option.
@@ -526,7 +619,54 @@ homeassistant/sensor/HVXLb1d0d912ed315aad_AN-0/config
                 "model": "HomeVision",
                 "manufacturer": "CustomSolutions",
         }
- }
+}
+</pre>
+<h4>Timers</h4>
+Defined as <i>two</i> "sensor" entities,
+one for the timer's state (Running, Stopped, Ringing)
+and one for the current time.
+Time is reported in "HHH:MM:SS.hh" format.
+The text "state" is appended to the name of the timer for the state entity,
+and "time" is appended to the name of the timer for the time entity.
+"device_class" is set if found in the input's "Description" field.
+Must be a valid sensor device class,
+although "device_class" may not make sense for timers. See Note.
+<pre>
+homeassistant/sensor/HVXLb1d0d912ed315aad_TI_8/config
+{
+          "unique_id":"HVXLb1d0d912ed315aad_TI_8",
+          "name":"Wash Timer state",
+          "state_topic":"stat/WashTimer/RESULT",
+          "value_template":"{{ value_json.STATE }}"
+          "qos":1,
+          "device": {
+                  "identifiers": [
+                          "HVXLb1d0d912ed315aad_Timer"
+                  ],
+                  "name":"HomeVisionXL Timer",
+                  "model": "HomeVision",
+                  "manufacturer": "CustomSolutions",
+          }
+}
+</pre>
+
+<pre>
+homeassistant/sensor/HVXLb1d0d912ed315aad_TI_8t/config
+{
+          "uniq_id":"HVXLb1d0d912ed315aad_TI_8t",
+          "name":"Wash Timer time",
+          "state_topic":"stat/WashTimer/RESULT",
+          "value_template":"{{ value_json.TIME }}"}!
+          "qos":1,
+          "device": {
+                  "identifiers": [
+                          "HVXLb1d0d912ed315aad_Timer"
+                  ],
+                  "name":"HomeVisionXL Timer",
+                  "model": "HomeVision",
+                  "manufacturer": "CustomSolutions",
+          }
+}
 </pre>
 <h4>HVAC</h4>
 Defined as "climate" entities. This is for HVAC native support for RCS TX-15 type thermostats. Assumes F.
@@ -583,7 +723,8 @@ homeassistant/climate/HVXLb1d0d912ed315aad_HV-1/config
         }
 }
 </pre>
-Note: For sensors and binary sensors, "device_class" can be set by placing the following somewhere in the Object's Description field in HomeVisionXL.
+<h4>Device Class Note</h4>
+For sensors and binary sensors, "device_class" can be set by placing the following somewhere in the Object's Description field in HomeVisionXL.
 (Other text is allowed in the Description as well.)
 <pre>
    dc:<i>device_class</i>
