@@ -1,3 +1,9 @@
+# **These pages have been superseded by [MQTT Docmentation](https://rebel7580.github.io/MQTT/MQTT_index)**
+
+
+
+
+
 ## MQTT Plug-in For HomeVisionXL Wiki!
 
 * [Using the MQTT Plug-in](Help)
