@@ -2,7 +2,7 @@
 Date : 2021/12/22 23:0:37
 - Add support for macro, se, pe and timer objects.
 - Fix bug where Dimming was reported for appliance modules via special "homevision" topic.
-- Added mqtt_evlog.hap and netio_evlog.hap, HomeVision Event Log helper plug-ins.
+- Added HomeVision Event Log helper plug-ins mqtt_evlog.hap and netio_evlog.hap.
 
 ## Revision : 1.104
 Date : 2021/6/9 1:22:13
