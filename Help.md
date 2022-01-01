@@ -2,6 +2,9 @@
 <!-- $Date: 2021/07/22 21:55:08 $ -->
 <body>
 <h1>MQTT Client Plug-in<h1>
+
+This help page(s) are no longer maintains.
+For up-to-date Help, see <a href="rebel7580.github.io">rebel7580.github.io</a>
 <h2>Overview</h2>
 The MQTT Client Plug-in provides a client interface to MQTT for HomeVision.
 Its main purposes are to control MQTT enabled devices via the HomeVision Schedule or NetIO and
