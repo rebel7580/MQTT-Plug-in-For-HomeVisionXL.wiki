@@ -1,3 +1,10 @@
+## Revision : 1.108
+Date : 2022/1/24 22:55:0
+Description :
+- Add direct trigger string capabilty to cmnd/homevision.
+- Add option for discovery of variable objects as "number" entities.
+- Bug fix: X-10 and light objects: improve accuracy of setting discrete levels when set by a percentage.
+
 ## Revision : 1.107
 Date : 2021/12/22 23:0:37
 - Add support for macro, se, pe and timer objects.
