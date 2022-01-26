@@ -1,3 +1,10 @@
+## Revision : 1.109
+Date : 2022/1/26 2:11:3
+Description :
+- Fix bug with trigger strings
+- Allow max,min setting for var_n
+- Set man, min values in discovery JSON as numbers instead of strings.
+
 ## Revision : 1.108
 Date : 2022/1/24 22:55:0
 Description :
