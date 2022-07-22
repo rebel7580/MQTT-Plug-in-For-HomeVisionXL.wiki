@@ -1,3 +1,9 @@
+## Revision : 1.111
+Date : 2022/7/18 4:5:5
+Description :
+- Change HVAC HA discovery to use preset_mode instead of hold for Run/Hold, due to hold being deprecated in HA.
+- Improve topic/name sorting for "Int Objects" Config screen.
+
 ## Revision : 1.109
 Date : 2022/1/26 2:11:3
 Description :
