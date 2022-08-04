@@ -1,3 +1,8 @@
+## Revision : 1.112
+Date : 2022/8/4 15:46:2
+Description :
+- Fix bug in topic/name sorting that causes error if there are no devices/objects.
+
 ## Revision : 1.111
 Date : 2022/7/18 4:5:5
 Description :
