@@ -1,3 +1,9 @@
+## Revision : 1.113
+Date : 2022/11/18 3:5:27
+Description :
+- In Discovery, change "off" payload to be same as "on" payload for IR, Macro, SE, and PE. This lets certain HA buttons (as opposed to switches) work in toggle mode.
+- In Discovery, stretch default ID field width to accomodate long IDs (e.g., Caseta & Zigbee devices).
+
 ## Revision : 1.112
 Date : 2022/8/4 15:46:2
 Description :
