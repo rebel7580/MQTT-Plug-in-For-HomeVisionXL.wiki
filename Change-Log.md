@@ -1,3 +1,9 @@
+## Revision : 1.114
+Date : 2022/11/30 1:38:16
+Description :
+- Change External Device and Internal Object Config screens to NOT rewrite entire screen when getting updates from objects/devices, to avoid selection problems if states are changing rapidly.
+- Remove log options when using Command option.
+
 ## Revision : 1.113
 Date : 2022/11/18 3:5:27
 Description :
