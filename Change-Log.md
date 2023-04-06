@@ -1,3 +1,10 @@
+## Revision : 1.117
+Date : 2023/4/6 22:9:48
+Description :
+- Add Tab for publishing and subscribing,
+- Make sendDiscovery available to other plugins.
+- Change subscribe callback args to allow for future compatibility to the mqtt lib## Revision : 1.114
+
 ## Revision : 1.114
 Date : 2022/11/30 1:38:16
 Description :
