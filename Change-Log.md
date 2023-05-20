@@ -1,3 +1,9 @@
+## Revision : 1.122
+Date : 2023/5/20 0:55:45
+Description :
+- Add -log|-nolog|-retain|-noretain options to serial commands.
+- Add retain checkboxes in Pub/Sub tab
+
 ## Revision : 1.118
 Date : 2023/4/13 0:59:36
 Description :
