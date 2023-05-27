@@ -1,3 +1,9 @@
+
+## Revision : 1.123
+Date : 2023/5/27 4:30:15
+Description :
+- Fix variable clash with retain checkboxes in Pub/Sub tab
+
 ## Revision : 1.122
 Date : 2023/5/20 0:55:45
 Description :
