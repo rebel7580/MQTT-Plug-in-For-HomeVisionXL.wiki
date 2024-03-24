@@ -1,3 +1,14 @@
+## Revision : 1.129
+Date : 2024/3/24 18:57:34
+
+Description :
+
+- Add drop-down lists for Pub/Sub Topic and Payload fields.
+- Allow Pub/Sub Topics to use Standard form.
+- Keep Pub/Sub Subscriptions even when Config window is closed.
+- Add Log window for Pub/Sub related events.
+- Add colored text to Topic entry fields to match colors in log.
+- Add mqttStatus procedure for user plug-ins to check MQTT status.
 
 ## Revision : 1.124
 Date : 2023/6/15 3:23:20
