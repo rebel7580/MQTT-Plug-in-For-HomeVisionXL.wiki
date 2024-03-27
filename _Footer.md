@@ -1,1 +1,1 @@
-[Home](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL) | [Wiki](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki) | [Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help) | [Change Log](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Change-Log)
+[Home](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL) | [Wiki](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki)  | [Change Log](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Change-Log)
