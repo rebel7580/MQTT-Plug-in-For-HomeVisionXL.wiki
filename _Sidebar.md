@@ -1,6 +1,6 @@
 * Help
 > * [MQTT Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help)
-> * [External Device Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-External-Device-Actions)
+> * [[External Device Actions|https://rebel7580.github.io/MQTT/MQTT_Actions_ext.html]]
 > * [Object Actions](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help:-Object-Actions)
 * HomeAssistant Information
 > * [[Tips for Interfacing HomeVision with Home Assistant|https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Tips-for-Interfacing-HomeVision-with-Home-Assistant]]
