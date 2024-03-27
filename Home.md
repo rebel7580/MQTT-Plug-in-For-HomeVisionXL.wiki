@@ -6,7 +6,7 @@
 
 ## MQTT Plug-in For HomeVisionXL Wiki!
 
-* [Using the MQTT Plug-in](Help)
+* [[Using the MQTT Plug-in][(Help|https://rebel7580.github.io/MQTT/MQTT_Client_Plug-in]]
 * [Change Log](Change-Log)
 
 ***
