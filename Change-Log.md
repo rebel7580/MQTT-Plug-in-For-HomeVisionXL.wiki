@@ -3,7 +3,7 @@ Date : 2024/3/31 3:51:28
 
 Description :
 - Add option in Pub/Sub tab to set a user-defined timestamp string in the log. Default: %d-%T
-- Change some config variable names to use consistent naming convention. Bumped config version from 13 to 14. Otherwise, transparent to user.
+- Changed some config variable names to use consistent naming convention. Bumped config version from 13 to 14. Otherwise, transparent to user.
 
 ## Revision : 1.129
 Date : 2024/3/24 18:57:34
