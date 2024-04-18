@@ -1,3 +1,9 @@
+## Revision : 1.131
+Date : 2024/4/18 1:56:50
+
+Description :
+- Fix bug in Pub/Sub Publish that prevents publishing or updating dropdown list if initially blank.
+
 ## Revision : 1.130
 Date : 2024/3/31 3:51:28
 
@@ -9,7 +15,6 @@ Description :
 Date : 2024/3/24 18:57:34
 
 Description :
-
 - Add drop-down lists for Pub/Sub Topic and Payload fields.
 - Allow Pub/Sub Topics to use Standard form.
 - Keep Pub/Sub Subscriptions even when Config window is closed.
