@@ -1,20 +1,22 @@
+## Revision : 1.2 of mqtt-2.0.tm
+Date : 2024/5/19 21:31:52
+
+- Update to the lastest version of mqtt-2.0.tm. Fixes missed first msg issue.
+
 ## Revision : 1.131
 Date : 2024/4/18 1:56:50
 
-Description :
 - Fix bug in Pub/Sub Publish that prevents publishing or updating dropdown list if initially blank.
 
 ## Revision : 1.130
 Date : 2024/3/31 3:51:28
 
-Description :
 - Add option in Pub/Sub tab to set a user-defined timestamp string in the log. Default: %d-%T
 - Changed some config variable names to use consistent naming convention. Bumped config version from 13 to 14. Otherwise, transparent to user.
 
 ## Revision : 1.129
 Date : 2024/3/24 18:57:34
 
-Description :
 - Add drop-down lists for Pub/Sub Topic and Payload fields.
 - Allow Pub/Sub Topics to use Standard form.
 - Keep Pub/Sub Subscriptions even when Config window is closed.
@@ -24,71 +26,72 @@ Description :
 
 ## Revision : 1.124
 Date : 2023/6/15 3:23:20
-Description :
+
 - Fix bug(s) in Pub/Sub retain code.
 
 ## Revision : 1.123
 Date : 2023/5/27 4:30:15
-Description :
+
 - Fix variable clash with retain checkboxes in Pub/Sub tab
 
 ## Revision : 1.122
 Date : 2023/5/20 0:55:45
-Description :
+
 - Add -log|-nolog|-retain|-noretain options to serial commands.
 - Add retain checkboxes in Pub/Sub tab
 
 ## Revision : 1.118
 Date : 2023/4/13 0:59:36
-Description :
+
 - Improve subscription handling (unsub from old subs)
 
 ## Revision : 1.117
 Date : 2023/4/6 22:9:48
-Description :
+
 - Add Tab for publishing and subscribing,
 - Make sendDiscovery available to other plugins.
 - Change subscribe callback args to allow for future compatibility to the mqtt lib
 
 ## Revision : 1.114
 Date : 2022/11/30 1:38:16
-Description :
+
 - Change External Device and Internal Object Config screens to NOT rewrite entire screen when getting updates from objects/devices, to avoid selection problems if states are changing rapidly.
 - Remove log options when using Command option.
 
 ## Revision : 1.113
 Date : 2022/11/18 3:5:27
-Description :
+
 - In Discovery, change "off" payload to be same as "on" payload for IR, Macro, SE, and PE. This lets certain HA buttons (as opposed to switches) work in toggle mode.
 - In Discovery, stretch default ID field width to accomodate long IDs (e.g., Caseta & Zigbee devices).
 
 ## Revision : 1.112
 Date : 2022/8/4 15:46:2
-Description :
+
 - Fix bug in topic/name sorting that causes error if there are no devices/objects.
 
 ## Revision : 1.111
 Date : 2022/7/18 4:5:5
-Description :
+
 - Change HVAC HA discovery to use preset_mode instead of hold for Run/Hold, due to hold being deprecated in HA.
 - Improve topic/name sorting for "Int Objects" Config screen.
 
 ## Revision : 1.109
 Date : 2022/1/26 2:11:3
-Description :
+
 - Fix serious bug with trigger strings.
 - Allow max, min setting for var_n.
 - Set max, min values in discovery JSON as numbers instead of strings.
 
 ## Revision : 1.108
 Date : 2022/1/24 22:55:0
-Description :
+
 - Add direct trigger string capabilty to cmnd/homevision.
 - Add option for discovery of variable objects as "number" entities.
 - Bug fix: X-10 and light objects: improve accuracy of setting discrete levels when set by a percentage.
 
 ## Revision : 1.107
 Date : 2021/12/22 23:0:37
+
 - Add support for macro, se, pe and timer objects.
 - Fix bug where Dimming was reported for appliance modules via special "homevision" topic.
 - Added HomeVision Event Log helper plug-ins mqtt_evlog.hap and netio_evlog.hap.
@@ -96,16 +99,15 @@ Date : 2021/12/22 23:0:37
 ## Revision : 1.104
 Date : 2021/6/9 1:22:13
 
-Description :
 - Fix mqttReady return values.
 - Remove Caseta objects from built-in discovery (Caseta plug-in now provides).
 - Add Public getDiscovery proc.
 - Fix discovery object lists when some objects aren't defined.
 - For triggers, add %m to map double quotes to single quotes in payload.
+
 ## Revision : 1.103
 Date : 2021/4/6 17:54:9
 
-Description :
 - Fix error in Config screen if no external discoverable devices present.
 - Safeguard against LWT flag being null.
 - Don't show MQTT PINGREQ and RINGRESP in debug.
@@ -113,7 +115,6 @@ Description :
 ## Revision : 1.102
 Date : 2021/3/27 19:36:59
 
-Description :
 - Discovery now uses "Command Prefix", "State Prefix" and "Power Postfix" from "Settings" to build topics instead of hard-coding these values.
 - Discovery now detects all versions of standard topic templates, not just &lt;T&gt;.
 - Added checkbox to control whether an object's entity is included in a object type device in Home Assistant.
@@ -128,8 +129,7 @@ Description :
 
 ## Revision : 1.99
 Date : 2021/3/14 22:2:33
-
-Description :
+ :
 - Add -exactstat option to mqttComm to always send a POWER stat regardless of power/result settings.
 - Add -nodim option to mqttComm to force no Dimming key in RESULTS.
 - Fix issues with running macros for external devices under various conditions.
@@ -201,7 +201,6 @@ Date : 2020/10/17 21:33:56
 #### General
 
 - Besides the two **BREAKING** cases, all other changes default to original behavior.
-
 - Significant updates have been made to the Help pages, so please review for more details on the above changes/additions.
 (Either in plug-in help or the [Github Wiki Help](https://github.com/rebel7580/MQTT-Plug-in-For-HomeVisionXL/wiki/Help).)
 
