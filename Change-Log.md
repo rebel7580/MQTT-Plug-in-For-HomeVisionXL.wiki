@@ -1,7 +1,7 @@
 ## Revision : 1.132
 Date : 2024/5/13 23:46:50
 
-- Add "View Frozen" message to PUB/SUb tab when log view is frozen.
+- Add "View Frozen" message to Pub/Sub tab when log view is frozen.
 - Gray out Freeze or Unfreeze view in pop-up depending on freeze state.
 
 ## Revision : 1.2 of mqtt-2.0.tm
