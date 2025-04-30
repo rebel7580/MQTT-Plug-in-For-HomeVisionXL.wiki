@@ -1,3 +1,18 @@
+## Revision : 1.13x  --  Coming Soon!
+Date : 202x/x/xx xx:xx:xx  -- Coming Soon!
+
+Bug Fix:
+
+- For the "Pub/Sub" tab, fixed a bug where Pub/Sub Topics and Payloads that contained "special" characters (like space, braces, quotes, etc.) would fail to be restored properly when (re-)enabling the plug-in. This is most apparent with Topics that have spaces (like cmnd/Front Door/POWER) or Payloads with JSON formatted data.
+
+Improvements:
+
+- For the "Pub/Sub" tab, now all topics and payloads are saved, up to the 8-item limit for each, instead of just the last one used. I.e., the entire drop-down list is saved.
+- For the "Int Objects" tab:
+  - Added a selector for "Display All" or "Display Only Checked Objects". If "Display Only Checked Objects" is selected, then the object list only shows objects that match what is checked in the "Object Type List Enable" section. This is useful if the list has a large number of objects, where it might be difficult to find what you are looking for. "Display All" will show the entire list, as previously shown before this option was added.
+<br>Checked objects in the "Object Type List Enable" section still control which objects are shown when adding/editing objects, as before.
+  - Sorting by "Object Name" or "Topic" now sorts independant of object type, the same way sorting is done in the "Ext Devices" tab. This is a good way to see potentially related objects; e.g., a switch and a flag that tracks the switch's state (and having similar Names). Sorting by ID remains unchanged; object types are always grouped together first then sorted within those groups.
+
 ## Revision : 1.132
 Date : 2024/5/13 23:46:50
 
