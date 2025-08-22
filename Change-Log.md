@@ -4,8 +4,8 @@ Date : 2025/8/21 21:41:23
 Bug Fixes:
 
 - Fix problem in "Int Objects" tab for missing I/O objects.
-(due to changes in external I/O board configurations.) Now missing I/O opbjects are shown in red.
-- Recover more gracefully when HomeVision controller disconnects and reconnects.
+(due to changes in external I/O board configurations.) Now missing I/O objects are shown in red.
+- Recover more gracefully when the HomeVision controller disconnects and reconnects.
 
 Improvements:
 
@@ -13,12 +13,13 @@ Improvements:
   - Require UTF-8 encoding for discovery message payloads.
   - Add an encode option for mqttComm. 
   - Add options in Pub/Sub to encode payloads (Publish) and decode payloads (Subscribe). Add a label for the retain option as well.
+  - Consistancy changes to the way the MQTT plug-in responds to incoming status messages.
 - MQTT Discovery changes:
   - Add degree symbol for unit_of_measurements for temperature type objects in discovery.
   - Set "temp_unit" attribute according to the HomeVisionXL temperature scale for HVAC objects instead of hardcoded "F".
   - Reorganize Object Description attributes processing code. Now attributes "device_class", "unit_of_measurement", "min" and "max" are set if found in the variable's "Description" field, depending on object type.
   - Remove "-F/-f/-C/-c" extension of "dc:" attribute. Use "uom:[F|C|f|c|°F|°C|°f|°c]" attribute instead.
-  <b>THIS IS A BREAKING CHANGE!!</b>
+  <b>THIS IS A BREAKING CHANGE!! for those who may have used this option.</b>
 
 ## Revision : 1.133
 Date : 2025/5/1 22:8:55
