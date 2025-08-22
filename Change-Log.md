@@ -13,7 +13,7 @@ Improvements:
   - Require UTF-8 encoding for discovery message payloads.
   - Add an encode option for mqttComm. 
   - Add options in Pub/Sub to encode payloads (Publish) and decode payloads (Subscribe). Add a label for the retain option as well.
-  - Consistancy changes to the way the MQTT plug-in responds to incoming status messages.
+  - Consistency changes to the way the MQTT plug-in responds to incoming status messages.
 - MQTT Discovery changes:
   - Add degree symbol for unit_of_measurements for temperature type objects in discovery.
   - Set "temp_unit" attribute according to the HomeVisionXL temperature scale for HVAC objects instead of hardcoded "F".
