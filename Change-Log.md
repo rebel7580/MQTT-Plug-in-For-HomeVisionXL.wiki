@@ -2,7 +2,7 @@
 Date : 2026/11/23 19:2:10
 
 New:
-- Added State_Class to discovery:
+- Added State_Class to discovery so Home Assistant can create statistical history for sensors:
   - temp (DTS) objects now have state_class = "measurement" as default.
   - state_class added as possible Description field attribute options.
 
