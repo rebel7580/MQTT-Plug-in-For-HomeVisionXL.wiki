@@ -1,3 +1,23 @@
+## Revision : 1.139
+Date : 2026/11/23 19:2:10
+
+New:
+- Added State_Class to discovery:
+  - temp (DTS) objects now have state_class = "measurement" as default.
+  - state_class added as possible Description field attribute options.
+
+Bug Fixes:
+- Fix typo in hvac discovery that would cause hvac discovery to fail.
+
+Improvements:
+- In the Settings Tab, remove read-only restriction on Log Folder entry field. The field can now be edited directly instead of having to browse to the desired folder.
+- In the Int Objects tab, improved X-10 sorting so X-10 IDs sort in correct numeric order.
+- In the Pub/Sub tab, changed the Pub/Sub log window to do better highlighting when text is selected.
+
+Documentation:
+- Moved sections discussing plug-ins and TCL programming to the end of "How to Use Home Assistant Auto Discovery" to make it (slightly) easier for those not interested in programming plug-ins to navigate through the document.
+- Removed some out-of-date text in "Tips for Interfacing HomeVision with Home Assistant" 
+
 ## Revision : 1.136
 Date : 2025/8/21 21:41:23
 
